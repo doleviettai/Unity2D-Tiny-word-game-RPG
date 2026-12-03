@@ -3,7 +3,15 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - ParticleContainer
+  - Enemy
+  - Building
+  - Wall
+  - Ground
+  - Death
+  - Checkpoint
+  - Confiner
   layers:
   - Default
   - TransparentFX
