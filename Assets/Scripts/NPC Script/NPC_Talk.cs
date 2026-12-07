@@ -1,9 +1,12 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class NPC_Talk : MonoBehaviour
 {
     private Rigidbody2D rb;
     private Animator anim;
+    private NPC npc;
+    private bool playerInRange;
+
     public Animator interactAnim;
     public DialogueSO dialogueSO;
 
@@ -11,6 +14,7 @@ public class NPC_Talk : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponentInChildren<Animator>();
+        npc = GetComponent<NPC>();
     }
 
     private void OnEnable()
@@ -20,27 +24,27 @@ public class NPC_Talk : MonoBehaviour
             rb.linearVelocity = Vector2.zero;
             rb.isKinematic = true;
         }
-
-        if (anim != null)
-            anim.Play("Idle");
-
-        if (interactAnim != null)
-            interactAnim.Play("Open");
+        if (anim != null) anim.Play("Idle");
+        if (interactAnim != null) interactAnim.Play(playerInRange ? "Open" : "Close");
     }
 
     private void OnDisable()
     {
-        if (rb != null)
-            rb.isKinematic = false;
+        if (rb != null) rb.isKinematic = false;
+        if (interactAnim != null) interactAnim.Play("Close");
+    }
 
-        if (interactAnim != null)
-            interactAnim.Play("Close");
+    public void SetPlayerInRange(bool inRange)
+    {
+        playerInRange = inRange;
+        if (interactAnim != null) interactAnim.Play(inRange ? "Open" : "Close");
+        if (!inRange && DialogueManager.Instance != null && DialogueManager.Instance.IsDialogueFor(this))
+            DialogueManager.Instance.EndDialogue();
     }
 
     private void Update()
     {
-        if (!Input.GetButtonDown("Interact"))
-            return;
+        if (!playerInRange || !Input.GetKeyDown(KeyCode.K)) return;
 
         DialogueManager manager = DialogueManager.Instance;
         if (manager == null)
@@ -49,9 +53,9 @@ public class NPC_Talk : MonoBehaviour
             return;
         }
 
-        // The NPC's local dialogue can be left empty when the manager has a
-        // default dialogue assigned in the scene.
-        if (!manager.isDialogueActive)
-            manager.StartDialogue(dialogueSO);
+        if (manager.isDialogueActive) return;
+
+        manager.StartDialogue(dialogueSO, this);
     }
 }
+

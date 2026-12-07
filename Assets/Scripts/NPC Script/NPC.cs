@@ -1,10 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class NPC : MonoBehaviour
 {
-    public enum NPCState { Default, Idle, Patrol, Wander, Talk}
+    public enum NPCState { Default, Idle, Patrol, Wander, Talk }
+
     public NPCState currentState = NPCState.Patrol;
     private NPCState defaultState;
 
@@ -12,31 +11,37 @@ public class NPC : MonoBehaviour
     public NPC_Wander wander;
     public NPC_Talk talk;
 
-
-    void Start()
+    private void Awake()
     {
         defaultState = currentState;
+    }
+
+    private void Start()
+    {
         SwitchState(currentState);
     }
 
     public void SwitchState(NPCState newState)
     {
         currentState = newState;
-
-        patrol.enabled = newState == NPCState.Patrol;
-        wander.enabled = newState == NPCState.Wander;
-        talk.enabled = newState == NPCState.Talk;
+        if (patrol != null) patrol.enabled = newState == NPCState.Patrol;
+        if (wander != null) wander.enabled = newState == NPCState.Wander;
+        if (talk != null) talk.enabled = newState == NPCState.Talk;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Player"))
-            SwitchState(NPCState.Talk);
+        if (!collision.CompareTag("Player")) return;
+        SwitchState(NPCState.Talk);
+        if (talk != null) talk.SetPlayerInRange(true);
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if (collision.CompareTag("Player"))
-            SwitchState(defaultState);
+        if (!collision.CompareTag("Player")) return;
+        if (talk != null) talk.SetPlayerInRange(false);
+        SwitchState(defaultState);
     }
 }
+
+

@@ -425,8 +425,8 @@ InputManager:
     m_Name: Slash
     descriptiveName: 
     descriptiveNegativeName: 
-    negativeButton: 
-    positiveButton: k
+    negativeButton: left
+    positiveButton: j
     altNegativeButton: 
     altPositiveButton: 
     gravity: 1000
@@ -537,8 +537,8 @@ InputManager:
     m_Name: Interact
     descriptiveName: 
     descriptiveNegativeName: 
-    negativeButton: k
-    positiveButton: 
+    negativeButton: 
+    positiveButton: k
     altNegativeButton: 
     altPositiveButton: 
     gravity: 1000
