@@ -36,6 +36,7 @@ sysinfo.txt
 # OS generated
 .DS_Store
 Thumbs.db
+Thumbs.db.meta
 
 # Crash reports
 crashlytics-build.properties
