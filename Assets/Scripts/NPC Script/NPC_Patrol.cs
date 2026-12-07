@@ -4,54 +4,86 @@ using UnityEngine;
 public class NPC_Patrol : MonoBehaviour
 {
     public Vector2[] patrolPoints;
-    public float speed = 2;
+    public float speed = 2f;
     public float pauseDuration = 1.5f;
 
-    private bool isPaused;
-    private int currentPatrolIndex;
-    private Vector2 target;
-    private Rigidbody2D rb;
-    private Animator anim;
+    private Rigidbody2D body;
+    private Animator npcAnimator;
+    private Coroutine pauseRoutine;
+    private int targetIndex;
+    private bool initialized;
 
-    void Start()
+    private void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
-        anim = GetComponentInChildren<Animator>();
-        StartCoroutine(SetPatrolPoint());
+        body = GetComponent<Rigidbody2D>();
+        npcAnimator = GetComponentInChildren<Animator>();
     }
 
-    void Update()
+    private void Start()
     {
-
-        if (isPaused)
+        if (patrolPoints == null || patrolPoints.Length == 0)
         {
-            rb.linearVelocity = Vector2.zero;
+            enabled = false;
             return;
         }
 
-        Vector2 direction = (target - (Vector2)transform.position).normalized;
-        if(direction.x<0 && transform.localScale.x > 0 || direction.x > 0 && transform.localScale.x < 0)
-        {
-            transform.localScale = new Vector3(-transform.localScale.x, transform.localScale.y, transform.localScale.z);
-        }
-
-        rb.linearVelocity = direction * speed;
-
-        if (Vector2.Distance(transform.position, target) < 0.1f)
-        {
-            StartCoroutine(SetPatrolPoint());
-        }
+        initialized = true;
+        targetIndex = 0;
+        BeginPause();
     }
 
-    IEnumerator SetPatrolPoint()
+    private void OnEnable()
     {
-        isPaused = true;
-        anim.Play("Idle");
+        if (initialized) BeginPause();
+    }
+
+    private void OnDisable()
+    {
+        if (pauseRoutine != null) StopCoroutine(pauseRoutine);
+        pauseRoutine = null;
+        if (body != null) body.linearVelocity = Vector2.zero;
+        npcAnimator?.Play("Idle");
+    }
+
+    private void Update()
+    {
+        if (body == null || patrolPoints == null || patrolPoints.Length == 0) return;
+
+        Vector2 offset = patrolPoints[targetIndex] - (Vector2)transform.position;
+        if (offset.sqrMagnitude < 0.01f)
+        {
+            body.linearVelocity = Vector2.zero;
+            BeginPause();
+            return;
+        }
+
+        Face(offset.x);
+        body.linearVelocity = offset.normalized * speed;
+    }
+
+    private void BeginPause()
+    {
+        if (!isActiveAndEnabled || pauseRoutine != null) return;
+        pauseRoutine = StartCoroutine(PauseAtPoint());
+    }
+
+    private IEnumerator PauseAtPoint()
+    {
+        if (body != null) body.linearVelocity = Vector2.zero;
+        npcAnimator?.Play("Idle");
         yield return new WaitForSeconds(pauseDuration);
 
-        currentPatrolIndex = (currentPatrolIndex + 1) % patrolPoints.Length;
-        target = patrolPoints[currentPatrolIndex];
-        isPaused = false;
-        anim.Play("Walk");
+        if (!isActiveAndEnabled) yield break;
+        targetIndex = (targetIndex + 1) % patrolPoints.Length;
+        npcAnimator?.Play("Walk");
+        pauseRoutine = null;
+    }
+
+    private void Face(float directionX)
+    {
+        if (Mathf.Approximately(directionX, 0f)) return;
+        Vector3 scale = transform.localScale;
+        scale.x = Mathf.Abs(scale.x) * Mathf.Sign(directionX);
+        transform.localScale = scale;
     }
 }

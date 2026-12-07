@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9e380f176f81c942ba82dbc930b5c92, type: 3}
+  m_Name: PurpleBob_Quest_FindBrothers_Complete
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
+  lines:
+  - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
+    text: "C\u1EADu t\xECm \u0111\u1EE7 h\u1EBFt anh em c\u1EE7a m\xECnh r\u1ED3i!
+      C\u1EADu \u0111\xFAng l\xE0 anh h\xF9ng th\u1EADt \u0111\u1EA5y!"
+  options: []
+  requiredNPCs:
+  - {fileID: 11400000, guid: e1ccac9a58186f648b587d5fd1556f9e, type: 2}
+  - {fileID: 11400000, guid: 262fee988d5517c4da98f3d7ce9535f3, type: 2}
+  removeAfterPlay: 1
+  removeTheseOnPlay:
+  - {fileID: 11400000, guid: 01f376a9bd6e05d42b1d5ad4cf8d82fc, type: 2}
+  - {fileID: 11400000, guid: dcb0580d55208f34390765cd884b8f06, type: 2}
+  - {fileID: 11400000, guid: ad78e830b672eea409de53d860b7a2e5, type: 2}
+

@@ -6,24 +6,38 @@ public class SceneChanger : MonoBehaviour
 {
     public string sceneToLoad;
     public Animator fadeAnim;
-    public float fadeTime = .5f;
+    public float fadeTime = 0.5f;
     public Vector2 newPlayerPosition;
     public Transform player;
 
+    private bool isChangingScene;
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.gameObject.tag == "Player")
-        {
-            player = collision.transform;
-            fadeAnim.Play("FadeToWhite");
-            StartCoroutine(DelayFade());
-        }
+        if (isChangingScene || !IsPlayer(collision)) return;
+
+        player = collision.transform.root;
+        isChangingScene = true;
+        if (fadeAnim != null) fadeAnim.Play("FadeToWhite");
+        StartCoroutine(LoadAfterFade());
     }
 
-    IEnumerator DelayFade()
+    private IEnumerator LoadAfterFade()
     {
-        yield return new WaitForSeconds(1f);
-        player.position  = newPlayerPosition;
+        yield return new WaitForSeconds(fadeTime);
+
+        GameManager game = GameManager.Instance;
+        if (game != null && game.LocationHistory != null)
+        {
+            game.LocationHistory.RecordScene(SceneManager.GetActiveScene().name);
+        }
+
+        if (player != null) player.position = newPlayerPosition;
         SceneManager.LoadScene(sceneToLoad);
+    }
+
+    private static bool IsPlayer(Collider2D collider)
+    {
+        return collider.CompareTag("Player") || collider.transform.root.CompareTag("Player");
     }
 }

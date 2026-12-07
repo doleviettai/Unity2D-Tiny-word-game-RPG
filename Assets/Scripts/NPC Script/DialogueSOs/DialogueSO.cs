@@ -1,10 +1,92 @@
-using UnityEngine;
+using System.Collections.Generic;
 
+using UnityEngine;
 [CreateAssetMenu(fileName = "DialogueSO", menuName = "Dialogue/DialogueNode")]
 public class DialogueSO : ScriptableObject
 {
     public DialogueLine[] lines;
     public DialogueOption[] options;
+
+    [Header("Conditional Requirements")]
+    public ActorSO[] requiredNPCs;
+    public LocationSO[] requiredLocations;
+    public ItemSO[] requiredItems;
+
+    [Header("Conversation Flow")]
+    public bool removeAfterPlay;
+    public List<DialogueSO> removeTheseOnPlay = new List<DialogueSO>();
+
+    public bool HasRequirements =>
+        HasAny(requiredNPCs) || HasAny(requiredLocations) || HasAny(requiredItems);
+
+    public int GatePriority
+    {
+        get
+        {
+            if (HasAny(requiredItems)) return 300 + Count(requiredItems);
+            if (HasAny(requiredLocations)) return 200 + Count(requiredLocations);
+            if (HasAny(requiredNPCs)) return 100 + Count(requiredNPCs);
+            return 0;
+        }
+    }
+
+    public bool IsConditionMet()
+    {
+        return GetMissingRequirements() == string.Empty;
+    }
+
+    public string GetMissingRequirements()
+    {
+        var missing = new List<string>();
+        GameManager game = GameManager.Instance;
+
+        if (requiredNPCs != null)
+            foreach (ActorSO actor in requiredNPCs)
+                if (actor != null &&
+                    (game == null || game.DialogueHistory == null ||
+                     !game.DialogueHistory.HasSpokenWith(actor)))
+                    missing.Add(actor.actorName);
+
+        if (requiredLocations != null)
+            foreach (LocationSO location in requiredLocations)
+                if (location != null &&
+                    (game == null || game.LocationHistory == null ||
+                     !game.LocationHistory.HasVisitedLocation(location)))
+                    missing.Add(location.displayName);
+
+        if (requiredItems != null)
+            foreach (ItemSO item in requiredItems)
+            {
+                if (item == null)
+                {
+                    missing.Add("Unassigned item");
+                    continue;
+                }
+
+                bool inInventory = InventoryManager.Instance != null &&
+                                   InventoryManager.Instance.HasItem(item);
+                bool previouslyCollected = game != null && game.DialogueHistory != null &&
+                                           game.DialogueHistory.HasCollectedItem(item);
+                if (!inInventory && !previouslyCollected)
+                    missing.Add(item.itemName);
+            }
+
+        return string.Join(", ", missing);
+    }
+
+    private static bool HasAny<T>(T[] values) where T : UnityEngine.Object
+    {
+        return Count(values) > 0;
+    }
+
+    private static int Count<T>(T[] values) where T : UnityEngine.Object
+    {
+        if (values == null) return 0;
+        int count = 0;
+        foreach (T value in values)
+            if (value != null) count++;
+        return count;
+    }
 }
 
 [System.Serializable]
