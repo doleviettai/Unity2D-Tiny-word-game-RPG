@@ -37,21 +37,32 @@ public class NPC_Talk : MonoBehaviour
             interactAnim.Play("Close");
     }
 
-    private void Update()
+    public void Update()
     {
-        if (!Input.GetButtonDown("Interact"))
-            return;
-
-        DialogueManager manager = DialogueManager.Instance;
-        if (manager == null)
+        if (Input.GetButtonDown("Interact"))
         {
-            Debug.LogError("No DialogueManager exists in the scene.", this);
-            return;
+            if (DialogueManager.Instance.isDialogueActive)
+            {
+                DialogueManager.Instance.AdvanceDialogue();
+            }
+            else
+            {
+                DialogueManager.Instance.StartDialogue(dialogueSO);
+            }
+               
         }
+        
 
-        // The NPC's local dialogue can be left empty when the manager has a
-        // default dialogue assigned in the scene.
-        if (!manager.isDialogueActive)
-            manager.StartDialogue(dialogueSO);
+        //DialogueManager manager = DialogueManager.Instance;
+        //if (manager == null)
+        //{
+        //    Debug.LogError("No DialogueManager exists in the scene.", this);
+        //    return;
+        //}
+
+        //// The NPC's local dialogue can be left empty when the manager has a
+        //// default dialogue assigned in the scene.
+        //if (!manager.isDialogueActive)
+        //    manager.StartDialogue(dialogueSO);
     }
 }

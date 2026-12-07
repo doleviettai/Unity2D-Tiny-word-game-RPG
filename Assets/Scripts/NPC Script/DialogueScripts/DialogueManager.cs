@@ -14,7 +14,7 @@ public class DialogueManager : MonoBehaviour
 
     [Header("Default Dialogue")]
     // Kept public so the dialogue already assigned in the scene remains valid.
-    public DialogueSO currentDialogue;
+    private DialogueSO currentDialogue;
 
     public bool isDialogueActive;
 
@@ -24,14 +24,19 @@ public class DialogueManager : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
+        if (Instance == null)
+        {
+            Instance = this;
+        } else
         {
             Destroy(gameObject);
             return;
         }
 
-        Instance = this;
-        SetDialogueVisible(false);
+        
+        canvasGroup.alpha = 0f;
+        canvasGroup.interactable = false;
+        canvasGroup.blocksRaycasts = false;
     }
 
     private void OnDestroy()
@@ -99,7 +104,11 @@ public class DialogueManager : MonoBehaviour
         activeDialogue = null;
         dialogueIndex = 0;
         isDialogueActive = false;
-        SetDialogueVisible(false);
+
+
+        canvasGroup.alpha = 0f;
+        canvasGroup.interactable = false;
+        canvasGroup.blocksRaycasts = false;
     }
 
     private void ShowDialogue()
@@ -123,23 +132,12 @@ public class DialogueManager : MonoBehaviour
 
         dialogueText.text = line.text ?? string.Empty;
 
+        canvasGroup.alpha = 1f;
+        canvasGroup.interactable = true;
+        canvasGroup.blocksRaycasts = true;
+
         dialogueIndex++;
-        SetDialogueVisible(true);
     }
 
-    private void SetDialogueVisible(bool visible)
-    {
-        if (canvasGroup != null)
-        {
-            canvasGroup.alpha = visible ? 1f : 0f;
-            canvasGroup.interactable = visible;
-            canvasGroup.blocksRaycasts = visible;
-            return;
-        }
-
-        // Existing scene UI may not have a CanvasGroup assigned.
-        if (portrait != null) portrait.enabled = visible;
-        if (actorName != null) actorName.enabled = visible;
-        if (dialogueText != null) dialogueText.enabled = visible;
-    }
+   
 }
