@@ -33,7 +33,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if(isShooting == true)
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
         }
         if(isKnockback == false)
         {
@@ -49,7 +49,7 @@ public class PlayerMovement : MonoBehaviour
             anim.SetFloat("horizontal", Mathf.Abs(horizontal));
             anim.SetFloat("vertical", Mathf.Abs(vertical));
 
-            rb.velocity = new Vector2(horizontal, vertical) * StatsManager.Instance.speed;
+            rb.linearVelocity = new Vector2(horizontal, vertical) * StatsManager.Instance.speed;
         }
         
     }
@@ -65,14 +65,14 @@ public class PlayerMovement : MonoBehaviour
         // Implementation for knockback effect
         isKnockback = true;
         Vector2 direction = (transform.position - enemy.position).normalized;
-        rb.velocity = direction*force;
+        rb.linearVelocity = direction*force;
         StartCoroutine(KnockbackCounter(stunTime));
     }
 
     IEnumerator KnockbackCounter(float stunTime)
     {
         yield return new WaitForSeconds(stunTime);
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
         isKnockback = false;
     }
 }

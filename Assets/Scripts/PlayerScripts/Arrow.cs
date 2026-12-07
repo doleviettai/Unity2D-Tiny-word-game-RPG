@@ -22,7 +22,7 @@ public class Arrow : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        rb.velocity = direction * speed;
+        rb.linearVelocity = direction * speed;
         RotateArrow();
         Destroy(gameObject, lifeSpawn);
 
@@ -51,7 +51,7 @@ public class Arrow : MonoBehaviour
     {
         sr.sprite = buriedSprite;
 
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
         rb.isKinematic = true;
 
         transform.SetParent(target);

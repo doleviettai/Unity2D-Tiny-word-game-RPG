@@ -25,7 +25,7 @@ public class NPC_Patrol : MonoBehaviour
 
         if (isPaused)
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
             return;
         }
 
