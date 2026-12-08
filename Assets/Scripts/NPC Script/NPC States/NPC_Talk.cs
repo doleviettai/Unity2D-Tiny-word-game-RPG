@@ -1,68 +1,141 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class NPC_Talk : MonoBehaviour
 {
-    private Rigidbody2D rb;
-    private Animator anim;
     public Animator interactAnim;
-    public DialogueSO dialogueSO;
+    public List<DialogueSO> conversations = new List<DialogueSO>();
+    public DialogueSO currentConversation;
+    public ActorSO actor;
+
+    private Rigidbody2D body;
+    private RigidbodyType2D originalBodyType;
+    private Animator npcAnimator;
+    private bool playerInRange;
 
     private void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
-        anim = GetComponentInChildren<Animator>();
+        body = GetComponent<Rigidbody2D>();
+        npcAnimator = GetComponentInChildren<Animator>();
+        if (body != null) originalBodyType = body.bodyType;
     }
 
     private void OnEnable()
     {
-        if (rb != null)
+        if (body != null)
         {
-            rb.linearVelocity = Vector2.zero;
-            rb.isKinematic = true;
+            body.linearVelocity = Vector2.zero;
+            body.bodyType = RigidbodyType2D.Kinematic;
         }
 
-        if (anim != null)
-            anim.Play("Idle");
-
-        if (interactAnim != null)
-            interactAnim.Play("Open");
+        npcAnimator?.Play("Idle");
+        UpdateInteractIcon();
     }
 
     private void OnDisable()
     {
-        if (rb != null)
-            rb.isKinematic = false;
-
-        if (interactAnim != null)
-            interactAnim.Play("Close");
+        if (body != null) body.bodyType = originalBodyType;
+        interactAnim?.Play("Close");
     }
 
-    public void Update()
+    public void SetPlayerInRange(bool inRange)
     {
-        if (Input.GetButtonDown("Interact"))
+        playerInRange = inRange;
+        UpdateInteractIcon();
+
+        GameManager game = GameManager.Instance;
+        if (!inRange && game != null && game.Dialogue != null &&
+            game.Dialogue.IsDialogueFor(this))
+            game.Dialogue.EndDialogue();
+    }
+
+    private void Update()
+    {
+        if (!playerInRange || !Input.GetKeyDown(KeyCode.K)) return;
+
+        GameManager game = GameManager.Instance;
+        if (game == null || game.Dialogue == null)
         {
-            if (DialogueManager.Instance.isDialogueActive)
-            {
-                DialogueManager.Instance.AdvanceDialogue();
-            }
-            else
-            {
-                DialogueManager.Instance.StartDialogue(dialogueSO);
-            }
-               
+            Debug.LogError("GameManager or DialogueManager is missing.", this);
+            return;
         }
-        
 
-        //DialogueManager manager = DialogueManager.Instance;
-        //if (manager == null)
-        //{
-        //    Debug.LogError("No DialogueManager exists in the scene.", this);
-        //    return;
-        //}
+        if (!game.Dialogue.CanStartDialogue()) return;
 
-        //// The NPC's local dialogue can be left empty when the manager has a
-        //// default dialogue assigned in the scene.
-        //if (!manager.isDialogueActive)
-        //    manager.StartDialogue(dialogueSO);
+        currentConversation = GetAvailableConversation();
+        if (currentConversation == null)
+        {
+            Debug.LogWarning($"No available conversation for {name}.", this);
+            return;
+        }
+
+        game.Dialogue.StartDialogue(currentConversation, this);
+    }
+
+    private DialogueSO GetAvailableConversation()
+    {
+        if (conversations == null) return null;
+
+        DialogueSO best = null;
+        int bestPriority = 0;
+
+        // Item gates outrank location and NPC gates; later list entries win ties.
+        for (int i = conversations.Count - 1; i >= 0; i--)
+        {
+            DialogueSO dialogue = conversations[i];
+            if (dialogue == null || dialogue.lines == null || dialogue.lines.Length == 0)
+                continue;
+
+            if (!dialogue.IsConditionMet())
+            {
+                if (dialogue.HasRequirements)
+                    Debug.Log($"'{dialogue.name}' still locked; missing: " +
+                              dialogue.GetMissingRequirements(), this);
+                continue;
+            }
+
+            int priority = dialogue.GatePriority;
+            if (priority > bestPriority)
+            {
+                best = dialogue;
+                bestPriority = priority;
+            }
+        }
+
+        if (best != null) return best;
+
+        foreach (DialogueSO dialogue in conversations)
+            if (IsAvailable(dialogue) && !dialogue.HasRequirements)
+                return dialogue;
+
+        return null;
+    }
+
+    private static bool IsAvailable(DialogueSO dialogue)
+    {
+        return dialogue != null && dialogue.lines != null &&
+               dialogue.lines.Length > 0 && dialogue.IsConditionMet();
+    }
+
+    public void MarkConversationCompleted(DialogueSO dialogue)
+    {
+        if (dialogue == null || conversations == null) return;
+
+        if (dialogue.removeAfterPlay)
+            conversations.RemoveAll(item => item == dialogue);
+
+        if (dialogue.removeTheseOnPlay != null)
+            foreach (DialogueSO oldDialogue in dialogue.removeTheseOnPlay)
+                if (oldDialogue != null)
+                    conversations.RemoveAll(item => item == oldDialogue);
+
+        if (currentConversation != null && !conversations.Contains(currentConversation))
+            currentConversation = null;
+    }
+
+    private void UpdateInteractIcon()
+    {
+        if (interactAnim != null)
+            interactAnim.Play(playerInRange ? "Open" : "Close");
     }
 }

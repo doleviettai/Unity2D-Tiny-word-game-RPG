@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9e380f176f81c942ba82dbc930b5c92, type: 3}
+  m_Name: PurpleBob_StillNeedsYellow
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
+  lines:
+  - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
+    text: "\xC0, c\u1EADu g\u1EB7p Blue Bob r\u1ED3i \xE0! T\xECm gi\xFAp m\xECnh
+      c\u1EA3 Yellow n\u1EEFa nh\xE9."
+  options: []
+  requiredNPCs:
+  - {fileID: 11400000, guid: e1ccac9a58186f648b587d5fd1556f9e, type: 2}

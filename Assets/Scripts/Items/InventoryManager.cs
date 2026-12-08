@@ -3,6 +3,7 @@ using TMPro;
 
 public class InventoryManager : MonoBehaviour
 {
+    public static InventoryManager Instance;
     public InventorySlot[] itemSlots;
     public UseItem useItem;
     public int gold;
@@ -10,14 +11,34 @@ public class InventoryManager : MonoBehaviour
     public GameObject lootPrefab;
     public Transform player;
 
+    private void Awake()
+{
+    if(Instance == null)
+    {
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
+    else
+    {
+        Destroy(gameObject);
+    }
+}
+
     private void Start()
     {
-        foreach(var slot in itemSlots)
+        if (itemSlots != null)
         {
-            slot.UpdateUI();
+            foreach (InventorySlot slot in itemSlots)
+            {
+                if (slot == null) continue;
+                slot.UpdateUI();
+                if (slot.itemSO != null && slot.quantity > 0)
+                    GameManager.Instance?.DialogueHistory?.RecordItem(slot.itemSO);
+            }
         }
-    }
 
+        if (goldText != null) goldText.text = gold.ToString();
+    }
 
     private void OnEnable()
     {
@@ -29,50 +50,48 @@ public class InventoryManager : MonoBehaviour
         Loot.OnItemLooted -= AddItem;
     }
 
-    public void AddItem(ItemSO itemSO , int quantity)
+    public void AddItem(ItemSO itemSO, int quantity)
     {
-        if(itemSO.isGold)
+        if (itemSO == null || quantity <= 0) return;
+
+        if (itemSO.isGold)
         {
             gold += quantity;
-            goldText.text = gold.ToString();
+            GameManager.Instance?.DialogueHistory?.RecordItem(itemSO);
+            if (goldText != null) goldText.text = gold.ToString();
             return;
         }
-        foreach (var slot in itemSlots)
+
+        if (itemSlots == null) return;
+
+        foreach (InventorySlot slot in itemSlots)
         {
-            if(slot.itemSO == itemSO && slot.quantity < itemSO.stackSize)
-            {
-                int availableSpace = itemSO.stackSize - slot.quantity;
-                int amountToAdd = Mathf.Min(availableSpace, quantity);
-                slot.quantity += amountToAdd;
-                
-                quantity -= amountToAdd;
-                slot.UpdateUI();
-                if (quantity <= 0)
-                {
-                    return;
-                }
-            }
-        }
-        foreach(var slot in itemSlots)
-        {
-            if(slot.itemSO == null)
-            {
-                int amountToAdd = Mathf.Min(itemSO.stackSize - quantity);
-                slot.itemSO = itemSO;
-                slot.quantity = quantity;
-                slot.UpdateUI();
-                return;
-            }
-                
-        }
-            
-        if(quantity > 0)
-        {
-            DropLoot(itemSO, quantity);
+            if (slot == null || slot.itemSO != itemSO || slot.quantity >= itemSO.stackSize)
+                continue;
+
+            int added = Mathf.Min(itemSO.stackSize - slot.quantity, quantity);
+            slot.quantity += added;
+            quantity -= added;
+            if (added > 0) GameManager.Instance?.DialogueHistory?.RecordItem(itemSO);
+            slot.UpdateUI();
+            if (quantity <= 0) return;
         }
 
+        foreach (InventorySlot slot in itemSlots)
+        {
+            if (slot == null || slot.itemSO != null) continue;
+
+            int added = Mathf.Min(itemSO.stackSize, quantity);
+            slot.itemSO = itemSO;
+            slot.quantity = added;
+            quantity -= added;
+            if (added > 0) GameManager.Instance?.DialogueHistory?.RecordItem(itemSO);
+            slot.UpdateUI();
+            if (quantity <= 0) return;
+        }
+
+        if (quantity > 0) DropLoot(itemSO, quantity);
     }
-
 
     public void DropItem(InventorySlot slot)
     {
@@ -107,6 +126,19 @@ public class InventoryManager : MonoBehaviour
             }
             slot.UpdateUI();
         }
+    }
+
+    public bool HasItem(ItemSO itemSO)
+    {
+        if (itemSO == null) return false;
+        if (itemSO.isGold) return gold > 0;
+        if (itemSlots == null) return false;
+
+        foreach (InventorySlot slot in itemSlots)
+            if (slot != null && slot.itemSO == itemSO && slot.quantity > 0)
+                return true;
+
+        return false;
     }
 
 }

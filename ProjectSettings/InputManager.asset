@@ -250,7 +250,7 @@ InputManager:
     descriptiveName: 
     descriptiveNegativeName: 
     negativeButton: 
-    positiveButton: return
+    positiveButton: k
     altNegativeButton: 
     altPositiveButton: joystick button 0
     gravity: 1000
@@ -537,8 +537,8 @@ InputManager:
     m_Name: Interact
     descriptiveName: 
     descriptiveNegativeName: 
-    negativeButton: k
-    positiveButton: 
+    negativeButton: 
+    positiveButton: k
     altNegativeButton: 
     altPositiveButton: 
     gravity: 1000

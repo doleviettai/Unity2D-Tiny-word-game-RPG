@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9e380f176f81c942ba82dbc930b5c92, type: 3}
+  m_Name: Purple Bob_Quest_Visit Green Hills_Complete
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
+  lines:
+  - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
+    text: "\xC0, c\u1EADu \u0111\xE3 t\u1EDBi m\u1EA5y ng\u1ECDn \u0111\u1ED3i xanh
+      r\u1ED3i \xE0."
+  - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
+    text: "Quay l\u1EA1i \u0111\xF3 g\u1EB7p gi\xFAp m\xECnh ng\u01B0\u1EDDi th\u01B0\u01A1ng
+      th\u1EA5t l\u1EA1c l\xE0 Violet Bob nh\xE9."
+  options: []
+  requiredNPCs: []
+  requiredLocations:
+  - {fileID: 11400000, guid: a768926e1ec38c64987d90eccfa34367, type: 2}
+  removeAfterPlay: 1
+  removeTheseOnPlay: []
