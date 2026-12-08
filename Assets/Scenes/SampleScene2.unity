@@ -4165,6 +4165,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player UI
       objectReference: {fileID: 0}
+    - target: {fileID: 1503842376983917847, guid: 6f113094ace9e9b40a3ab2db17f2b60e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7488428702020871313, guid: 6f113094ace9e9b40a3ab2db17f2b60e, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -6935,7 +6939,7 @@ Tilemap:
       - {fileID: 1942573191, guid: a534d26d0c6c0f24b863ae47af2df8cc, type: 3}
       - {fileID: 1671785847, guid: a534d26d0c6c0f24b863ae47af2df8cc, type: 3}
       - {fileID: -1976794202, guid: a534d26d0c6c0f24b863ae47af2df8cc, type: 3}
-      m_AnimationSpeed: 5.0000005
+      m_AnimationSpeed: 5
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 21, y: -39, z: 0}
@@ -7925,7 +7929,7 @@ Tilemap:
       - {fileID: 1942573191, guid: a534d26d0c6c0f24b863ae47af2df8cc, type: 3}
       - {fileID: 1671785847, guid: a534d26d0c6c0f24b863ae47af2df8cc, type: 3}
       - {fileID: -1976794202, guid: a534d26d0c6c0f24b863ae47af2df8cc, type: 3}
-      m_AnimationSpeed: 5.0000005
+      m_AnimationSpeed: 5
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 55, y: -7, z: 0}
@@ -8420,7 +8424,7 @@ Tilemap:
       - {fileID: 1501408721, guid: a534d26d0c6c0f24b863ae47af2df8cc, type: 3}
       - {fileID: 1701363501, guid: a534d26d0c6c0f24b863ae47af2df8cc, type: 3}
       - {fileID: 200846673, guid: a534d26d0c6c0f24b863ae47af2df8cc, type: 3}
-      m_AnimationSpeed: 5.0000005
+      m_AnimationSpeed: 5
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 44, y: 20, z: 0}
@@ -10488,7 +10492,7 @@ Tilemap:
       - {fileID: -773781837, guid: 7f95b72a131da914dab71d7023a4b340, type: 3}
       - {fileID: 1127214601, guid: 7f95b72a131da914dab71d7023a4b340, type: 3}
       - {fileID: 552247787, guid: 7f95b72a131da914dab71d7023a4b340, type: 3}
-      m_AnimationSpeed: 5.0000005
+      m_AnimationSpeed: 5
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 23, y: 15, z: 0}
@@ -10499,7 +10503,7 @@ Tilemap:
       - {fileID: -783124563, guid: 7f95b72a131da914dab71d7023a4b340, type: 3}
       - {fileID: 2080593613, guid: 7f95b72a131da914dab71d7023a4b340, type: 3}
       - {fileID: -2007403292, guid: 7f95b72a131da914dab71d7023a4b340, type: 3}
-      m_AnimationSpeed: 5.0000005
+      m_AnimationSpeed: 5
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 24, y: 15, z: 0}
