@@ -8,7 +8,8 @@ public class QuestLogSlot : MonoBehaviour
     [SerializeField] private TMP_Text questDescriptionText;
     [SerializeField] private TMP_Text questLevelText;
     public QuestSO currentQuest;
-
+    
+    public QuestLogUI questLogUI;
 
     private void OnValidate(){
         if (currentQuest != null)
@@ -21,5 +22,10 @@ public class QuestLogSlot : MonoBehaviour
 
         questNameText.text = questSO.questName;
         questLevelText.text = "Lv. " + questSO.questLevel.ToString();
+    }
+
+    public void OnSlotClicked(){
+        if (questLogUI == null || currentQuest == null) return;
+        questLogUI.HandleQuestClicked(currentQuest);
     }
 }
