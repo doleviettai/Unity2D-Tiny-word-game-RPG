@@ -26,6 +26,9 @@ public class QuestLogUI : MonoBehaviour
     private void Start()
     {
         RefreshQuestList();
+        SetCanvasState(acceptCanvasGroup, false);
+        SetCanvasState(declineCanvasGroup, false);
+        SetCanvasState(completeCanvasGroup, false);
         SetCanvasState(questCanvas, false);
     }
 
@@ -53,7 +56,7 @@ public class QuestLogUI : MonoBehaviour
             HandleQuestClicked(noAvailableQuestSO);
             SetCanvasState(questCanvas, true);
             SetCanvasState(acceptCanvasGroup, false);
-            SetCanvasState(declineCanvasGroup, true);
+            SetCanvasState(declineCanvasGroup, false);
             SetCanvasState(completeCanvasGroup, false);
         }
         else
@@ -72,7 +75,7 @@ public class QuestLogUI : MonoBehaviour
 
         SetCanvasState(questCanvas, true);
         SetCanvasState(acceptCanvasGroup, false);
-        SetCanvasState(declineCanvasGroup, true);
+        SetCanvasState(declineCanvasGroup, false);
         SetCanvasState(completeCanvasGroup, true);
     }
     #endregion
@@ -82,6 +85,7 @@ public class QuestLogUI : MonoBehaviour
     {
         questManager.AcceptQuest(questSO);
         SetCanvasState(acceptCanvasGroup, false);
+        SetCanvasState(declineCanvasGroup, false);
         SetCanvasState(completeCanvasGroup, false);
         RefreshQuestList();
         HandleQuestClicked(questSO);
@@ -89,6 +93,9 @@ public class QuestLogUI : MonoBehaviour
 
     public void OnDeclineQuestClicked()
     {
+        SetCanvasState(acceptCanvasGroup, false);
+        SetCanvasState(declineCanvasGroup, false);
+        SetCanvasState(completeCanvasGroup, false);
         SetCanvasState(questCanvas, false);
     }
 
@@ -97,9 +104,34 @@ public class QuestLogUI : MonoBehaviour
         questManager.CompleteQuest(questSO);
         RefreshQuestList();
         HandleQuestClicked(noAvailableQuestSO);
+        SetCanvasState(acceptCanvasGroup, false);
+        SetCanvasState(declineCanvasGroup, false);
         SetCanvasState(completeCanvasGroup, false);
     }
     #endregion
+
+    public void RefreshCurrentQuestView()
+    {
+        SetCanvasState(acceptCanvasGroup, false);
+        SetCanvasState(declineCanvasGroup, false);
+        SetCanvasState(completeCanvasGroup, false);
+
+        RefreshQuestList();
+
+        List<QuestSO> activeQuests = questManager.GetActiveQuests();
+        if (questSO != null && questManager.IsQuestAccepted(questSO))
+        {
+            HandleQuestClicked(questSO);
+        }
+        else if (activeQuests.Count > 0)
+        {
+            HandleQuestClicked(activeQuests[0]);
+        }
+        else
+        {
+            HandleQuestClicked(noAvailableQuestSO);
+        }
+    }
 
     public void HandleQuestClicked(QuestSO questSO)
     {

@@ -13,6 +13,7 @@ public class ToggleSkillTree : MonoBehaviour
             {
                 Time.timeScale = 1;
                 statsCanvas.alpha = 0;
+                statsCanvas.interactable = false;
                 statsCanvas.blocksRaycasts = false;
                 skillTreeOpen = false;
             }
@@ -20,6 +21,7 @@ public class ToggleSkillTree : MonoBehaviour
             {
                 Time.timeScale = 0;
                 statsCanvas.alpha = 1;
+                statsCanvas.interactable = true;
                 statsCanvas.blocksRaycasts = true;
                 skillTreeOpen = true;
             }
