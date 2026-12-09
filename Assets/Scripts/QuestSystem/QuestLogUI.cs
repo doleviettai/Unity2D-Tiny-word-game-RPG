@@ -32,6 +32,7 @@ public class QuestLogUI : MonoBehaviour
     private void OnEnable()
     {
         QuestEvents.OnQuestOfferRequested += ShowQuestOffer;
+        QuestEvents.OnQuestTurnInRequested += ShowQuestTurnIn;
         if (questManager != null)
         {
             RefreshQuestList();
@@ -41,6 +42,7 @@ public class QuestLogUI : MonoBehaviour
     private void OnDisable()
     {
         QuestEvents.OnQuestOfferRequested -= ShowQuestOffer;
+        QuestEvents.OnQuestTurnInRequested -= ShowQuestTurnIn;
     }
 
     #region Show Quest Methods
@@ -63,8 +65,19 @@ public class QuestLogUI : MonoBehaviour
             SetCanvasState(completeCanvasGroup, false);
         }
     }
+
+    public void ShowQuestTurnIn(QuestSO incomingQuestSO)
+    {
+        HandleQuestClicked(incomingQuestSO);
+
+        SetCanvasState(questCanvas, true);
+        SetCanvasState(acceptCanvasGroup, false);
+        SetCanvasState(declineCanvasGroup, true);
+        SetCanvasState(completeCanvasGroup, true);
+    }
     #endregion
 
+    #region On Button Clicked Methods
     public void OnAcceptQuestClicked()
     {
         questManager.AcceptQuest(questSO);
@@ -78,6 +91,15 @@ public class QuestLogUI : MonoBehaviour
     {
         SetCanvasState(questCanvas, false);
     }
+
+    public void OnCompleteQuestClicked()
+    {
+        questManager.CompleteQuest(questSO);
+        RefreshQuestList();
+        HandleQuestClicked(noAvailableQuestSO);
+        SetCanvasState(completeCanvasGroup, false);
+    }
+    #endregion
 
     public void HandleQuestClicked(QuestSO questSO)
     {
