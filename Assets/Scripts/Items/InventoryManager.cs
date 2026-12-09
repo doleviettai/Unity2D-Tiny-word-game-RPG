@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using TMPro;
 
@@ -11,18 +12,20 @@ public class InventoryManager : MonoBehaviour
     public GameObject lootPrefab;
     public Transform player;
 
+    public static event Action<int> OnExperienceGained;
+
     private void Awake()
-{
-    if(Instance == null)
     {
-        Instance = this;
-        DontDestroyOnLoad(gameObject);
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
-    else
-    {
-        Destroy(gameObject);
-    }
-}
 
     private void Start()
     {
@@ -62,6 +65,12 @@ public class InventoryManager : MonoBehaviour
             return;
         }
 
+        if (itemSO.isEXP)
+        {
+            OnExperienceGained?.Invoke(quantity);
+            return;
+        }
+
         if (itemSlots == null) return;
 
         foreach (InventorySlot slot in itemSlots)
@@ -95,21 +104,18 @@ public class InventoryManager : MonoBehaviour
 
     public void DropItem(InventorySlot slot)
     {
-        
-        DropLoot(slot.itemSO,1);
+        DropLoot(slot.itemSO, 1);
         slot.quantity--;
-        if(slot.quantity <= 0)
+        if (slot.quantity <= 0)
         {
             slot.itemSO = null;
-        }   
+        }
         slot.UpdateUI();
-
     }
-
 
     private void DropLoot(ItemSO itemSO, int quantity)
     {
-        Loot loot = Instantiate(lootPrefab, player.position,Quaternion.identity).GetComponent<Loot>();
+        Loot loot = Instantiate(lootPrefab, player.position, Quaternion.identity).GetComponent<Loot>();
         loot.Initialize(itemSO, quantity);
     }
 
@@ -120,7 +126,7 @@ public class InventoryManager : MonoBehaviour
             useItem.ApplyItemEffects(slot.itemSO);
 
             slot.quantity--;
-            if(slot.quantity <= 0)
+            if (slot.quantity <= 0)
             {
                 slot.itemSO = null;
             }
@@ -140,10 +146,14 @@ public class InventoryManager : MonoBehaviour
 
         return false;
     }
-    public int GetItemQuantity(ItemSO itemSO){
+
+    public int GetItemQuantity(ItemSO itemSO)
+    {
         int total = 0;
-        foreach (var slot in itemSlots){
-            if (slot.itemSO == itemSO){
+        foreach (var slot in itemSlots)
+        {
+            if (slot.itemSO == itemSO)
+            {
                 total += slot.quantity;
             }
         }

@@ -48,7 +48,7 @@ public class QuestLogUI : MonoBehaviour
     #region Show Quest Methods
     public void ShowQuestOffer(QuestSO incomingQuestSO)
     {
-        if (questManager.IsQuestAccepted(incomingQuestSO))
+        if (questManager.IsQuestAccepted(incomingQuestSO) || questManager.GetHasCompletedQuest(incomingQuestSO))
         {
             HandleQuestClicked(noAvailableQuestSO);
             SetCanvasState(questCanvas, true);

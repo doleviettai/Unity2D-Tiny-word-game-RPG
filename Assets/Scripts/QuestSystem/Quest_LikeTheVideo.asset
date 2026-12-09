@@ -36,3 +36,5 @@ MonoBehaviour:
     quantity: 50
   - itemSO: {fileID: 11400000, guid: b8019f4998e43654fbaace7217ad8d7f, type: 2}
     quantity: 50
+  - itemSO: {fileID: 11400000, guid: 04360293690eb6643ad2927720425c72, type: 2}
+    quantity: 50

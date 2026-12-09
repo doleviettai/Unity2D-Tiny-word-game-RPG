@@ -5,6 +5,7 @@ using UnityEngine;
 public class QuestManager : MonoBehaviour
 {
     private Dictionary<QuestSO, Dictionary<QuestObjective, int>> questProgress = new();
+    private List<QuestSO> completedQuests = new();
 
     private void OnEnable()
     {
@@ -61,7 +62,20 @@ public class QuestManager : MonoBehaviour
     public void CompleteQuest(QuestSO questSO)
     {
         questProgress.Remove(questSO);
-        // Phần cộng thưởng (Rewards) sẽ làm tiếp ở Video 69 (Episode 11)
+        completedQuests.Add(questSO);
+
+        foreach (var reward in questSO.rewards)
+        {
+            if (reward.itemSO != null)
+            {
+                InventoryManager.Instance.AddItem(reward.itemSO, reward.quantity);
+            }
+        }
+    }
+
+    public bool GetHasCompletedQuest(QuestSO questSO)
+    {
+        return completedQuests.Contains(questSO);
     }
     #endregion
 
