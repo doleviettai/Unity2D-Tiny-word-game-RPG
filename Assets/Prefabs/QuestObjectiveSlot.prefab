@@ -149,6 +149,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6927231807341957189}
   - component: {fileID: 2746128065264880160}
+  - component: {fileID: 4335005365259222887}
   m_Layer: 0
   m_Name: QuestObjectiveSlot
   m_TagString: Untagged
@@ -203,6 +204,20 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &4335005365259222887
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3737035528289547562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1fc8829aee567443a0a202360fece8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestObjectiveSlot
+  objectiveText: {fileID: 8303001964641939652}
+  trackingText: {fileID: 3877251719628772805}
 --- !u!1 &4458487802895792341
 GameObject:
   m_ObjectHideFlags: 0
