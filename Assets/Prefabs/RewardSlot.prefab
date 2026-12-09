@@ -222,6 +222,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1321704209554170426}
   - component: {fileID: 4636062163372166977}
+  - component: {fileID: 9095780435744264106}
   m_Layer: 0
   m_Name: RewardSlot
   m_TagString: Untagged
@@ -276,3 +277,17 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &9095780435744264106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5920209233272617363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df8065c0335c77640ae18e685b207b0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestRewardSlot
+  rewardImage: {fileID: 3176015602772014387}
+  rewardQuantityText: {fileID: 7588781573407730506}
