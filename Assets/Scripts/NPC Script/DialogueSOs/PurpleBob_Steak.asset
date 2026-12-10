@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
   lines:
   - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
-    text: "Ch\xE0o c\u1EADu, m\xECnh \u0111ang c\u1EA7n t\xECm l\u1EA1i m\u1EA5y
-      m\xF3n \u0111\u1ED3 x\u1ECBn c\u1EE7a m\xECnh."
+    text: Hey there, I am trying to find my awesome lost items.
   options: []
   requiredNPCs: []
   requiredLocations: []

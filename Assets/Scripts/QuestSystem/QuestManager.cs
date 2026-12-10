@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -36,6 +36,8 @@ public class QuestManager : MonoBehaviour
         {
             UpdateObjectiveProgress(questSO, objective);
         }
+
+        QuestEvents.OnQuestAccepted?.Invoke(questSO);
     }
     #endregion
 
@@ -63,6 +65,14 @@ public class QuestManager : MonoBehaviour
     {
         questProgress.Remove(questSO);
         completedQuests.Add(questSO);
+
+        foreach (var objective in questSO.objectives)
+        {
+            if (objective.targetItem != null && objective.requiredAmount > 0)
+            {
+                InventoryManager.Instance.RemoveItem(objective.targetItem, objective.requiredAmount);
+            }
+        }
 
         foreach (var reward in questSO.rewards)
         {

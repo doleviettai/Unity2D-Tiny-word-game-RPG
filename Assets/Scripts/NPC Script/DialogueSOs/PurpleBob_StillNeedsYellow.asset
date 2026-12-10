@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
   lines:
   - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
-    text: "\xC0, c\u1EADu g\u1EB7p Blue Bob r\u1ED3i \xE0! T\xECm gi\xFAp m\xECnh
-      c\u1EA3 Yellow n\u1EEFa nh\xE9."
+    text: Oh, you met Blue Bob! Please help me find Yellow Bob too.
   options: []
   requiredNPCs:
   - {fileID: 11400000, guid: e1ccac9a58186f648b587d5fd1556f9e, type: 2}

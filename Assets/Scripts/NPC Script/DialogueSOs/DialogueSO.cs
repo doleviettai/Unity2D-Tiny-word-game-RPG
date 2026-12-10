@@ -1,6 +1,6 @@
 using System.Collections.Generic;
-
 using UnityEngine;
+
 [CreateAssetMenu(fileName = "DialogueSO", menuName = "Dialogue/DialogueNode")]
 public class DialogueSO : ScriptableObject
 {
@@ -12,17 +12,27 @@ public class DialogueSO : ScriptableObject
     public LocationSO[] requiredLocations;
     public ItemSO[] requiredItems;
 
+    [Header("Completed Quest Requirements (Optional)")]
+    public QuestSO[] requiredCompletedQuests;
+
+    [Header("Quest Offer (Optional)")]
+    public QuestSO offerQuestOnEnd;
+
+    [Header("Quest Turn-In (Optional)")]
+    public QuestSO turnInQuestOnEnd;
+
     [Header("Conversation Flow")]
     public bool removeAfterPlay;
     public List<DialogueSO> removeTheseOnPlay = new List<DialogueSO>();
 
     public bool HasRequirements =>
-        HasAny(requiredNPCs) || HasAny(requiredLocations) || HasAny(requiredItems);
+        HasAny(requiredNPCs) || HasAny(requiredLocations) || HasAny(requiredItems) || HasAny(requiredCompletedQuests);
 
     public int GatePriority
     {
         get
         {
+            if (HasAny(requiredCompletedQuests)) return 400 + Count(requiredCompletedQuests);
             if (HasAny(requiredItems)) return 300 + Count(requiredItems);
             if (HasAny(requiredLocations)) return 200 + Count(requiredLocations);
             if (HasAny(requiredNPCs)) return 100 + Count(requiredNPCs);
@@ -39,6 +49,19 @@ public class DialogueSO : ScriptableObject
     {
         var missing = new List<string>();
         GameManager game = GameManager.Instance;
+
+        if (requiredCompletedQuests != null)
+        {
+            foreach (QuestSO quest in requiredCompletedQuests)
+            {
+                if (quest != null)
+                {
+                    bool isComplete = QuestEvents.IsQuestComplete != null && QuestEvents.IsQuestComplete(quest);
+                    if (!isComplete)
+                        missing.Add(quest.questName);
+                }
+            }
+        }
 
         if (requiredNPCs != null)
             foreach (ActorSO actor in requiredNPCs)

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
   lines:
   - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
-    text: "Ti\u1EBFc qu\xE1 nh\u1EC9, v\u1EADy th\xF4i."
+    text: Too bad, maybe next time.
   - speaker: {fileID: 11400000, guid: 7a20fdb99984a6e409e3d5551538e301, type: 2}
-    text: "H\u1EB9n g\u1EB7p l\u1EA1i c\u1EADu sau nha, Bob.\n"
+    text: See you later, Bob.
   options: []

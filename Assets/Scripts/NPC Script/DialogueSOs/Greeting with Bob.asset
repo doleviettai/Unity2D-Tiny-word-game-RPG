@@ -14,17 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dialogue
   lines:
   - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
-    text: "Ch\xE0o Night Runner! D\u1EA1o n\xE0y c\u1EADu \u0111i th\xE1m hi\u1EC3m
-      v\xF9ng \u0111\u1EA5t n\xE0y th\u1EBF n\xE0o r\u1ED3i?"
+    text: Hey Night Runner! How is your adventure in these lands going?
   - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
-    text: "Nghe n\xF3i c\u1EADu v\u1EEBa ra m\u1EAFt m\u1ED9t t\u1EADp devlog m\u1EDBi
-      cho Willard, n\xF3i v\u1EC1 ph\u1EA7n animation \u0111\xFAng kh\xF4ng?"
+    text: I heard you just released a new devlog for Willard about animation, right?
   - speaker: {fileID: 11400000, guid: 7a20fdb99984a6e409e3d5551538e301, type: 2}
-    text: "\u0110\xFAng r\u1ED3i! C\u1EADu n\xEAn gh\xE9 xem th\u1EED nh\xE9, l\u1EA7n
-      n\xE0y t\u1EDB l\xE0m m\u01B0\u1EE3t ph\u1EA7n chuy\u1EC3n \u0111\u1ED9ng h\u01A1n
-      nhi\u1EC1u \u0111\u1EA5y."
+    text: That's right! You should check it out, I made the movement much smoother this time.
   options:
-  - optionText: "K\u1EC3 th\xEAm cho m\xECnh nghe \u0111i!"
+  - optionText: Tell me more!
     nextDialogue: {fileID: 11400000, guid: 790bc5980481ea5458e32bfcea0e4202, type: 2}
-  - optionText: "Kh\xF4ng h\u1EE9ng th\xFA l\u1EAFm."
+  - optionText: Not really interested.
     nextDialogue: {fileID: 11400000, guid: ea1117dec42f9c045afbb9e821a746e8, type: 2}

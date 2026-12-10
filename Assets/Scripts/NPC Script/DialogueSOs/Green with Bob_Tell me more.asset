@@ -14,8 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
   lines:
   - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
-    text: "Ch\u1ED7 \u0111\xF3 hay c\u1EF1c k\u1EF3 lu\xF4n. C\u1EADu nh\u1EDB qua
-      xem th\u1EED nh\xE9!"
+    text: It is super cool! You should definitely check it out!
   - speaker: {fileID: 11400000, guid: 7a20fdb99984a6e409e3d5551538e301, type: 2}
-    text: "C\u1EA3m \u01A1n Bob nhi\u1EC1u, \u0111\u1EC3 m\xECnh qua ng\xF3 th\u1EED."
+    text: Thanks Bob, I will go check it out.
   options: []
+  requiredNPCs: []
+  requiredLocations: []
+  requiredItems: []
+  requiredCompletedQuests: []
+  offerQuestOnEnd: {fileID: 11400000, guid: 984be777611783246826c12143b8eeb2, type: 2}
+  turnInQuestOnEnd: {fileID: 0}
+  removeAfterPlay: 0
+  removeTheseOnPlay: []

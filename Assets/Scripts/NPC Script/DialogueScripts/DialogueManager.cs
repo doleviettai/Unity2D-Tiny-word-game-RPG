@@ -220,7 +220,10 @@ public class DialogueManager : MonoBehaviour
             !HasOptions(currentDialogue))
             dialogueCompleted = true;
 
-        if (dialogueCompleted && currentNpc != null)
+        DialogueSO endedDialogue = currentDialogue;
+        bool wasCompleted = dialogueCompleted;
+
+        if (wasCompleted && currentNpc != null)
         {
             currentNpc.MarkConversationCompleted(rootDialogue);
             GameManager.Instance?.DialogueHistory?.RecordNPC(currentNpc.actor);
@@ -237,6 +240,18 @@ public class DialogueManager : MonoBehaviour
 
         ClearChoices();
         SetDialogueVisible(false);
+
+        if (wasCompleted && endedDialogue != null)
+        {
+            if (endedDialogue.turnInQuestOnEnd != null)
+            {
+                QuestEvents.OnQuestTurnInRequested?.Invoke(endedDialogue.turnInQuestOnEnd);
+            }
+            else if (endedDialogue.offerQuestOnEnd != null)
+            {
+                QuestEvents.OnQuestOfferRequested?.Invoke(endedDialogue.offerQuestOnEnd);
+            }
+        }
     }
 
     private void ClearChoices()

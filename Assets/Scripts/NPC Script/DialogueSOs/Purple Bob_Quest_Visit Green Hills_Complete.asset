@@ -14,11 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
   lines:
   - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
-    text: "\xC0, c\u1EADu \u0111\xE3 t\u1EDBi m\u1EA5y ng\u1ECDn \u0111\u1ED3i xanh
-      r\u1ED3i \xE0."
+    text: Ah, you have visited the Green Hills.
   - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
-    text: "Quay l\u1EA1i \u0111\xF3 g\u1EB7p gi\xFAp m\xECnh ng\u01B0\u1EDDi th\u01B0\u01A1ng
-      th\u1EA5t l\u1EA1c l\xE0 Violet Bob nh\xE9."
+    text: Please head back there and meet my lost love, Violet Bob.
   options: []
   requiredNPCs: []
   requiredLocations:

@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
   lines:
   - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
-    text: "C\u1EADu c\xF3 th\u1EA5y hai anh em c\u1EE7a m\xECnh l\xE0 Blue Bob v\xE0
-      Yellow Bob kh\xF4ng?"
+    text: Have you seen my two brothers, Blue Bob and Yellow Bob?
   options: []
   requiredNPCs: []

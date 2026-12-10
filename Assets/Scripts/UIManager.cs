@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 public class UIManager : MonoBehaviour
 {
@@ -38,6 +39,11 @@ public class UIManager : MonoBehaviour
         {
             menuToggleImage.sprite = isMenuActive ? closeSprite : openSprite;
         }
+
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+        }
     }
 
     public void ToggleMenu(CanvasGroup target)
@@ -47,6 +53,11 @@ public class UIManager : MonoBehaviour
         SetMenuState(statsMenu, false);
         SetMenuState(skillsMenu, false);
         SetMenuState(questsMenu, false);
+
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+        }
 
         if (!shouldOpen)
             return;

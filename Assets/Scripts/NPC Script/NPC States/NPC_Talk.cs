@@ -20,6 +20,16 @@ public class NPC_Talk : MonoBehaviour
         if (body != null) originalBodyType = body.bodyType;
     }
 
+    private void Start()
+    {
+        QuestEvents.OnQuestAccepted += OnQuestAccepted_RemoveOfferings;
+    }
+
+    private void OnDestroy()
+    {
+        QuestEvents.OnQuestAccepted -= OnQuestAccepted_RemoveOfferings;
+    }
+
     private void OnEnable()
     {
         if (body != null)
@@ -36,6 +46,40 @@ public class NPC_Talk : MonoBehaviour
     {
         if (body != null) body.bodyType = originalBodyType;
         interactAnim?.Play("Close");
+    }
+
+    private void OnQuestAccepted_RemoveOfferings(QuestSO acceptedQuest)
+    {
+        if (acceptedQuest == null || conversations == null) return;
+
+        for (int i = conversations.Count - 1; i >= 0; i--)
+        {
+            DialogueSO convo = conversations[i];
+            if (convo == null) continue;
+
+            if (HasQuestOffer(convo, acceptedQuest, new HashSet<DialogueSO>()))
+            {
+                if (currentConversation == convo)
+                    currentConversation = null;
+                conversations.RemoveAt(i);
+            }
+        }
+    }
+
+    private static bool HasQuestOffer(DialogueSO dialogue, QuestSO targetQuest, HashSet<DialogueSO> visited)
+    {
+        if (dialogue == null || !visited.Add(dialogue)) return false;
+        if (dialogue.offerQuestOnEnd == targetQuest) return true;
+
+        if (dialogue.options != null)
+        {
+            foreach (DialogueOption opt in dialogue.options)
+            {
+                if (opt != null && HasQuestOffer(opt.nextDialogue, targetQuest, visited))
+                    return true;
+            }
+        }
+        return false;
     }
 
     public void SetPlayerInRange(bool inRange)
@@ -79,7 +123,7 @@ public class NPC_Talk : MonoBehaviour
         DialogueSO best = null;
         int bestPriority = 0;
 
-        // Item gates outrank location and NPC gates; later list entries win ties.
+        // Quest completion gates outrank item, location, and NPC gates; later list entries win ties.
         for (int i = conversations.Count - 1; i >= 0; i--)
         {
             DialogueSO dialogue = conversations[i];

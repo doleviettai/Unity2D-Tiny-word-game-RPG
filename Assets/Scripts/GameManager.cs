@@ -45,8 +45,13 @@ public class GameManager : MonoBehaviour
 
     private void ResolveNpcServices()
     {
-        DialogueManager foundDialogue = FindFirstObjectByType<DialogueManager>();
-        if (foundDialogue != null) dialogueManager = foundDialogue;
+        DialogueManager foundDialogue = FindFirstObjectByType<DialogueManager>(FindObjectsInactive.Include);
+        if (foundDialogue != null)
+        {
+            if (!foundDialogue.gameObject.activeSelf)
+                foundDialogue.gameObject.SetActive(true);
+            dialogueManager = foundDialogue;
+        }
 
         DialogueHistoryTracker foundDialogueHistory =
             FindFirstObjectByType<DialogueHistoryTracker>();

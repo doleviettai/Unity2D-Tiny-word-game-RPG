@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
   lines:
   - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
-    text: "C\u1EADu t\xECm \u0111\u1EE7 h\u1EBFt anh em c\u1EE7a m\xECnh r\u1ED3i!
-      C\u1EADu \u0111\xFAng l\xE0 anh h\xF9ng th\u1EADt \u0111\u1EA5y!"
+    text: You found both of my brothers! You truly are a hero!
   options: []
   requiredNPCs:
   - {fileID: 11400000, guid: e1ccac9a58186f648b587d5fd1556f9e, type: 2}

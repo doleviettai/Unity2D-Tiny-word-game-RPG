@@ -102,6 +102,39 @@ public class InventoryManager : MonoBehaviour
         if (quantity > 0) DropLoot(itemSO, quantity);
     }
 
+    public void RemoveItem(ItemSO itemSO, int quantity)
+    {
+        if (itemSO == null || quantity <= 0) return;
+
+        if (itemSO.isGold)
+        {
+            gold = Mathf.Max(0, gold - quantity);
+            if (goldText != null) goldText.text = gold.ToString();
+            return;
+        }
+
+        if (itemSlots == null) return;
+
+        for (int i = 0; i < itemSlots.Length && quantity > 0; i++)
+        {
+            InventorySlot slot = itemSlots[i];
+            if (slot == null || slot.itemSO != itemSO || slot.quantity <= 0)
+                continue;
+
+            int removed = Mathf.Min(slot.quantity, quantity);
+            slot.quantity -= removed;
+            quantity -= removed;
+
+            if (slot.quantity <= 0)
+            {
+                slot.quantity = 0;
+                slot.itemSO = null;
+            }
+
+            slot.UpdateUI();
+        }
+    }
+
     public void DropItem(InventorySlot slot)
     {
         DropLoot(slot.itemSO, 1);

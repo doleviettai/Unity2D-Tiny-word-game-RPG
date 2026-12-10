@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
   lines:
   - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
-    text: "\xC0, c\u1EADu t\xECm th\u1EA5y m\u1EA5y m\xF3n \u0111\u1ED3 x\u1ECBn
-      c\u1EE7a m\xECnh r\u1ED3i \xE0. Nh\u1EDB d\xF9ng ch\xFAng \u0111\u1EA5y nh\xE9."
+    text: Ah, you found my awesome items! Make sure to put them to good use.
   options: []
   requiredNPCs: []
   requiredLocations: []

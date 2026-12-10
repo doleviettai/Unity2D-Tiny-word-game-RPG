@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
   lines:
   - speaker: {fileID: 11400000, guid: 451bb0a3f90d45246874a45efcb5aef9, type: 2}
-    text: "M\xECnh ch\u01B0a n\xF3i chuy\u1EC7n v\u1EDBi c\u1EADu \u0111\xE2u, khi
-      n\xE0o t\xECm th\u1EA5y Blue th\xEC quay l\u1EA1i nh\xE9."
+    text: I'm not talking to you yet. Come back once you've found Blue.
   options: []
   requiredNPCs: []
