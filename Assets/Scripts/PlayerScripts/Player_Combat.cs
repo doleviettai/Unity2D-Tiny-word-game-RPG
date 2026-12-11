@@ -34,8 +34,7 @@ public class Player_Combat : MonoBehaviour
 
     public void DealDamage()
     {
-        StatsManager.Instance.damage += 1;
-        statsUi.UpdateDamage();
+        StatsManager.Instance.UpdateDamage(1);
 
         Collider2D[] enemies = Physics2D.OverlapCircleAll(attackPoint.position, StatsManager.Instance.weaponRange, enemyLayers);
 

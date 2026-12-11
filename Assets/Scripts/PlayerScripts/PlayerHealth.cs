@@ -16,8 +16,8 @@ public class PlayerHealth : MonoBehaviour
 
     public void ChangeHealth(int amount)
     {
-        StatsManager.Instance.currentHealth += amount;
-        healthTextAnim.Play("TextUpdate");
+        StatsManager.Instance.UpdateHealth(amount);
+        if (healthTextAnim != null) healthTextAnim.Play("TextUpdate");
         healthText.text = $"Máu: {StatsManager.Instance.currentHealth}/{StatsManager.Instance.maxHealth}";
         if(StatsManager.Instance.currentHealth <= 0)
         {

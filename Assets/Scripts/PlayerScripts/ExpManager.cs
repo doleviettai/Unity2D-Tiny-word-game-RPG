@@ -13,6 +13,7 @@ public class ExpManager : MonoBehaviour
     public TMP_Text currentLevelText;
 
     public static event Action<int> OnLevelUp;
+    public event Action OnProgressChanged;
 
     private void Start()
     {
@@ -59,8 +60,12 @@ public class ExpManager : MonoBehaviour
 
     public void UpdateUI()
     {
-        expSlider.maxValue = expToLevel;
-        expSlider.value = currentExp;
-        currentLevelText.text = "Cấp: " + level;
+        if (expSlider != null)
+        {
+            expSlider.maxValue = expToLevel;
+            expSlider.value = currentExp;
+        }
+        if (currentLevelText != null) currentLevelText.text = "Cấp: " + level;
+        OnProgressChanged?.Invoke();
     }
 }
