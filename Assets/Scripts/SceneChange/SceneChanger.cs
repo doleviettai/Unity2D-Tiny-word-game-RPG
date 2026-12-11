@@ -32,7 +32,19 @@ public class SceneChanger : MonoBehaviour
             game.LocationHistory.RecordScene(SceneManager.GetActiveScene().name);
         }
 
-        if (player != null) player.position = newPlayerPosition;
+        if (player != null)
+        {
+            Rigidbody2D body = player.GetComponent<Rigidbody2D>();
+            if (body != null)
+            {
+                body.linearVelocity = Vector2.zero;
+                body.angularVelocity = 0f;
+                body.position = newPlayerPosition;
+            }
+
+            player.position = newPlayerPosition;
+            Physics2D.SyncTransforms();
+        }
         SceneManager.LoadScene(sceneToLoad);
     }
 
