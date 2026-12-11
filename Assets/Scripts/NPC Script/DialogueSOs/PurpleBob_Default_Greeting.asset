@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
   lines:
   - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
-    text: Hello there!
+    text: "Chào bạn! Nhấn K để tiếp tục trò chuyện, nhấn L để kết thúc."
   options: []
   requiredNPCs: []
   requiredLocations: []

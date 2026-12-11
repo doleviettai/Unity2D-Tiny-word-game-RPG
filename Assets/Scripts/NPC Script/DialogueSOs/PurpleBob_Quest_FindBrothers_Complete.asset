@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
   lines:
   - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
-    text: You found both of my brothers! You truly are a hero!
+    text: "Bạn đã tìm thấy cả hai anh em của tôi! Cảm ơn bạn rất nhiều!"
   options: []
   requiredNPCs:
   - {fileID: 11400000, guid: e1ccac9a58186f648b587d5fd1556f9e, type: 2}

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 665077af2920a6a4ba975aeabc7d4713, type: 3}
   m_Name: Femur
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
-  itemName: Steak
-  itemDescription: 
+  itemName: "Xương đùi"
+  itemDescription: "Một khúc xương dùng làm vũ khí."
   icon: {fileID: 4349915267927364619, guid: 3edc706e527909642adf377287d6a379, type: 3}
   isGold: 0
   stackSize: 3

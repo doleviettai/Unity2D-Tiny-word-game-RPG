@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dialogue
   lines:
   - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
-    text: Hey Night Runner! How is your adventure in these lands going?
+    text: "Chào lữ khách! Chuyến phiêu lưu của bạn đến đâu rồi?"
   - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
-    text: I heard you just released a new devlog for Willard about animation, right?
+    text: "Tôi có một việc cần bạn giúp: thu thập nấm và khám phá Đồi Xanh. Bạn có muốn nghe thêm không?"
   - speaker: {fileID: 11400000, guid: 7a20fdb99984a6e409e3d5551538e301, type: 2}
-    text: That's right! You should check it out, I made the movement much smoother this time.
+    text: "Tôi sẵn sàng. Hãy cho tôi biết cần làm gì."
   options:
-  - optionText: Tell me more!
+  - optionText: "Hãy nói thêm!"
     nextDialogue: {fileID: 11400000, guid: 790bc5980481ea5458e32bfcea0e4202, type: 2}
-  - optionText: Not really interested.
+  - optionText: "Để lúc khác nhé."
     nextDialogue: {fileID: 11400000, guid: ea1117dec42f9c045afbb9e821a746e8, type: 2}

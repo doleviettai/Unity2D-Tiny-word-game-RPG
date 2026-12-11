@@ -1015,12 +1015,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Skills Panel
-
-'
+  m_text: "Kỹ năng"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
+  m_sharedMaterial: {fileID: -8387120485116165159, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1047,9 +1045,9 @@ MonoBehaviour:
   m_fontSize: 120
   m_fontSizeBase: 120
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 54
+  m_fontSizeMax: 120
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -1154,10 +1152,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Combat
+  m_text: "Chiến đấu"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
+  m_sharedMaterial: {fileID: -8387120485116165159, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1184,9 +1182,9 @@ MonoBehaviour:
   m_fontSize: 60
   m_fontSizeBase: 60
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 27
+  m_fontSizeMax: 60
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
@@ -1493,10 +1491,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Skill point: 10'
+  m_text: "Điểm kỹ năng: 10"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
+  m_sharedMaterial: {fileID: -8387120485116165159, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1523,9 +1521,9 @@ MonoBehaviour:
   m_fontSize: 36
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 16.2
+  m_fontSizeMax: 36
   m_fontStyle: 0
   m_HorizontalAlignment: 4
   m_VerticalAlignment: 512
@@ -1706,10 +1704,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Magic
+  m_text: "Phép thuật"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
+  m_sharedMaterial: {fileID: -8387120485116165159, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1736,9 +1734,9 @@ MonoBehaviour:
   m_fontSize: 60
   m_fontSizeBase: 60
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 27
+  m_fontSizeMax: 60
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
@@ -1922,10 +1920,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Stats
+  m_text: "Chỉ số"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
+  m_sharedMaterial: {fileID: -8387120485116165159, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1952,9 +1950,9 @@ MonoBehaviour:
   m_fontSize: 120
   m_fontSizeBase: 120
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 54
+  m_fontSizeMax: 120
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
@@ -2108,7 +2106,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 5285790078054684611, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_Pivot.x
@@ -2265,7 +2263,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 5285790078054684611, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_Pivot.x
@@ -2414,7 +2412,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 5285790078054684611, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_Pivot.x
@@ -2571,7 +2569,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 5285790078054684611, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_Pivot.x
@@ -2720,7 +2718,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 5285790078054684611, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_Pivot.x
@@ -2994,7 +2992,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4549707310884379371, guid: a0812c8a9acebb3489cd8126271e8858, type: 3}
       propertyPath: m_text
-      value: ' Strenth:00'
+      value: "Sức mạnh: 00"
       objectReference: {fileID: 0}
     - target: {fileID: 8263479136461256711, guid: a0812c8a9acebb3489cd8126271e8858, type: 3}
       propertyPath: m_Pivot.x
@@ -3129,7 +3127,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 5285790078054684611, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_Pivot.x
@@ -3423,7 +3421,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 5285790078054684611, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_Pivot.x
@@ -3572,7 +3570,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 5285790078054684611, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_Pivot.x
@@ -3721,7 +3719,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 5285790078054684611, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_Pivot.x
@@ -3878,7 +3876,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_fontSize
@@ -4055,7 +4053,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 5285790078054684611, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_Pivot.x
@@ -4212,7 +4210,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 5285790078054684611, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_Pivot.x
@@ -4361,7 +4359,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 5285790078054684611, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_Pivot.x
@@ -4510,7 +4508,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 5285790078054684611, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_Pivot.x
@@ -4671,7 +4669,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 5285790078054684611, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_Pivot.x
@@ -4828,7 +4826,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 5285790078054684611, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_Pivot.x
@@ -4985,7 +4983,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 5285790078054684611, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_Pivot.x
@@ -5134,7 +5132,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 5285790078054684611, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_Pivot.x
@@ -5291,7 +5289,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 5285790078054684611, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_Pivot.x
@@ -5432,7 +5430,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 5285790078054684611, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_Pivot.x
@@ -5581,7 +5579,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 5285790078054684611, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_Pivot.x
@@ -5706,7 +5704,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4549707310884379371, guid: a0812c8a9acebb3489cd8126271e8858, type: 3}
       propertyPath: m_text
-      value: ' Strenth:00'
+      value: "Sức mạnh: 00"
       objectReference: {fileID: 0}
     - target: {fileID: 8263479136461256711, guid: a0812c8a9acebb3489cd8126271e8858, type: 3}
       propertyPath: m_Pivot.x
@@ -5833,7 +5831,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791425209814734765, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_text
-      value: Locked
+      value: "Chưa mở"
       objectReference: {fileID: 0}
     - target: {fileID: 5285790078054684611, guid: ff544fbdf11b1b24e891eb2f6175550a, type: 3}
       propertyPath: m_Pivot.x

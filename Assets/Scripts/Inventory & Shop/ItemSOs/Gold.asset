@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 665077af2920a6a4ba975aeabc7d4713, type: 3}
   m_Name: Gold
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
-  itemName: Gold
-  itemDescription: Gold hard cash
+  itemName: "Vàng"
+  itemDescription: "Tiền dùng để mua vật phẩm ở cửa hàng."
   icon: {fileID: -5186603844909537218, guid: 9bbb827d8c8958b499150f3c7a2db05a, type: 3}
   isGold: 1
   currentHealth: 0

@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f42ec41f6ac42648b305c0eba5c73ae, type: 3}
   m_Name: toxic_3
   m_EditorClassIdentifier: Assembly-CSharp::SkillSO
-  skillName: Toxic 3
+  skillName: "Độc 3"
   maxLevel: 5
   skillIcon: {fileID: 6920829028273540874, guid: 5f60f6fa9e772844786c19800051c383, type: 3}

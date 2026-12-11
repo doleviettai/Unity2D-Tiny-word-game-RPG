@@ -118,11 +118,11 @@ public class QuestManager : MonoBehaviour
         int currentAmount = GetCurrentAmount(questSO, objective);
 
         if (currentAmount >= objective.requiredAmount)
-            return "Complete";
+            return "Hoàn thành";
         else if (objective.targetItem != null)
             return $"{currentAmount}/{objective.requiredAmount}";
         else
-            return "In Progress";
+            return "Đang làm";
     }
 
     public int GetCurrentAmount(QuestSO questSO, QuestObjective objective)

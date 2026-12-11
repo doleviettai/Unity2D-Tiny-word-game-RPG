@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f42ec41f6ac42648b305c0eba5c73ae, type: 3}
   m_Name: fire_3
   m_EditorClassIdentifier: Assembly-CSharp::SkillSO
-  skillName: Fire 3
+  skillName: "Lửa 3"
   maxLevel: 5
   skillIcon: {fileID: 6734237056663082788, guid: 3924cf7e4c783e74ca7414573d8761a2, type: 3}

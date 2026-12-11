@@ -16,13 +16,14 @@ public class SkillManager : MonoBehaviour
 
     private void HandleAbilityPointSpent(SkillSlot slot)
     {
-        string skillName = slot.skillSO.skillName;
+        // Asset names are stable identifiers; skillName is translated for display.
+        string skillName = slot.skillSO.name;
 
-        if (skillName.StartsWith("Max Health Boost"))
+        if (skillName.StartsWith("MaxHealthBoost"))
         {
             StatsManager.Instance.UpdateMaxHealth(1);
         }
-        else if (skillName.StartsWith("Sword Slash"))
+        else if (skillName.StartsWith("CombatUnlock"))
         {
             combat.enabled = true;
         }

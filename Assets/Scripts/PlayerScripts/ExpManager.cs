@@ -61,6 +61,6 @@ public class ExpManager : MonoBehaviour
     {
         expSlider.maxValue = expToLevel;
         expSlider.value = currentExp;
-        currentLevelText.text = "Lv: " + level;
+        currentLevelText.text = "Cấp: " + level;
     }
 }

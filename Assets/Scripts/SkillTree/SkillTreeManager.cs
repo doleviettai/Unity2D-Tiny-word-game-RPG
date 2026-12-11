@@ -62,6 +62,6 @@ public class SkillTreeManager : MonoBehaviour
     public void UpdateAbilityPoint(int amount)
     {
         availablePoints += amount;
-        pointsText.text = "Point: " + availablePoints;
+        pointsText.text = "Điểm: " + availablePoints;
     }
 }

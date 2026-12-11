@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: The Green Hills
   m_EditorClassIdentifier: Assembly-CSharp::LocationSO
   locationID: Hills1_1
-  displayName: The Green Hills
+  displayName: "Đồi Xanh"

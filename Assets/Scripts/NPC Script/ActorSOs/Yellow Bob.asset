@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b94c23ec676c9db46804ea4aeb003ea2, type: 3}
   m_Name: Yellow Bob
   m_EditorClassIdentifier: Assembly-CSharp::ActorSO
-  actorName: Yellow Bob
+  actorName: "Bob Vàng"
   portrait: {fileID: -4395808749404051810, guid: 3db1bef7f40b38b4faf830f42e28bf09, type: 3}

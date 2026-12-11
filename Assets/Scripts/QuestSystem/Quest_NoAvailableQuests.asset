@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 259d01b58bab1f4498c0269702919884, type: 3}
   m_Name: Quest_NoAvailableQuests
   m_EditorClassIdentifier: Assembly-CSharp::QuestSO
-  questName: No Available Quests
-  questDescription: Check back later for new quests!
+  questName: "Chưa có nhiệm vụ"
+  questDescription: "Hãy quay lại sau để nhận nhiệm vụ mới!"
   questLevel: 0
   objectives: []
   rewards: []

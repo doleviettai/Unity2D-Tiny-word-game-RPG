@@ -74,7 +74,7 @@ public class SkillSlot : MonoBehaviour
         else
         {
             skillButton.interactable = false;
-            skillLevelText.text = "Locked";
+            skillLevelText.text = "Chưa mở";
             skillIcon.color = Color.grey;
         }
     }

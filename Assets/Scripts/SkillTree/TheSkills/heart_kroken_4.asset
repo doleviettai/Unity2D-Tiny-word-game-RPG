@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f42ec41f6ac42648b305c0eba5c73ae, type: 3}
   m_Name: heart_kroken_4
   m_EditorClassIdentifier: Assembly-CSharp::SkillSO
-  skillName: heart broken 3
+  skillName: "Tan vỡ 3"
   maxLevel: 5
   skillIcon: {fileID: 5237681894992149705, guid: 3f9892cdec261c34f82876b17e46fd7c, type: 3}

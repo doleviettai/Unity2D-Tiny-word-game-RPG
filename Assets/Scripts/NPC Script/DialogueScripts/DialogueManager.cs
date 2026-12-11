@@ -176,7 +176,7 @@ public class DialogueManager : MonoBehaviour
 
         Button button = choiceButtons[0];
         TMP_Text label = button.GetComponentInChildren<TMP_Text>();
-        if (label != null) label.text = "Close";
+        if (label != null) label.text = "Đóng (L)";
 
         closeChoiceVisible = true;
         dialogueCompleted = true;

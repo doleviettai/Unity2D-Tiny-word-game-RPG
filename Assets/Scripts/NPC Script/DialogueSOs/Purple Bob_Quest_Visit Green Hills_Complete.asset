@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
   lines:
   - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
-    text: Ah, you have visited the Green Hills.
+    text: "Bạn đã ghé thăm Đồi Xanh rồi à."
   - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
-    text: Please head back there and meet my lost love, Violet Bob.
+    text: "Hãy quay lại đó và tìm người thương thất lạc của tôi, Violet Bob."
   options: []
   requiredNPCs: []
   requiredLocations:

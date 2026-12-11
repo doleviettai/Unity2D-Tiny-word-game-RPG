@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
   lines:
   - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
-    text: Too bad, maybe next time.
+    text: "Tiếc quá, vậy để lần sau nhé."
   - speaker: {fileID: 11400000, guid: 7a20fdb99984a6e409e3d5551538e301, type: 2}
-    text: See you later, Bob.
+    text: "Hẹn gặp lại, Bob."
   options: []

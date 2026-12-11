@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b94c23ec676c9db46804ea4aeb003ea2, type: 3}
   m_Name: Purple Bob
   m_EditorClassIdentifier: Assembly-CSharp::ActorSO
-  actorName: Purple Bob
+  actorName: "Bob Tím"
   portrait: {fileID: -7151335025817718036, guid: 8bc26914c85b5e742bac9e12cbac216d, type: 3}

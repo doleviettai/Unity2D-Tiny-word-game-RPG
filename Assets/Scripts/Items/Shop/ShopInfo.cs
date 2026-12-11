@@ -37,22 +37,22 @@ public class ShopInfo : MonoBehaviour
         List<string> stats = new List<string>();
         if(itemSO.currentHealth > 0)
         {
-            stats.Add($"Health: {itemSO.currentHealth.ToString()}");
+            stats.Add($"Hồi máu: {itemSO.currentHealth.ToString()}");
         }
 
         if (itemSO.damage > 0)
         {
-            stats.Add($"Damage: {itemSO.damage.ToString()}");
+            stats.Add($"Sát thương: {itemSO.damage.ToString()}");
         }
 
         if (itemSO.speed > 0)
         {
-            stats.Add($"Speed: {itemSO.speed.ToString()}");
+            stats.Add($"Tốc độ: {itemSO.speed.ToString()}");
         }
 
         if (itemSO.duration > 0)
         {
-            stats.Add($"Duration: {itemSO.duration.ToString()}");
+            stats.Add($"Thời gian: {itemSO.duration.ToString()}");
         }
 
         if(stats.Count <= 0)

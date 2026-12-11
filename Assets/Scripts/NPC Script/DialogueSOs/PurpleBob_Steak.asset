@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
   lines:
   - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
-    text: Hey there, I am trying to find my awesome lost items.
+    text: "Chào bạn! Tôi đang tìm thịt nướng và vàng bị thất lạc. Bạn có thể giúp tôi không?"
   options: []
   requiredNPCs: []
   requiredLocations: []

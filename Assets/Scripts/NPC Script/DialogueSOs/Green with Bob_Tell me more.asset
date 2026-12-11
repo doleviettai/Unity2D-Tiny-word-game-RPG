@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
   lines:
   - speaker: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
-    text: It is super cool! You should definitely check it out!
+    text: "Hãy thu thập 3 cây nấm, ghé Đồi Xanh rồi nói chuyện với Bob Xanh. Sau đó quay lại đây nhận thưởng nhé!"
   - speaker: {fileID: 11400000, guid: 7a20fdb99984a6e409e3d5551538e301, type: 2}
-    text: Thanks Bob, I will go check it out.
+    text: "Cảm ơn Bob, tôi sẽ lên đường ngay."
   options: []
   requiredNPCs: []
   requiredLocations: []

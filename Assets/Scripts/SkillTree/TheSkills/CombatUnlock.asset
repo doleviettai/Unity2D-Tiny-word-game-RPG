@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f42ec41f6ac42648b305c0eba5c73ae, type: 3}
   m_Name: CombatUnlock
   m_EditorClassIdentifier: Assembly-CSharp::SkillSO
-  skillName: Sword Slash
+  skillName: "Chém kiếm"
   maxLevel: 1
   skillIcon: {fileID: 737231511072755166, guid: ccc7178edee4c1748894314985e97dae, type: 3}

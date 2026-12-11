@@ -20,12 +20,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'OPTION
-
-'
+  m_text: "Lựa chọn"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3c7fee2a25dc49d4784c7c8ce0dc86d2, type: 2}
-  m_sharedMaterial: {fileID: -292512789446802413, guid: 3c7fee2a25dc49d4784c7c8ce0dc86d2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
+  m_sharedMaterial: {fileID: -8387120485116165159, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -52,9 +50,9 @@ MonoBehaviour:
   m_fontSize: 56
   m_fontSizeBase: 56
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 25.2
+  m_fontSizeMax: 56
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -468,12 +466,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'OPTION
-
-'
+  m_text: "Lựa chọn"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3c7fee2a25dc49d4784c7c8ce0dc86d2, type: 2}
-  m_sharedMaterial: {fileID: -292512789446802413, guid: 3c7fee2a25dc49d4784c7c8ce0dc86d2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
+  m_sharedMaterial: {fileID: -8387120485116165159, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -500,9 +496,9 @@ MonoBehaviour:
   m_fontSize: 56
   m_fontSizeBase: 56
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 25.2
+  m_fontSizeMax: 56
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -982,10 +978,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Bob The NPC '
+  m_text: "Bob Tím"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3c7fee2a25dc49d4784c7c8ce0dc86d2, type: 2}
-  m_sharedMaterial: {fileID: -292512789446802413, guid: 3c7fee2a25dc49d4784c7c8ce0dc86d2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
+  m_sharedMaterial: {fileID: -8387120485116165159, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1012,8 +1008,8 @@ MonoBehaviour:
   m_fontSize: 72
   m_fontSizeBase: 72
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 32.4
   m_fontSizeMax: 72
   m_fontStyle: 16
   m_HorizontalAlignment: 1
@@ -1463,12 +1459,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: New TextNew TextNew TextNew TextNew TextNew TextNew TextNew TextNew TextNew
-    TextNew TextNew TextNew TextNew TextNew TextNew TextNew TextNew TextNew TextNew
-    TextNew TextNew TextNew TextN
+  m_text: "Nhấn K để trò chuyện, L để kết thúc."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 6c8990098ff3d914fab6ceaa1a43177e, type: 2}
-  m_sharedMaterial: {fileID: -292512789446802413, guid: 6c8990098ff3d914fab6ceaa1a43177e, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
+  m_sharedMaterial: {fileID: -8387120485116165159, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1495,9 +1489,9 @@ MonoBehaviour:
   m_fontSize: 56
   m_fontSizeBase: 56
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 25.2
+  m_fontSizeMax: 56
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -1641,12 +1635,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'OPTION
-
-'
+  m_text: "Lựa chọn"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3c7fee2a25dc49d4784c7c8ce0dc86d2, type: 2}
-  m_sharedMaterial: {fileID: -292512789446802413, guid: 3c7fee2a25dc49d4784c7c8ce0dc86d2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
+  m_sharedMaterial: {fileID: -8387120485116165159, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1673,9 +1665,9 @@ MonoBehaviour:
   m_fontSize: 56
   m_fontSizeBase: 56
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 25.2
+  m_fontSizeMax: 56
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -1798,12 +1790,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'OPTION
-
-'
+  m_text: "Lựa chọn"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3c7fee2a25dc49d4784c7c8ce0dc86d2, type: 2}
-  m_sharedMaterial: {fileID: -292512789446802413, guid: 3c7fee2a25dc49d4784c7c8ce0dc86d2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
+  m_sharedMaterial: {fileID: -8387120485116165159, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1830,9 +1820,9 @@ MonoBehaviour:
   m_fontSize: 56
   m_fontSizeBase: 56
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 25.2
+  m_fontSizeMax: 56
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256

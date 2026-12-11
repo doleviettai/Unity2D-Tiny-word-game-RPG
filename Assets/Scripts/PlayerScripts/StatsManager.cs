@@ -37,7 +37,7 @@ public class StatsManager : MonoBehaviour
     public void UpdateMaxHealth(int amount)
     {
         maxHealth += amount;
-        healthText.text = "HP: " + currentHealth + "/" + maxHealth;
+        healthText.text = "Máu: " + currentHealth + "/" + maxHealth;
     }
 
     public void UpdateHealth(int amount)
@@ -47,7 +47,7 @@ public class StatsManager : MonoBehaviour
         {
             currentHealth = maxHealth;
         }
-        healthText.text = "HP: " + currentHealth + "/" + maxHealth;
+        healthText.text = "Máu: " + currentHealth + "/" + maxHealth;
     }
 
     public void UpdateSpeed(int amount)

@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b94c23ec676c9db46804ea4aeb003ea2, type: 3}
   m_Name: Night Runner
   m_EditorClassIdentifier: Assembly-CSharp::ActorSO
-  actorName: Night Runner
+  actorName: "Lữ khách"
   portrait: {fileID: 1448252480329919801, guid: dc6ec5b1cd557ee4b83a3a676040b7c3, type: 3}

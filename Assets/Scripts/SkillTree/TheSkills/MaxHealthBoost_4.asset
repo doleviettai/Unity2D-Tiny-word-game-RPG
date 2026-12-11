@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f42ec41f6ac42648b305c0eba5c73ae, type: 3}
   m_Name: MaxHealthBoost_4
   m_EditorClassIdentifier: Assembly-CSharp::SkillSO
-  skillName: Max Health Boost 4
+  skillName: "Tăng máu tối đa 4"
   maxLevel: 5
   skillIcon: {fileID: 5461583279877749565, guid: 5c2fa125afbc6b14b814431a5509e566, type: 3}

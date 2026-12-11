@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f42ec41f6ac42648b305c0eba5c73ae, type: 3}
   m_Name: thunder_1
   m_EditorClassIdentifier: Assembly-CSharp::SkillSO
-  skillName: Thunder 1
+  skillName: "Sấm sét 1"
   maxLevel: 5
   skillIcon: {fileID: 456767350700619442, guid: fddf358692f4e4b408d57fda542ae8da, type: 3}

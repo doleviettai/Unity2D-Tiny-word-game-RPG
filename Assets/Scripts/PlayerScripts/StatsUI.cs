@@ -41,12 +41,12 @@ public class StatsUI : MonoBehaviour
 
     public void UpdateDamage()
     {
-        statsSlots[0].GetComponentInChildren<TMP_Text>().text = "Damge:"+ StatsManager.Instance.damage;
+        statsSlots[0].GetComponentInChildren<TMP_Text>().text = "Sát thương: "+ StatsManager.Instance.damage;
     }
 
     public void UpdateSpeed()
     {
-        statsSlots[1].GetComponentInChildren<TMP_Text>().text = "Speed:" + StatsManager.Instance.speed;
+        statsSlots[1].GetComponentInChildren<TMP_Text>().text = "Tốc độ: " + StatsManager.Instance.speed;
     }
 
     public void UpdateAllStats()

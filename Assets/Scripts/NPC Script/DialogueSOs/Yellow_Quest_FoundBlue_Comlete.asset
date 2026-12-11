@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
   lines:
   - speaker: {fileID: 11400000, guid: 262fee988d5517c4da98f3d7ce9535f3, type: 2}
-    text: Hello, I am Yellow Bob!
+    text: "Chào bạn, tôi là Bob Vàng!"
   options: []
   requiredNPCs:
   - {fileID: 11400000, guid: e1ccac9a58186f648b587d5fd1556f9e, type: 2}

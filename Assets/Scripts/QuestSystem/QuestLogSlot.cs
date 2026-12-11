@@ -17,7 +17,7 @@ public class QuestLogSlot : MonoBehaviour
         if (currentQuest != null)
         {
             if (questNameText != null) questNameText.text = currentQuest.questName;
-            if (questLevelText != null) questLevelText.text = "Lv. " + currentQuest.questLevel.ToString();
+            if (questLevelText != null) questLevelText.text = "Cấp " + currentQuest.questLevel.ToString();
         }
     }
 
@@ -27,7 +27,7 @@ public class QuestLogSlot : MonoBehaviour
         if (questSO == null || questNameText == null || questLevelText == null) return;
 
         questNameText.text = questSO.questName;
-        questLevelText.text = "Lv. " + questSO.questLevel.ToString();
+        questLevelText.text = "Cấp " + questSO.questLevel.ToString();
         gameObject.SetActive(true);
     }
 

@@ -505,10 +505,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Stuff abount the item
+  m_text: "Thông tin vật phẩm"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
+  m_sharedMaterial: {fileID: -8387120485116165159, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -535,9 +535,9 @@ MonoBehaviour:
   m_fontSize: 16
   m_fontSizeBase: 16
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 12
+  m_fontSizeMax: 16
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -642,12 +642,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Item Name
-
-'
+  m_text: "Vật phẩm"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
+  m_sharedMaterial: {fileID: -8387120485116165159, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -674,9 +672,9 @@ MonoBehaviour:
   m_fontSize: 36
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 16.2
+  m_fontSizeMax: 36
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -1838,7 +1836,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2653271180437061084, guid: 09e0a49d3c34e7c4a9ef16b614027f18, type: 3}
       propertyPath: m_text
-      value: Armour
+      value: "Giáp"
       objectReference: {fileID: 0}
     - target: {fileID: 3470635865509581087, guid: 09e0a49d3c34e7c4a9ef16b614027f18, type: 3}
       propertyPath: m_Pivot.x
@@ -2940,7 +2938,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2653271180437061084, guid: 09e0a49d3c34e7c4a9ef16b614027f18, type: 3}
       propertyPath: m_text
-      value: Weapon
+      value: "Vũ khí"
       objectReference: {fileID: 0}
     - target: {fileID: 3470635865509581087, guid: 09e0a49d3c34e7c4a9ef16b614027f18, type: 3}
       propertyPath: m_Pivot.x

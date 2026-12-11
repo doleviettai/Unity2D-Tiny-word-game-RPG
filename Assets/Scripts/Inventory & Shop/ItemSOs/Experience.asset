@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 665077af2920a6a4ba975aeabc7d4713, type: 3}
   m_Name: Experience
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
-  itemName: Experience
-  itemDescription: 
+  itemName: "Kinh nghiệm"
+  itemDescription: "Nhận kinh nghiệm để tăng cấp."
   icon: {fileID: 456767350700619442, guid: fddf358692f4e4b408d57fda542ae8da, type: 3}
   isGold: 0
   isEXP: 1
