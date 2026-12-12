@@ -38,15 +38,18 @@ public class InventorySlot : MonoBehaviour , IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (GameplayModal.IsBlockingInventory) return;
         if(quantity > 0)
         {
             if (eventData.button == PointerEventData.InputButton.Left)
             {
                 if(activeShop != null)
                 {
+                    var soldItem = itemSO;
                     activeShop.SellItem(itemSO);
                     quantity--;
                     UpdateUI();
+                    inventoryManager.NotifyChanged(soldItem);
                 }
                 else
                 {
@@ -75,12 +78,14 @@ public class InventorySlot : MonoBehaviour , IPointerClickHandler
 
         if (itemSO != null)
         {
+            if (itemImage == null || quantityText == null) return;
             itemImage.sprite = itemSO.icon;
             itemImage.gameObject.SetActive(true);
             quantityText.text = quantity.ToString();
         }
         else
         {
+            if (itemImage == null || quantityText == null) return;
             itemImage.gameObject.SetActive(false);
             quantityText.text = "";
         }

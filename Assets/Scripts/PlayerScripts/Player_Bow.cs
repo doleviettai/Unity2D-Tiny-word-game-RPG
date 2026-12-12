@@ -18,6 +18,7 @@ public class Player_Bow : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (GameplayModal.IsOpen) return;
         shootTimer -= Time.deltaTime;
         HandleAiming();
         if (Input.GetButtonDown("Shoot") && shootTimer <= 0)
@@ -55,6 +56,7 @@ public class Player_Bow : MonoBehaviour
 
     public void Shoot()
     {
+        if (GameplayModal.IsOpen) return;
         if(shootTimer <= 0)
         {
             Arrow arrow = Instantiate(arrowPrefab, launchPoint.position, Quaternion.identity).GetComponent<Arrow>();

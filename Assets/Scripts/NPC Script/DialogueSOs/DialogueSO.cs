@@ -6,6 +6,9 @@ public class DialogueSO : ScriptableObject
 {
     public DialogueLine[] lines;
     public DialogueOption[] options;
+    [Header("Per-quest condition (optional; does not use global NPC history)")]
+    public QuestDialogueCondition questCondition;
+    public QuestSO confirmQuestOnEnd;
 
     [Header("Conditional Requirements")]
     public ActorSO[] requiredNPCs;
@@ -26,12 +29,13 @@ public class DialogueSO : ScriptableObject
     public List<DialogueSO> removeTheseOnPlay = new List<DialogueSO>();
 
     public bool HasRequirements =>
-        HasAny(requiredNPCs) || HasAny(requiredLocations) || HasAny(requiredItems) || HasAny(requiredCompletedQuests);
+        (questCondition != null && questCondition.quest != null) || HasAny(requiredNPCs) || HasAny(requiredLocations) || HasAny(requiredItems) || HasAny(requiredCompletedQuests);
 
     public int GatePriority
     {
         get
         {
+            if (questCondition != null && questCondition.quest != null) return 500;
             if (HasAny(requiredCompletedQuests)) return 400 + Count(requiredCompletedQuests);
             if (HasAny(requiredItems)) return 300 + Count(requiredItems);
             if (HasAny(requiredLocations)) return 200 + Count(requiredLocations);
@@ -48,6 +52,8 @@ public class DialogueSO : ScriptableObject
     public string GetMissingRequirements()
     {
         var missing = new List<string>();
+        if (questCondition != null && questCondition.quest != null && !questCondition.Matches())
+            missing.Add("Quest dialogue condition");
         GameManager game = GameManager.Instance;
 
         if (requiredCompletedQuests != null)

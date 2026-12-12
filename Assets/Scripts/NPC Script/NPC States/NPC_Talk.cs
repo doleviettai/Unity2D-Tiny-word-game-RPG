@@ -7,6 +7,7 @@ public class NPC_Talk : MonoBehaviour
     public List<DialogueSO> conversations = new List<DialogueSO>();
     public DialogueSO currentConversation;
     public ActorSO actor;
+    public bool useConversationOrder;
 
     private Rigidbody2D body;
     private RigidbodyType2D originalBodyType;
@@ -38,14 +39,14 @@ public class NPC_Talk : MonoBehaviour
             body.bodyType = RigidbodyType2D.Kinematic;
         }
 
-        npcAnimator?.Play("Idle");
+        if (npcAnimator != null && npcAnimator.isActiveAndEnabled) npcAnimator.Play("Idle");
         UpdateInteractIcon();
     }
 
     private void OnDisable()
     {
         if (body != null) body.bodyType = originalBodyType;
-        interactAnim?.Play("Close");
+        if (interactAnim != null && interactAnim.isActiveAndEnabled) interactAnim.Play("Close");
     }
 
     private void OnQuestAccepted_RemoveOfferings(QuestSO acceptedQuest)
@@ -90,7 +91,7 @@ public class NPC_Talk : MonoBehaviour
         GameManager game = GameManager.Instance;
         if (!inRange && game != null && game.Dialogue != null &&
             game.Dialogue.IsDialogueFor(this))
-            game.Dialogue.EndDialogue();
+            game.Dialogue.CancelDialogue();
     }
 
     private void Update()
@@ -119,6 +120,10 @@ public class NPC_Talk : MonoBehaviour
     private DialogueSO GetAvailableConversation()
     {
         if (conversations == null) return null;
+
+        if (useConversationOrder)
+            foreach (var dialogue in conversations)
+                if (IsAvailable(dialogue)) return dialogue;
 
         DialogueSO best = null;
         int bestPriority = 0;
@@ -179,7 +184,7 @@ public class NPC_Talk : MonoBehaviour
 
     private void UpdateInteractIcon()
     {
-        if (interactAnim != null)
+        if (interactAnim != null && interactAnim.isActiveAndEnabled)
             interactAnim.Play(playerInRange ? "Open" : "Close");
     }
 }

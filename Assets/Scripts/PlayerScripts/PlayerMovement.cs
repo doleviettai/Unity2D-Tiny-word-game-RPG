@@ -16,6 +16,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        if (GameplayModal.IsOpen) return;
         if(Input.GetButtonDown("Slash") && player_Combat.enabled == true)
         {
             player_Combat.Attack();
@@ -31,6 +32,7 @@ public class PlayerMovement : MonoBehaviour
     // fixed update is called 50x frame
     void FixedUpdate()
     {
+        if (GameplayModal.IsOpen) { rb.linearVelocity = Vector2.zero; return; }
         if(isShooting == true)
         {
             rb.linearVelocity = Vector2.zero;

@@ -1,213 +1,177 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class QuestLogUI : MonoBehaviour
 {
     [SerializeField] private QuestManager questManager;
-
     [SerializeField] private TMP_Text questNameText;
     [SerializeField] private TMP_Text questDescriptionText;
     [SerializeField] private QuestObjectiveSlot[] objectiveSlots;
     [SerializeField] private QuestRewardSlot[] rewardSlots;
-
-    private QuestSO questSO;
-
     [SerializeField] private QuestSO noAvailableQuestSO;
     [SerializeField] private QuestLogSlot[] questSlots;
-
     [Header("Canvas Groups")]
     [SerializeField] private CanvasGroup questCanvas;
     [SerializeField] private CanvasGroup acceptCanvasGroup;
     [SerializeField] private CanvasGroup declineCanvasGroup;
     [SerializeField] private CanvasGroup completeCanvasGroup;
+    private QuestSO questSO;
+    private QuestBoard board;
+    private List<QuestSO> boardQuests;
+    private bool legacyTurnIn;
 
-    private void Start()
-    {
-        RefreshQuestList();
-        SetCanvasState(acceptCanvasGroup, false);
-        SetCanvasState(declineCanvasGroup, false);
-        SetCanvasState(completeCanvasGroup, false);
-        SetCanvasState(questCanvas, false);
-    }
+    public QuestSO SelectedQuest => questSO;
+    public bool IsVisible => questCanvas != null && questCanvas.alpha > .5f;
+    public bool IsRewardVisible => completeCanvasGroup != null && completeCanvasGroup.interactable;
 
+    private void Start() { Close(); RefreshQuestList(); }
     private void OnEnable()
     {
         QuestEvents.OnQuestOfferRequested += ShowQuestOffer;
         QuestEvents.OnQuestTurnInRequested += ShowQuestTurnIn;
-        if (questManager != null)
-        {
-            RefreshQuestList();
-        }
+        QuestEvents.OnBoardRequested += ShowBoard;
+        QuestEvents.OnProgressChanged += Refresh;
     }
-
     private void OnDisable()
     {
         QuestEvents.OnQuestOfferRequested -= ShowQuestOffer;
         QuestEvents.OnQuestTurnInRequested -= ShowQuestTurnIn;
+        QuestEvents.OnBoardRequested -= ShowBoard;
+        QuestEvents.OnProgressChanged -= Refresh;
+        Close();
     }
-
-    #region Show Quest Methods
-    public void ShowQuestOffer(QuestSO incomingQuestSO)
+    private QuestManager Manager => QuestManager.Instance != null ? QuestManager.Instance : questManager;
+    private void Update()
     {
-        if (questManager.IsQuestAccepted(incomingQuestSO) || questManager.GetHasCompletedQuest(incomingQuestSO))
+        if (IsVisible && !GameplayModal.Owns(this))
         {
-            HandleQuestClicked(noAvailableQuestSO);
-            SetCanvasState(questCanvas, true);
-            SetCanvasState(acceptCanvasGroup, false);
-            SetCanvasState(declineCanvasGroup, false);
-            SetCanvasState(completeCanvasGroup, false);
+            if (!GameplayModal.TryOpen(this, Close)) { SetCanvasState(questCanvas, false); return; }
         }
-        else
-        {
-            HandleQuestClicked(incomingQuestSO);
-            SetCanvasState(questCanvas, true);
-            SetCanvasState(acceptCanvasGroup, true);
-            SetCanvasState(declineCanvasGroup, true);
-            SetCanvasState(completeCanvasGroup, false);
-        }
+        else if (!IsVisible && GameplayModal.Owns(this)) GameplayModal.Release(this);
+        if (IsVisible && boardQuests != null && (board == null || !board.PlayerInRange)) Close();
+        if (IsVisible && legacyTurnIn && questSO != null && Manager != null && !Manager.IsQuestComplete(questSO)) Refresh();
     }
-
-    public void ShowQuestTurnIn(QuestSO incomingQuestSO)
+    public void ShowBoard(QuestBoard source)
     {
-        HandleQuestClicked(incomingQuestSO);
-
+        if (source == null || !GameplayModal.TryOpen(this, Close)) return;
+        board = source;
+        legacyTurnIn = false;
+        boardQuests = source.GetQuests();
         SetCanvasState(questCanvas, true);
-        SetCanvasState(acceptCanvasGroup, false);
-        SetCanvasState(declineCanvasGroup, false);
-        SetCanvasState(completeCanvasGroup, true);
-    }
-    #endregion
-
-    #region On Button Clicked Methods
-    public void OnAcceptQuestClicked()
-    {
-        questManager.AcceptQuest(questSO);
-        SetCanvasState(acceptCanvasGroup, false);
-        SetCanvasState(declineCanvasGroup, false);
-        SetCanvasState(completeCanvasGroup, false);
         RefreshQuestList();
-        HandleQuestClicked(questSO);
+        HandleQuestClicked(boardQuests.Count > 0 ? boardQuests[0] : noAvailableQuestSO);
     }
-
-    public void OnDeclineQuestClicked()
+    public void ShowQuestOffer(QuestSO incoming)
     {
-        SetCanvasState(acceptCanvasGroup, false);
-        SetCanvasState(declineCanvasGroup, false);
-        SetCanvasState(completeCanvasGroup, false);
-        SetCanvasState(questCanvas, false);
+        if (incoming == null || !GameplayModal.TryOpen(this, Close)) return;
+        board = null; boardQuests = null; legacyTurnIn = false;
+        SetCanvasState(questCanvas, true);
+        HandleQuestClicked(incoming);
     }
-
-    public void OnCompleteQuestClicked()
+    public void ShowQuestTurnIn(QuestSO incoming)
     {
-        questManager.CompleteQuest(questSO);
-        RefreshQuestList();
-        HandleQuestClicked(noAvailableQuestSO);
-        SetCanvasState(acceptCanvasGroup, false);
-        SetCanvasState(declineCanvasGroup, false);
-        SetCanvasState(completeCanvasGroup, false);
+        if (incoming == null || !GameplayModal.TryOpen(this, Close)) return;
+        board = null; boardQuests = null; legacyTurnIn = string.IsNullOrEmpty(incoming.turnInScene);
+        SetCanvasState(questCanvas, true);
+        HandleQuestClicked(incoming);
     }
-    #endregion
-
     public void RefreshCurrentQuestView()
     {
+        board = null; boardQuests = null; legacyTurnIn = false;
+        RefreshQuestList();
+        var active = Manager?.GetActiveQuests();
+        HandleQuestClicked(questSO != null && Manager != null && Manager.IsQuestAccepted(questSO)
+            ? questSO : active != null && active.Count > 0 ? active[0] : noAvailableQuestSO);
+    }
+    public void OnAcceptQuestClicked()
+    {
+        if (Manager == null || questSO == null || questSO == noAvailableQuestSO) return;
+        if (board != null && !board.PlayerInRange) return;
+        Manager.AcceptQuest(questSO);
+        Refresh();
+    }
+    public void OnDeclineQuestClicked() => Close();
+    public void OnCompleteQuestClicked()
+    {
+        if (Manager == null || questSO == null || (!legacyTurnIn && (board == null || !board.CanTurnIn(questSO)))) return;
+        if (!Manager.TryCompleteQuest(questSO, board, out string reason))
+            QuestEvents.OnNotice?.Invoke(reason);
+        Refresh();
+    }
+    public void Close()
+    {
+        SetCanvasState(questCanvas, false);
         SetCanvasState(acceptCanvasGroup, false);
         SetCanvasState(declineCanvasGroup, false);
         SetCanvasState(completeCanvasGroup, false);
-
+        board = null; boardQuests = null; legacyTurnIn = false;
+        GameplayModal.Release(this);
+    }
+    private void Refresh()
+    {
         RefreshQuestList();
-
-        List<QuestSO> activeQuests = questManager.GetActiveQuests();
-        if (questSO != null && questManager.IsQuestAccepted(questSO))
-        {
-            HandleQuestClicked(questSO);
-        }
-        else if (activeQuests.Count > 0)
-        {
-            HandleQuestClicked(activeQuests[0]);
-        }
-        else
-        {
-            HandleQuestClicked(noAvailableQuestSO);
-        }
+        if (questSO != null) HandleQuestClicked(questSO);
     }
-
-    public void HandleQuestClicked(QuestSO questSO)
+    public void HandleQuestClicked(QuestSO selected)
     {
-        if (questSO == null) return;
-
-        this.questSO = questSO;
-
-        questNameText.text = questSO.questName;
-        questDescriptionText.text = questSO.questDescription;
-
-        DisplayObjectives();
-        DisplayRewards();
+        if (selected == null) return;
+        legacyTurnIn = legacyTurnIn && string.IsNullOrEmpty(selected.turnInScene);
+        questSO = selected;
+        var manager = Manager;
+        if (questNameText != null) questNameText.text = selected.questName;
+        bool accepted = manager != null && manager.IsQuestAccepted(selected);
+        bool paid = manager != null && manager.GetHasCompletedQuest(selected);
+        bool ready = accepted && manager.IsQuestComplete(selected);
+        string status = selected == noAvailableQuestSO ? "" :
+            paid ? "Đã nhận thưởng" : ready ? "Đủ điều kiện nhận thưởng — Về bảng nhiệm vụ ở làng." :
+            accepted && manager.HasConfirmed(selected) ? "Đã xác nhận — Giữ đủ vật phẩm và về bảng nhiệm vụ." :
+            accepted ? "Đang làm" : "Chưa nhận";
+        if (questDescriptionText != null) questDescriptionText.text = selected.questDescription + "\n\n" + status;
+        bool real = selected != noAvailableQuestSO;
+        bool canOffer = real && !accepted && !paid && (boardQuests != null || !legacyTurnIn);
+        SetCanvasState(acceptCanvasGroup, canOffer);
+        SetCanvasState(declineCanvasGroup, canOffer);
+        SetCanvasState(completeCanvasGroup, real && ready &&
+            (legacyTurnIn || (board != null && board.CanTurnIn(selected))));
+        if (objectiveSlots != null)
+            for (int i = 0; i < objectiveSlots.Length; i++)
+            {
+                if (objectiveSlots[i] == null) continue;
+                bool show = selected.objectives != null && i < selected.objectives.Count;
+                objectiveSlots[i].gameObject.SetActive(show);
+                if (!show) continue;
+                var objective = selected.objectives[i];
+                string progress = paid ? "Hoàn thành" : manager != null ? manager.GetProgressText(selected, objective) : "Đang làm";
+                objectiveSlots[i].RefreshObjectives(objective.description, progress,
+                    paid || (accepted && manager.GetCurrentAmount(selected, objective) >= objective.requiredAmount));
+            }
+        if (rewardSlots != null)
+            for (int i = 0; i < rewardSlots.Length; i++)
+            {
+                if (rewardSlots[i] == null) continue;
+                bool show = selected.rewards != null && i < selected.rewards.Count && selected.rewards[i].itemSO != null;
+                rewardSlots[i].gameObject.SetActive(show);
+                if (show) rewardSlots[i].DisplayReward(selected.rewards[i].itemSO.icon, selected.rewards[i].quantity);
+            }
     }
-
-    private void DisplayObjectives()
-    {
-        for (int i = 0; i < objectiveSlots.Length; i++)
-        {
-            if (questSO.objectives != null && i < questSO.objectives.Count)
-            {
-                var objective = questSO.objectives[i];
-                questManager.UpdateObjectiveProgress(questSO, objective);
-
-                int currentAmount = questManager.GetCurrentAmount(questSO, objective);
-                string progress = questManager.GetProgressText(questSO, objective);
-                bool isComplete = currentAmount >= objective.requiredAmount;
-
-                objectiveSlots[i].gameObject.SetActive(true);
-                objectiveSlots[i].RefreshObjectives(objective.description, progress, isComplete);
-            }
-            else
-            {
-                objectiveSlots[i].gameObject.SetActive(false);
-            }
-        }
-    }
-
-    private void DisplayRewards()
-    {
-        for (int i = 0; i < rewardSlots.Length; i++)
-        {
-            if (questSO.rewards != null && i < questSO.rewards.Count && questSO.rewards[i].itemSO != null)
-            {
-                var reward = questSO.rewards[i];
-                rewardSlots[i].DisplayReward(reward.itemSO.icon, reward.quantity);
-                rewardSlots[i].gameObject.SetActive(true);
-            }
-            else
-            {
-                rewardSlots[i].gameObject.SetActive(false);
-            }
-        }
-    }
-
     public void RefreshQuestList()
     {
-        List<QuestSO> activeQuests = questManager.GetActiveQuests();
-
+        var quests = boardQuests ?? Manager?.GetActiveQuests() ?? new List<QuestSO>();
+        if (questSlots == null) return;
         for (int i = 0; i < questSlots.Length; i++)
         {
-            if (i < activeQuests.Count)
-            {
-                questSlots[i].SetQuest(activeQuests[i]);
-            }
-            else
-            {
-                questSlots[i].ClearSlot();
-            }
+            if (questSlots[i] == null) continue;
+            if (i < quests.Count) questSlots[i].SetQuest(quests[i]);
+            else questSlots[i].ClearSlot();
         }
     }
-
-    private void SetCanvasState(CanvasGroup group, bool activate)
+    private static void SetCanvasState(CanvasGroup group, bool visible)
     {
         if (group == null) return;
-        group.alpha = activate ? 1 : 0;
-        group.blocksRaycasts = activate;
-        group.interactable = activate;
+        group.alpha = visible ? 1 : 0;
+        group.interactable = visible;
+        group.blocksRaycasts = visible;
     }
 }

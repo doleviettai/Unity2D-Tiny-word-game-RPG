@@ -26,7 +26,7 @@ public class ShopKeeper : MonoBehaviour
         {
             if (Input.GetButtonDown("Interact"))
             {
-                if (!isShopOpen)
+                if (!isShopOpen && GameplayModal.CanInteract)
                 {
                     Time.timeScale = 0;
                     currentShopKeeper = this;

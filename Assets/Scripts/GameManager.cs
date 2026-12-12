@@ -17,6 +17,9 @@ public class GameManager : MonoBehaviour
     public DialogueHistoryTracker DialogueHistory => dialogueHistory;
     public LocationHistoryTracker LocationHistory => locationHistory;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatic() => Instance = null;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -29,6 +32,7 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
         MarkPersistentObjects();
         ResolveNpcServices();
+        if (GetComponent<GameplayModal>() == null) gameObject.AddComponent<GameplayModal>();
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
@@ -45,8 +49,8 @@ public class GameManager : MonoBehaviour
 
     private void ResolveNpcServices()
     {
-        DialogueManager foundDialogue = FindFirstObjectByType<DialogueManager>(FindObjectsInactive.Include);
-        if (foundDialogue != null)
+        DialogueManager foundDialogue = DialogueManager.Instance != null ? DialogueManager.Instance : FindFirstObjectByType<DialogueManager>(FindObjectsInactive.Include);
+        if (dialogueManager == null && foundDialogue != null)
         {
             if (!foundDialogue.gameObject.activeSelf)
                 foundDialogue.gameObject.SetActive(true);
@@ -71,6 +75,33 @@ public class GameManager : MonoBehaviour
         if (persistentObject == null) return;
         foreach (GameObject obj in persistentObject)
             if (obj != null) DontDestroyOnLoad(obj);
+    }
+
+    public void RecoverQuestPlayer(PlayerHealth player)
+    {
+        StartCoroutine(Recover(player));
+    }
+
+    private System.Collections.IEnumerator Recover(PlayerHealth player)
+    {
+        GameplayModal.CloseCurrent();
+        QuestEvents.OnNotice?.Invoke("Bạn bị hạ. Đang trở lại lối vào, tiến độ nhiệm vụ được giữ.");
+        yield return new WaitForSecondsRealtime(1);
+        if (player == null) yield break;
+        Vector2 safe = SceneManager.GetActiveScene().name switch
+        {
+            "SampleScene3" => new(8, -5.5f),
+            "SampleScene2" => new(28, 15),
+            "SampleScene4" => new(-12, 6.5f),
+            "SampleScene5" => new(8, 18.5f),
+            _ => new(8, 12)
+        };
+        player.transform.position = safe;
+        var body = player.GetComponent<Rigidbody2D>();
+        if (body != null) { body.position = safe; body.linearVelocity = Vector2.zero; }
+        StatsManager.Instance?.UpdateHealth(StatsManager.Instance.maxHealth);
+        player.gameObject.SetActive(true);
+        Physics2D.SyncTransforms();
     }
 
     private void CleanUpAndDestroy()

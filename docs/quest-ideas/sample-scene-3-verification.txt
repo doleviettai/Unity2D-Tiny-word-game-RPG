@@ -1,0 +1,17 @@
+PASS
+PASS: Direct forest start has all services; four pre-owned mushrooms still require acceptance and confirmation.
+PASS: Pre-owned mushrooms count across stacks after acceptance, with confirmation still required.
+PASS: Board contains old/new quests; declining keeps quest available; accepting works.
+PASS: Talking without enough mushrooms does not confirm.
+PASS: Quest progress is viewable in forest; board-only reward stays hidden; UI protects player and restores pause.
+PASS: Three real Loot pickups, reachable points; early dialogue close restores control and does not confirm.
+PASS: Confirmation rechecks current mushroom quantity when the conversation ends.
+PASS: Use all mushrooms before confirmation; exactly three regrow; full dialogue confirms.
+PASS: Use all mushrooms after confirmation; confirmation persists and supplies regrow.
+PASS: Dropped mushrooms count and survive scene unload; full-bag pickup leaves original loot and retries safely.
+PASS: Ten real portal crossings preserve quest, confirmation, bag and singleton managers.
+PASS: Death after confirmation returns player to entrance with quest state and inventory preserved.
+PASS: Full reward bag leaves all state intact; freed mushroom slot accepts reward; 30 clicks pay exactly once.
+PASS: Existing pumpkin quest still offers at farmer, consumes 3 pumpkins and pays 50 gold through existing dialogue/UI.
+PASS: Console contains no errors/exceptions during automated checks.
+

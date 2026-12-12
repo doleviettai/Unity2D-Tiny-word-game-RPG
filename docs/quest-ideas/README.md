@@ -1,7 +1,8 @@
 # Ý tưởng nhiệm vụ cho SampleScene2–5
 
-> Tài liệu đề xuất để nhóm thảo luận. Chưa triển khai các nhiệm vụ dưới đây vào game.
-> Mỗi map có đúng **một nhiệm vụ**, nhận và lĩnh thưởng tại **QuestBoard trong SampleScene**.
+> Quest **Nấm thuốc cho dân làng (SampleScene3)** đã được triển khai; xem [báo cáo và kiểm thử](sample-scene-3-implementation.md).
+> Các quest SampleScene2, 4, 5 vẫn là ý tưởng. Phần khảo sát hệ thống bên dưới ghi lại hiện trạng trước triển khai.
+> Thiết kế mỗi map có một nhiệm vụ, nhận và lĩnh thưởng tại QuestBoard trong SampleScene. Nhiệm vụ bí ngô hiện có được giữ nguyên.
 
 ## Bốn nhiệm vụ được đề xuất
 

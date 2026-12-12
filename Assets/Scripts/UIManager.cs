@@ -28,6 +28,7 @@ public class UIManager : MonoBehaviour
 
     public void ToggleMainMenu()
     {
+        if (GameplayModal.IsOpen) { GameplayModal.CloseCurrent(); return; }
         isMenuActive = !isMenuActive;
 
         SetMenuState(menuBar, isMenuActive);
@@ -48,6 +49,7 @@ public class UIManager : MonoBehaviour
 
     public void ToggleMenu(CanvasGroup target)
     {
+        if (GameplayModal.IsOpen) { GameplayModal.CloseCurrent(); return; }
         bool shouldOpen = target != null && target.alpha < 0.5f;
 
         SetMenuState(statsMenu, false);

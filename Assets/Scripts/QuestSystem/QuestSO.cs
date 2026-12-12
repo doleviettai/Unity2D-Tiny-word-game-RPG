@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,6 +9,8 @@ public class QuestSO : ScriptableObject
     public int questLevel;
     public List<QuestObjective> objectives;
     public List<QuestReward> rewards;
+    [Tooltip("Empty preserves legacy NPC/board turn-in. Otherwise only a board in this scene can pay.")]
+    public string turnInScene;
 }
 
 [System.Serializable]
@@ -20,9 +21,9 @@ public class QuestObjective
     public ItemSO targetItem => target as ItemSO;
     public ActorSO targetNPC => target as ActorSO;
     public LocationSO targetLocation => target as LocationSO;
-
+    public bool requiresQuestConfirmation;
     public int requiredAmount;
-    public int currentAmount;
+    public int currentAmount; // Legacy serialized data only. Runtime progress lives in QuestManager.
 }
 
 [System.Serializable]

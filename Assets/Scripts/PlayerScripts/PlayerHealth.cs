@@ -16,12 +16,16 @@ public class PlayerHealth : MonoBehaviour
 
     public void ChangeHealth(int amount)
     {
+        if (amount < 0 && GameplayModal.IsOpen) return;
         StatsManager.Instance.UpdateHealth(amount);
         if (healthTextAnim != null) healthTextAnim.Play("TextUpdate");
         healthText.text = $"Máu: {StatsManager.Instance.currentHealth}/{StatsManager.Instance.maxHealth}";
         if(StatsManager.Instance.currentHealth <= 0)
         {
             gameObject.SetActive(false);
+            if (GameManager.Instance != null && QuestManager.Instance != null &&
+                QuestManager.Instance.GetActiveQuests().Exists(q => !string.IsNullOrEmpty(q.turnInScene)))
+                GameManager.Instance.RecoverQuestPlayer(this);
         }
     }
 }
