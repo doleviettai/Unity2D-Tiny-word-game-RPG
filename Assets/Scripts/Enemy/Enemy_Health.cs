@@ -9,6 +9,7 @@ public class Enemy_Health : MonoBehaviour
     public int currentHealth;
     public int maxHealth;
     private bool isDefeated;
+    public bool IsDefeated => isDefeated;
 
     private void Start()
     {
