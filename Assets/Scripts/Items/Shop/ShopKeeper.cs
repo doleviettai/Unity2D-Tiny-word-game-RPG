@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class ShopKeeper : MonoBehaviour
@@ -17,77 +16,119 @@ public class ShopKeeper : MonoBehaviour
     [SerializeField] private Vector3 cameraOffset = new Vector3(0, 0, -1);
 
     public static event Action<ShopManager, bool> OnShopStateChanged;
-    private bool playerInRange;
+    private readonly HashSet<Collider2D> playersInRange = new();
     private bool isShopOpen;
+    private int openedFrame;
+    public bool IsShopOpen => isShopOpen;
 
-    void Update()
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatic()
     {
-        if (playerInRange)
+        currentShopKeeper = null;
+        OnShopStateChanged = null;
+    }
+
+    private void Update()
+    {
+        if (isShopOpen)
         {
-            if (Input.GetButtonDown("Interact"))
-            {
-                if (!isShopOpen && GameplayModal.CanInteract)
-                {
-                    Time.timeScale = 0;
-                    currentShopKeeper = this;
-                    isShopOpen = true;
-                    OnShopStateChanged?.Invoke(shopManager, true);
-                    shopCanvasGroup.alpha = 1;
-                    shopCanvasGroup.interactable = true;
-                    shopCanvasGroup.blocksRaycasts = true;
-
-                    shopkeeperCam.transform.position = transform.position + cameraOffset;
-                    shopkeeperCam.gameObject.SetActive(true);
-
-                    OpenItemShop();
-                }
-            }
-            else if (Input.GetButtonDown("Cancel"))
-            {
-                Time.timeScale = 1;
-                currentShopKeeper = null;
-                isShopOpen = false;
-                OnShopStateChanged?.Invoke(shopManager, false);
-                shopCanvasGroup.alpha = 0;
-                shopCanvasGroup.interactable = false;
-                shopCanvasGroup.blocksRaycasts = false;
-
-                shopkeeperCam.gameObject.SetActive(false);
-            }
-                
+            if (shopCanvasGroup == null || shopManager == null || !GameplayModal.Owns(this) ||
+                (Time.frameCount > openedFrame && Input.GetButtonDown("Cancel"))) CloseShop();
         }
+        else if (playersInRange.Count > 0 && Input.GetButtonDown("Interact")) TryOpenShop();
+    }
+
+    private bool ResolveShopView()
+    {
+        // New scene copies are removed by GameManager; bind to the surviving UI.
+        if (ShopManager.Instance != null) shopManager = ShopManager.Instance;
+        if (shopManager == null) return false;
+        shopCanvasGroup = shopManager.CanvasGroup;
+        if (shopCanvasGroup == null) return false;
+        if (shopkeeperCam == null || shopkeeperCam.gameObject.scene != shopManager.gameObject.scene)
+        {
+            Camera fallback = null;
+            foreach (var camera in FindObjectsByType<Camera>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (camera.name != "ShopKeeperCamera") continue;
+                fallback = camera;
+                if (camera.gameObject.scene == shopManager.gameObject.scene) break;
+            }
+            shopkeeperCam = fallback;
+        }
+        return true;
+    }
+
+    public bool TryOpenShop()
+    {
+        if (!isActiveAndEnabled || playersInRange.Count == 0 || !GameplayModal.CanInteract ||
+            (currentShopKeeper != null && currentShopKeeper != this) || !ResolveShopView()) return false;
+        // Inventory stays visible and clickable for selling while gameplay pauses.
+        if (!GameplayModal.TryOpen(this, CloseShop, blockInventoryInteraction: false)) return false;
+        currentShopKeeper = this;
+        isShopOpen = true;
+        openedFrame = Time.frameCount;
+        shopCanvasGroup.alpha = 1;
+        shopCanvasGroup.interactable = true;
+        shopCanvasGroup.blocksRaycasts = true;
+        if (shopkeeperCam != null)
+        {
+            shopkeeperCam.transform.position = transform.position + cameraOffset;
+            shopkeeperCam.gameObject.SetActive(true);
+        }
+        OnShopStateChanged?.Invoke(shopManager, true);
+        OpenItemShop();
+        return true;
+    }
+
+    public void CloseShop()
+    {
+        if (!isShopOpen && currentShopKeeper != this) return;
+        isShopOpen = false;
+        if (currentShopKeeper == this) currentShopKeeper = null;
+        if (shopCanvasGroup != null)
+        {
+            shopCanvasGroup.alpha = 0;
+            shopCanvasGroup.interactable = false;
+            shopCanvasGroup.blocksRaycasts = false;
+        }
+        if (shopkeeperCam != null) shopkeeperCam.gameObject.SetActive(false);
+        OnShopStateChanged?.Invoke(shopManager, false);
+        GameplayModal.Release(this);
     }
 
     public void OpenItemShop()
     {
-        shopManager.PopulateShopItem(shopItems);
+        if (isShopOpen && currentShopKeeper == this && shopManager != null) shopManager.PopulateShopItem(shopItems);
     }
 
     public void OpenWeapShop()
     {
-        shopManager.PopulateShopItem(shopWealpons);
+        if (isShopOpen && currentShopKeeper == this && shopManager != null) shopManager.PopulateShopItem(shopWealpons);
     }
 
     public void OpenArmorShop()
     {
-        shopManager.PopulateShopItem(shopArmour);
+        if (isShopOpen && currentShopKeeper == this && shopManager != null) shopManager.PopulateShopItem(shopArmour);
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        if (collision.CompareTag("Player"))
-        {
-            anim.SetBool("playerInRange", true);
-            playerInRange = true;
-        }
+        if (!other.CompareTag("Player") && !other.transform.root.CompareTag("Player")) return;
+        playersInRange.Add(other);
+        if (anim != null && anim.isActiveAndEnabled) anim.SetBool("playerInRange", true);
     }
 
-    private void OnTriggerExit2D(Collider2D collision)
+    private void OnTriggerExit2D(Collider2D other)
     {
-        if (collision.CompareTag("Player"))
-        {
-            anim.SetBool("playerInRange", false);
-            playerInRange = false;
-        }
+        if (!playersInRange.Remove(other) || playersInRange.Count > 0) return;
+        if (anim != null && anim.isActiveAndEnabled) anim.SetBool("playerInRange", false);
+        CloseShop();
+    }
+
+    private void OnDisable()
+    {
+        playersInRange.Clear();
+        CloseShop();
     }
 }

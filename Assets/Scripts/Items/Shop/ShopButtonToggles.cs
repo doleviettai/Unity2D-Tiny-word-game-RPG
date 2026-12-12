@@ -2,6 +2,12 @@ using UnityEngine;
 
 public class ShopButtonToggles : MonoBehaviour
 {
+    public void CloseShop()
+    {
+        if (ShopKeeper.currentShopKeeper != null)
+            ShopKeeper.currentShopKeeper.CloseShop();
+    }
+
     public void OpenItemShop()
     {
         if (ShopKeeper.currentShopKeeper != null)

@@ -46,10 +46,12 @@ public class InventorySlot : MonoBehaviour , IPointerClickHandler
                 if(activeShop != null)
                 {
                     var soldItem = itemSO;
-                    activeShop.SellItem(itemSO);
-                    quantity--;
-                    UpdateUI();
-                    inventoryManager.NotifyChanged(soldItem);
+                    if (activeShop.SellItem(itemSO))
+                    {
+                        quantity--;
+                        UpdateUI();
+                        inventoryManager.NotifyChanged(soldItem);
+                    }
                 }
                 else
                 {
