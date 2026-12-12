@@ -1421,14 +1421,6 @@ CompositeCollider2D:
         Y: 30000000
       - X: 270000000
         Y: 30000000
-    - - X: 180000000
-        Y: 40000000
-      - X: 170000000
-        Y: 40000000
-      - X: 170000000
-        Y: 30000000
-      - X: 180000000
-        Y: 30000000
     - - X: 160000000
         Y: 40000000
       - X: 150000000
@@ -1436,6 +1428,14 @@ CompositeCollider2D:
       - X: 150000000
         Y: 30000000
       - X: 160000000
+        Y: 30000000
+    - - X: 180000000
+        Y: 40000000
+      - X: 170000000
+        Y: 40000000
+      - X: 170000000
+        Y: 30000000
+      - X: 180000000
         Y: 30000000
     - - X: 60000000
         Y: 30000000
@@ -1469,14 +1469,6 @@ CompositeCollider2D:
         Y: 0
       - X: -110000000
         Y: 0
-    - - X: 80000000
-        Y: 0
-      - X: 40000000
-        Y: 0
-      - X: 40000000
-        Y: -10000000
-      - X: 80000000
-        Y: -10000000
     - - X: -80000000
         Y: -40000000
       - X: -70000000
@@ -1505,6 +1497,14 @@ CompositeCollider2D:
         Y: -50000000
       - X: -80000000
         Y: -50000000
+    - - X: 80000000
+        Y: 0
+      - X: 40000000
+        Y: 0
+      - X: 40000000
+        Y: -10000000
+      - X: 80000000
+        Y: -10000000
     - - X: 80000000
         Y: -40000000
       - X: 90000000
@@ -26160,8 +26160,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.6
@@ -75800,8 +75800,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.6
@@ -89045,8 +89045,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.6
@@ -92672,8 +92672,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Health
   expReward: 50
-  currentHealth: 60
-  maxHealth: 60
+  currentHealth: 10
+  maxHealth: 10
 --- !u!114 &1963859129
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -100756,6 +100756,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 582678069378130516, guid: f09b8e7a4e34b2d4ebfa1cb55105fb40, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 7.90387
+      objectReference: {fileID: 0}
+    - target: {fileID: 582678069378130516, guid: f09b8e7a4e34b2d4ebfa1cb55105fb40, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 16.73384
+      objectReference: {fileID: 0}
     - target: {fileID: 1331656732634742476, guid: f09b8e7a4e34b2d4ebfa1cb55105fb40, type: 3}
       propertyPath: m_TagString
       value: Untagged
@@ -100808,6 +100816,14 @@ PrefabInstance:
       propertyPath: Target.TrackingTarget
       value: 
       objectReference: {fileID: 2015957976}
+    - target: {fileID: 6539339774101653503, guid: f09b8e7a4e34b2d4ebfa1cb55105fb40, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 7.90387
+      objectReference: {fileID: 0}
+    - target: {fileID: 6539339774101653503, guid: f09b8e7a4e34b2d4ebfa1cb55105fb40, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 16.73384
+      objectReference: {fileID: 0}
     - target: {fileID: 8883908847967885724, guid: f09b8e7a4e34b2d4ebfa1cb55105fb40, type: 3}
       propertyPath: BoundingShape2D
       value: 
