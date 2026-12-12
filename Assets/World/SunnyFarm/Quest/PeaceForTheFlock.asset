@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 259d01b58bab1f4498c0269702919884, type: 3}
+  m_Name: PeaceForTheFlock
+  m_EditorClassIdentifier: Assembly-CSharp::QuestSO
+  questName: "B\xECnh y\xEAn cho \u0111\xE0n c\u1EEBu"
+  questDescription: "Ba Goblin \u0111ang \u0111e d\u1ECDa \u0111\xE0n c\u1EEBu \u1EDF
+    n\xF4ng tr\u1EA1i ph\xEDa \u0111\xF4ng. H\xE3y ti\xEAu di\u1EC7t ch\xFAng, b\xE1o
+    tin cho b\xE1c n\xF4ng d\xE2n r\u1ED3i v\u1EC1 b\u1EA3ng nhi\u1EC7m v\u1EE5 nh\u1EADn
+    th\u01B0\u1EDFng."
+  questLevel: 1
+  objectives:
+  - description: "Ti\xEAu di\u1EC7t Goblin tr\u1ED9m c\u1EEBu"
+    target: {fileID: 0}
+    targetEnemyId: SheepThiefGoblin
+    requiresQuestConfirmation: 0
+    requiredAmount: 3
+    currentAmount: 0
+  - description: "B\xE1o tin cho b\xE1c n\xF4ng d\xE2n"
+    target: {fileID: 11400000, guid: 66f19eb97fb7bc24da942b2cf90cd300, type: 2}
+    targetEnemyId:
+    requiresQuestConfirmation: 1
+    requiredAmount: 1
+    currentAmount: 0
+  rewards:
+  - itemSO: {fileID: 11400000, guid: ac83ba5ee6c8542499a0ce239a64b653, type: 2}
+    quantity: 120
+  - itemSO: {fileID: 11400000, guid: 401bbe3e0aabb0849afb4ca446653fa7, type: 2}
+    quantity: 3
+  boardOnly: 1
+  turnInScene: SampleScene
+  confirmationHint: "Quay l\u1EA1i g\u1EB7p b\xE1c n\xF4ng d\xE2n c\u1EA1nh nh\xE0
+    l\u1EDBn \u1EDF n\xF4ng tr\u1EA1i v\xE0 \u0111\u1ECDc h\u1EBFt l\u1EDDi c\u1EA3m
+    \u01A1n \u0111\u1EC3 x\xE1c nh\u1EADn."

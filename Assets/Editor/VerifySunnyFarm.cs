@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using Unity.Cinemachine;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
@@ -21,17 +22,21 @@ public static class VerifySunnyFarm
     static StringBuilder report;
     static VillageSheep[] sheep;
     static Vector3[] sheepStart;
-    static QuestSO offered,turnedIn;
     static readonly Vector2[] CameraPoints={new(-12,6.5f),new(-8.5f,14.5f),new(9.5f,12.5f),new(18.5f,5.5f),new(24.5f,12.5f),new(21.5f,-5.5f)};
-    static VerifySunnyFarm(){if(SessionState.GetBool(Key,false))Poll();}
+    static VerifySunnyFarm()
+    {
+        EditorApplication.playModeStateChanged += OnPlayModeChanged;
+        if(SessionState.GetBool(Key,false))Poll();
+    }
 
     [MenuItem("Tools/World/Verify Sunny Farm %#F8")]
     public static void Run()
     {
-        if(EditorApplication.isPlaying || SceneManager.GetActiveScene().name!="SampleScene4")throw new Exception("Open SampleScene4 in Edit Mode first.");
+        if(!Application.isBatchMode && EditorApplication.isPlaying)throw new Exception("Stop Play Mode first.");
+        EditorSceneManager.OpenScene("Assets/Scenes/SampleScene4.unity");
         SessionState.SetBool(Key,true);Poll();EditorApplication.isPlaying=true;
     }
-    static void Poll(){stage=0;index=0;offered=null;turnedIn=null;report=new();EditorApplication.update-=Tick;EditorApplication.update+=Tick;}
+    static void Poll(){stage=0;index=0;report=new();EditorApplication.update-=Tick;EditorApplication.update+=Tick;}
     static void Require(bool test,string message){if(!test)throw new Exception(message);}
     static void Tick()
     {
@@ -51,6 +56,8 @@ public static class VerifySunnyFarm
                 {
                     Require(Vector2.Distance(enemy.transform.position,player.position)>20,"Goblin too close to entry.");
                     Require(enemy.transform.position.x>20 && enemy.transform.position.y<5,"Goblin left southeast perimeter.");
+                    var target=enemy.GetComponent<QuestEnemyTarget>();
+                    Require(target!=null && target.enemyGroupId==BuildPeaceForTheFlockQuest.EnemyGroup,"Sheep Thief Goblin missing QuestEnemyTarget.");
                     enemy.enabled=false;enemy.GetComponent<Rigidbody2D>().simulated=false;
                 }
                 sheep=GameObject.Find("SunnyFarm").GetComponentsInChildren<VillageSheep>();Require(sheep.Length==7,"Expected 7 sheep.");sheepStart=sheep.Select(s=>s.transform.position).ToArray();
@@ -60,40 +67,24 @@ public static class VerifySunnyFarm
                 var farmer=GameObject.Find("Farmer - Quest Giver").GetComponent<NPC>();
                 Require(farmer.currentState==NPC.NPCState.Talk,"Farmer interaction trigger did not detect player.");
                 var talk=farmer.GetComponent<NPC_Talk>();Require(talk.interactAnim!=null,"Farmer Interacticon missing.");
-                var quest=talk.conversations.Single(d=>d.offerQuestOnEnd!=null).offerQuestOnEnd;
-                QuestEvents.OnQuestOfferRequested+=OnOffer;QuestEvents.OnQuestTurnInRequested+=OnTurnIn;
-                CompleteDialogue(talk.conversations.Single(d=>d.offerQuestOnEnd==quest),talk);
-                Require(offered==quest,"Farmer dialogue did not offer the harvest quest.");
-                var ui=UnityEngine.Object.FindFirstObjectByType<QuestLogUI>();ui.OnAcceptQuestClicked();
-                var manager=UnityEngine.Object.FindFirstObjectByType<QuestManager>();Require(manager.IsQuestAccepted(quest),"Quest UI did not accept farmer's quest.");
+                Require(talk.conversations.Count==5 && talk.conversations.All(d=>d!=null && d.offerQuestOnEnd==null && d.turnInQuestOnEnd==null),"Farmer should use board-only flock quest dialogues.");
+                CompleteDialogue(talk.conversations[0],talk);
+                var pumpkin=AssetDatabase.LoadAssetAtPath<ItemSO>("Assets/Scripts/Inventory & Shop/ItemSOs/Pumpkin.asset");
+                int beforePumpkins=InventoryManager.Instance.GetItemQuantity(pumpkin);
                 WalkTo(new(-9,14));
                 foreach(var p in BuildSunnyFarm.HarvestPositions)WalkTo(new(Mathf.FloorToInt(p.x),Mathf.FloorToInt(p.y)));
-                var pumpkin=quest.objectives[0].targetItem;Require(InventoryManager.Instance.GetItemQuantity(pumpkin)>=3,"Could not harvest 3 pumpkins.");
-                WalkTo(new(9,12));
-                var completion=talk.conversations.Single(d=>d.turnInQuestOnEnd==quest);Require(completion.IsConditionMet(),"Harvest completion dialogue is still locked.");
-                // A short real-time gap is needed between dialogue sessions.
-                Physics2D.simulationMode=SimulationMode2D.FixedUpdate;readyAt=now+1;stage=2;
-                report.AppendLine("QUEST OFFER PASS: farmer trigger and Interacticon active; existing dialogue/quest UI accepted harvest task; 3 real loot pumpkins collected.");
-            }
-            else if(stage==2)
-            {
-                var talk=GameObject.Find("Farmer - Quest Giver").GetComponent<NPC_Talk>();var completion=talk.conversations.Single(d=>d.turnInQuestOnEnd!=null);var quest=completion.turnInQuestOnEnd;
-                int before=InventoryManager.Instance.gold;
-                CompleteDialogue(completion,talk);Require(turnedIn==quest,"Farmer did not request quest turn-in.");
-                UnityEngine.Object.FindFirstObjectByType<QuestLogUI>().OnCompleteQuestClicked();
-                Require(UnityEngine.Object.FindFirstObjectByType<QuestManager>().GetHasCompletedQuest(quest),"Quest did not complete.");
-                Require(InventoryManager.Instance.gold==before+50,"Quest did not grant 50 gold.");
-                Physics2D.simulationMode=SimulationMode2D.Script;
+                Require(InventoryManager.Instance.GetItemQuantity(pumpkin)>=beforePumpkins+3,"Could not pick up 3 normal field pumpkins.");
                 WalkTo(new(18,5));WalkTo(new(24,12));WalkTo(new(21,-5));
+                WalkTo(new(21,-2));WalkTo(new(29,0));WalkTo(new(29,4));
                 Place(new(22.5f,9.4f));for(int i=0;i<25;i++){player.linearVelocity=Vector2.up*6;Physics2D.Simulate(.02f);}player.linearVelocity=Vector2.zero;
                 Require(player.position.y<10,"Player crossed closed pasture fence.");
                 Place(new(24.5f,13.4f));for(int i=0;i<25;i++){player.linearVelocity=Vector2.up*6;Physics2D.Simulate(.02f);}player.linearVelocity=Vector2.zero;
                 Require(player.position.y<14,"Player walked into the pond.");
                 Physics2D.simulationMode=SimulationMode2D.FixedUpdate;
-                report.AppendLine("PHYSICS/QUEST PASS: actual player reached farmer, all crop pickups, mine stairs, pasture opening, pond bank and goblin edge; fence and pond block movement; harvest quest completed for 50 gold.");
-                Place(CameraPoints[0]);readyAt=now+3;stage=3;
+                report.AppendLine("PHYSICS/NPC PASS: actual player reached farmer, all 3 normal field pumpkins, mine stairs, pasture opening, pond bank and goblin edge; fence and pond block movement; 3 Sheep Thief Goblins tagged for flock quest.");
+                Place(CameraPoints[0]);readyAt=now+3;stage=2;
             }
-            else if(stage==3)
+            else if(stage==2)
             {
                 CheckCamera();
                 if(++index<CameraPoints.Length){Place(CameraPoints[index]);readyAt=now+3;}
@@ -105,24 +96,22 @@ public static class VerifySunnyFarm
                     }
                     Require(sheep.Where((s,i)=>Vector3.Distance(s.transform.position,sheepStart[i])>.1f).Count()>=5,"Sheep did not roam.");
                     report.AppendLine("SHEEP PASS: 7 sheep stayed within pasture; at least 5 changed position during real-time camera test.");
-                    Place(new(-14.5f,6.5f));readyAt=now+3;stage=4;
+                    Place(new(-14.5f,6.5f));readyAt=now+3;stage=3;
                 }
+            }
+            else if(stage==3)
+            {
+                Require(SceneManager.GetActiveScene().name=="SampleScene","Farm left exit did not return to hub.");Require(Vector2.Distance(player.position,new(27.5f,6.5f))<.6f,"Incorrect hub arrival.");CheckCamera();
+                var gate=UnityEngine.Object.FindObjectsByType<SceneChanger>(FindObjectsSortMode.None).Single(p=>p.sceneToLoad=="SampleScene4");Place(gate.GetComponent<Collider2D>().bounds.center);readyAt=now+3;stage=4;
             }
             else if(stage==4)
             {
-                Require(SceneManager.GetActiveScene().name=="SampleScene","Farm left exit did not return to hub.");Require(Vector2.Distance(player.position,new(27.5f,6.5f))<.6f,"Incorrect hub arrival.");CheckCamera();
-                var gate=UnityEngine.Object.FindObjectsByType<SceneChanger>(FindObjectsSortMode.None).Single(p=>p.sceneToLoad=="SampleScene4");Place(gate.GetComponent<Collider2D>().bounds.center);readyAt=now+3;stage=5;
-            }
-            else if(stage==5)
-            {
                 Require(SceneManager.GetActiveScene().name=="SampleScene4","Hub east gate did not return to farm.");Require(Vector2.Distance(player.position,new(-12,6.5f))<.6f,"Incorrect farm return position.");Require(player.GetComponent<FarmDepthSort>()!=null,"Persistent player lost farm sorting.");CheckCamera();
-                Finish(true,"Farm layout, physical routes, NPC quest/harvest/reward, sheep, camera and hub round trip verified.");
+                Finish(true,"Farm layout, physical routes, farmer dialogues, field pumpkins, 3 sheep thief goblins, 7 sheep, camera and hub round trip verified.");
             }
         }
         catch(Exception e){Debug.LogException(e);Finish(false,e.Message);}
     }
-    static void OnOffer(QuestSO q)=>offered=q;
-    static void OnTurnIn(QuestSO q)=>turnedIn=q;
     static void CompleteDialogue(DialogueSO dialogue,NPC_Talk npc)
     {
         var manager=GameManager.Instance.Dialogue;manager.StartDialogue(dialogue,npc);
@@ -153,6 +142,15 @@ public static class VerifySunnyFarm
     }
     static void Finish(bool pass,string message)
     {
-        report.AppendLine((pass?"PASS: ":"FAIL: ")+message);Directory.CreateDirectory("Logs");File.WriteAllText("Logs/sunny-farm-test.txt",report.ToString());SessionState.SetBool(Key,false);EditorApplication.update-=Tick;QuestEvents.OnQuestOfferRequested-=OnOffer;QuestEvents.OnQuestTurnInRequested-=OnTurnIn;Physics2D.simulationMode=SimulationMode2D.FixedUpdate;EditorApplication.isPlaying=false;Debug.Log("SUNNY_FARM_TEST "+(pass?"PASS: ":"FAIL: ")+message);
+        report.AppendLine((pass?"PASS: ":"FAIL: ")+message);Directory.CreateDirectory("Logs");File.WriteAllText("Logs/sunny-farm-test.txt",report.ToString());
+        SessionState.SetBool(Key,false);SessionState.SetInt(Key+".Exit",pass?0:1);EditorApplication.update-=Tick;Physics2D.simulationMode=SimulationMode2D.FixedUpdate;
+        EditorApplication.isPlaying=false;Debug.Log("SUNNY_FARM_TEST "+(pass?"PASS: ":"FAIL: ")+message);
+    }
+    static void OnPlayModeChanged(PlayModeStateChange state)
+    {
+        int exitCode=SessionState.GetInt(Key+".Exit",-1);
+        if(state!=PlayModeStateChange.EnteredEditMode || exitCode<0)return;
+        SessionState.EraseInt(Key+".Exit");
+        if(Application.isBatchMode)EditorApplication.Exit(exitCode);
     }
 }

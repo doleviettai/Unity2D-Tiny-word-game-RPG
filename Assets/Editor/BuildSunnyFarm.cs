@@ -39,6 +39,7 @@ public static class BuildSunnyFarm
             decor=Map("Decor",root.transform,-900).transform;
             collision=Map("Collision",root.transform,0,true);
             BuildGroundAndRoads();BuildMine();BuildHomes();BuildFields();BuildPasture();BuildPond();BuildTreesAndDecor();BuildGoblinCamp();BuildFarmer();ConfigureEntryAndCamera();
+            BuildPeaceForTheFlockQuest.ConfigureFarmScene();
             foreach(var c in root.GetComponentsInChildren<TilemapCollider2D>())c.ProcessTilemapChanges();
             foreach(var c in root.GetComponentsInChildren<CompositeCollider2D>())c.GenerateGeometry();
             ValidateLayout();AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);RenderPreview();

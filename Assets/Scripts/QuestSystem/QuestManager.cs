@@ -8,6 +8,7 @@ public class QuestManager : MonoBehaviour
     private readonly Dictionary<QuestSO, Dictionary<QuestObjective, int>> questProgress = new();
     private readonly HashSet<QuestSO> completedQuests = new();
     private readonly Dictionary<QuestSO, HashSet<ActorSO>> confirmations = new();
+    private readonly Dictionary<QuestSO, HashSet<string>> defeatedEnemyTargets = new();
     private readonly Dictionary<string, bool> gatheringPoints = new();
     private readonly Dictionary<string, DroppedItem> droppedItems = new();
     private bool exchanging;
@@ -142,6 +143,37 @@ public class QuestManager : MonoBehaviour
 
     public bool CompleteQuest(QuestSO quest, QuestBoard board = null) => TryCompleteQuest(quest, board, out _);
 
+    public bool IsEnemyMemberDefeated(QuestSO quest, string enemyGroupId, string uniqueMemberId)
+    {
+        if (string.IsNullOrEmpty(enemyGroupId) || string.IsNullOrEmpty(uniqueMemberId)) return false;
+        string key = enemyGroupId + ":" + uniqueMemberId;
+        if (quest != null)
+            return (IsQuestAccepted(quest) || GetHasCompletedQuest(quest)) &&
+                defeatedEnemyTargets.TryGetValue(quest, out var questMembers) && questMembers.Contains(key);
+        foreach (var tracked in GetTrackedQuests())
+            if (defeatedEnemyTargets.TryGetValue(tracked, out var trackedMembers) && trackedMembers.Contains(key)) return true;
+        return false;
+    }
+
+    public bool RecordEnemyDefeated(QuestSO quest, string enemyGroupId, string uniqueMemberId)
+    {
+        if (string.IsNullOrEmpty(enemyGroupId) || string.IsNullOrEmpty(uniqueMemberId)) return false;
+        string key = enemyGroupId + ":" + uniqueMemberId;
+        bool changed = false;
+        foreach (var activeQuest in GetActiveQuests())
+        {
+            if (quest != null && activeQuest != quest) continue;
+            if (activeQuest.objectives == null || !activeQuest.objectives.Exists(o => o != null && o.targetEnemyId == enemyGroupId)) continue;
+            if (!defeatedEnemyTargets.TryGetValue(activeQuest, out var members))
+                defeatedEnemyTargets.Add(activeQuest, members = new HashSet<string>());
+            if (!members.Add(key)) continue;
+            Refresh(activeQuest);
+            changed = true;
+        }
+        if (changed) QuestEvents.OnProgressChanged?.Invoke();
+        return changed;
+    }
+
     public bool TryCompleteQuest(QuestSO quest, QuestBoard board, out string reason)
     {
         reason = "";
@@ -158,11 +190,26 @@ public class QuestManager : MonoBehaviour
         bool success;
         try
         {
-            success = inventory.TryExchange(quest.objectives, quest.rewards, () =>
+            // Board quests reserve space for the whole reward. Legacy NPC quests
+            // keep their original overflow-loot behavior (e.g. Green Hills).
+            success = inventory.TryExchange(quest.objectives, quest.RequiresBoard ? quest.rewards : null, () =>
             {
                 questProgress.Remove(quest);
                 completedQuests.Add(quest);
             }, out reason);
+            if (success && !quest.RequiresBoard && quest.rewards != null)
+                foreach (var reward in quest.rewards)
+                {
+                    if (reward?.itemSO == null || reward.quantity <= 0) continue;
+                    int remaining = reward.quantity;
+                    int batch = reward.itemSO.isGold || reward.itemSO.isEXP ? remaining : Mathf.Max(1, reward.itemSO.stackSize);
+                    while (remaining > 0)
+                    {
+                        int amount = Mathf.Min(remaining, batch);
+                        inventory.AddItem(reward.itemSO, amount);
+                        remaining -= amount;
+                    }
+                }
         }
         finally { exchanging = false; }
         if (!success) { QuestEvents.OnNotice?.Invoke(reason); return false; }
@@ -179,6 +226,13 @@ public class QuestManager : MonoBehaviour
             amount = HasConfirmed(quest, objective.targetNPC) ? objective.requiredAmount : 0;
         else if (objective.targetItem != null)
             amount = InventoryManager.Instance != null ? InventoryManager.Instance.GetItemQuantity(objective.targetItem) : 0;
+        else if (objective.HasEnemyTarget && defeatedEnemyTargets.TryGetValue(quest, out var members))
+        {
+            string prefix = objective.targetEnemyId + ":";
+            foreach (var member in members)
+                if (member.StartsWith(prefix, System.StringComparison.Ordinal)) amount++;
+            amount = Mathf.Min(amount, objective.requiredAmount);
+        }
         else if (objective.targetLocation != null)
             amount = GameManager.Instance?.LocationHistory?.HasVisitedLocation(objective.targetLocation) == true ? objective.requiredAmount : 0;
         else if (objective.targetNPC != null)
@@ -198,6 +252,8 @@ public class QuestManager : MonoBehaviour
     public string GetProgressText(QuestSO quest, QuestObjective objective)
     {
         int amount = GetCurrentAmount(quest, objective);
+        if (objective.HasEnemyTarget)
+            return amount >= objective.requiredAmount ? "Hoàn thành" : $"{amount}/{objective.requiredAmount}";
         if (objective.targetItem != null) return amount + "/" + objective.requiredAmount;
         return amount >= objective.requiredAmount ? "Hoàn thành" : "Đang làm";
     }

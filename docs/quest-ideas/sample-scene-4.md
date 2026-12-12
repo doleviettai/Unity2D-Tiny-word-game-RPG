@@ -1,6 +1,6 @@
 # SampleScene4 — Bình yên cho đàn cừu
 
-> Ý tưởng, chưa triển khai. Một nhiệm vụ duy nhất cho map nông trại, theo ví dụ bảo vệ đàn cừu của nhóm.
+> Đã triển khai trong game. Một nhiệm vụ duy nhất cho map nông trại; nhận và trả tại bảng trong SampleScene.
 
 ## Câu chuyện
 
@@ -44,13 +44,19 @@ Cừu tiếp tục đi lại trong hàng rào như hiện tại. Không thêm m�
 
 Player bị hạ xử lý theo hệ thống hiện tại; không thêm điều kiện thất bại riêng cho đàn cừu.
 
-## Những gì dùng lại và cần thay sau này
+## Triển khai trong project
 
-- Dùng lại bác nông dân, đàn cừu, hàng rào, ba Goblin hiện có và item thưởng.
-- Thêm theo dõi ba mục tiêu cụ thể và trạng thái bác nông dân đã xác nhận nhiệm vụ. Nói chuyện trước khi hạ đủ ba con không hoàn thành dòng báo tin.
-- Khi đổi scene rồi quay lại, giữ tiến độ và không đếm lại cùng một Goblin đã được ghi nhận.
-- Map hiện có nhiệm vụ **Thu hoạch bí ngô**, nhận/trả trực tiếp ở bác nông dân và thưởng 50 vàng. Phương án này sẽ thay nhiệm vụ đó, chuyển nhận/trả sang bảng ở làng; bí ngô trong ruộng có thể tiếp tục là vật phẩm nhặt bình thường.
-- Bác nông dân không tự mở màn hình trả nhiệm vụ sau câu cảm ơn. Nhận thưởng chỉ diễn ra tại bảng.
-- Không dùng “toàn bộ nhiệm vụ đã hoàn thành” làm điều kiện mở lời cảm ơn, vì lời cảm ơn chính là mục tiêu cuối.
+- Dùng lại bác nông dân tại `(9, 13)`, 7 cừu trong hàng rào gỗ, ba địch `Sheep Thief Goblin 1..3` ở rìa đồng cỏ/trại đông nam và item thưởng `Gold`, `Pumpkin`.
+- Gắn `QuestEnemyTarget` cho đúng ba `Sheep Thief Goblin` với định danh riêng từng con. Hạ quái ở map khác hoặc trước khi nhận nhiệm vụ không làm tăng tiến độ; nếu dọn trước khi nhận nhiệm vụ thì khi nhận xong quay lại map cả ba Goblin vẫn xuất hiện để làm được nhiệm vụ.
+- Khi đang làm nhiệm vụ, mỗi Goblin đã hạ được ghi nhận theo định danh nên QuestCanvas lần lượt hiển thị `1/3`, `2/3`, rồi `Hoàn thành`. Khi qua cổng đổi scene rồi quay lại, tiến độ được giữ nguyên và Goblin đã hạ không xuất hiện hoặc bị đếm lại.
+- Thay nhiệm vụ **Thu hoạch bí ngô** (50 vàng tại NPC) bằng **Bình yên cho đàn cừu** nhận/trả tại `QuestBoard` trong `SampleScene` (giữ nguyên các nhiệm vụ đã có trên bảng làng); 3 quả bí ngô trong ruộng tiếp tục là vật phẩm nhặt bình thường. Bảng nhiệm vụ cũ trong `SampleScene4` đã tắt tương tác.
+- Bác nông dân có đủ 5 trạng thái hội thoại như bảng trên. Đoạn cảm ơn dùng `requiredPrimaryObjectivesQuest` và `confirmQuestOnEnd` (gồm hai câu; đóng sớm bằng **L** trước câu cuối chưa xác nhận), không tự mở màn hình trả nhiệm vụ và không trao thưởng trực tiếp. Chỉ khi về `QuestBoard` ở làng nhấn **Nhận thưởng** mới trao đúng **120 vàng + 3 bí ngô** một lần.
+
+### File và công cụ
+
+- Dữ liệu nhiệm vụ, `ActorSO` bác nông dân và 5 file hội thoại: `Assets/World/SunnyFarm/Quest/`.
+- Theo dõi mục tiêu hạ quái theo nhóm và từng cá thể: `QuestEnemyTarget`, `Enemy_Health`, `QuestSO`, `QuestManager`.
+- `Tools > Quests > Build Peace For The Flock (SampleScene4)` cập nhật dữ liệu cùng hai scene `SampleScene` và `SampleScene4` (công cụ `Build Sunny Farm` cũng tự gắn lại cấu hình nhiệm vụ).
+- `Tools > Quests > Verify Peace For The Flock` kiểm tra tự động toàn bộ luồng chơi và trường hợp biên trong Play Mode, ghi kết quả tại `Logs/peace-for-the-flock-test.txt`.
 
 Luồng QuestCanvas dùng chung được ghi trong [tổng quan](README.md).

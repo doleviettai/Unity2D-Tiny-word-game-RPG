@@ -398,29 +398,46 @@ public static class VerifyForestMedicine
         yield return null;
         Require(!GameplayModal.IsOpen && Mathf.Approximately(Time.timeScale, 1), "Externally hidden Canvas kept input paused.");
         Pass("Full reward bag leaves all state intact; freed mushroom slot accepts reward; 30 clicks pay exactly once.");
-        SceneManager.LoadScene("SampleScene4");
+        SceneManager.LoadScene("SampleScene");
         wait = Wait(1); while (wait.MoveNext()) yield return null;
         DisableInput();
         ClearBag();
-        var farmer = GameObject.Find("Farmer - Quest Giver").GetComponent<NPC_Talk>();
-        var harvestOffer = farmer.conversations.Single(d => d.offerQuestOnEnd != null);
-        var harvestQuest = harvestOffer.offerQuestOnEnd;
+        var legacyQuest = AssetDatabase.LoadAssetAtPath<QuestSO>("Assets/Scripts/QuestSystem/Quest_LikeTheVideo.asset");
+        var legacyOffer = AssetDatabase.LoadAssetAtPath<DialogueSO>("Assets/Scripts/NPC Script/DialogueSOs/Green with Bob_Tell me more.asset");
+        var questGiver = UnityEngine.Object.FindObjectsByType<NPC_Talk>(FindObjectsSortMode.None).First(n => n.actor == legacyOffer.lines[0].speaker);
         var dialogue = GameManager.Instance.Dialogue;
-        dialogue.StartDialogue(harvestOffer, farmer);
-        dialogue.AdvanceDialogue(); dialogue.EndDialogue();
+        dialogue.StartDialogue(legacyOffer, questGiver);
+        for (int i = 0; i < 8 && dialogue.isDialogueActive; i++) dialogue.AdvanceDialogue();
         ui = UnityEngine.Object.FindFirstObjectByType<QuestLogUI>();
         ui.OnAcceptQuestClicked(); ui.Close();
-        Require(manager.IsQuestAccepted(harvestQuest), "Legacy farmer offer could not be accepted.");
-        inventory.AddItem(harvestQuest.objectives[0].targetItem, 3);
+        Require(manager.IsQuestAccepted(legacyQuest), "Original Green Hills NPC offer could not be accepted.");
+        foreach (var objective in legacyQuest.objectives)
+        {
+            if (objective.targetItem != null) inventory.AddItem(objective.targetItem, objective.requiredAmount);
+            if (objective.targetNPC != null) GameManager.Instance.DialogueHistory.RecordNPC(objective.targetNPC);
+            if (objective.targetLocation != null) GameManager.Instance.LocationHistory.RecordLocation(objective.targetLocation);
+        }
         wait = Wait(.3f); while (wait.MoveNext()) yield return null;
-        var harvestThanks = farmer.conversations.Single(d => d.turnInQuestOnEnd == harvestQuest);
-        dialogue.StartDialogue(harvestThanks, farmer);
-        dialogue.AdvanceDialogue(); dialogue.EndDialogue();
-        int beforeHarvestGold = inventory.gold;
+        var legacyThanks = AssetDatabase.LoadAssetAtPath<DialogueSO>("Assets/Scripts/NPC Script/DialogueSOs/PurpleBob_QuestComplete.asset");
+        dialogue.StartDialogue(legacyThanks, questGiver);
+        for (int i = 0; i < 8 && dialogue.isDialogueActive; i++) dialogue.AdvanceDialogue();
+        int beforeLegacyGold = inventory.gold;
+        int CountReward(ItemSO item) => inventory.GetItemQuantity(item) + UnityEngine.Object.FindObjectsByType<Loot>(FindObjectsSortMode.None)
+            .Where(l => l.itemSO == item && l.IsAvailable).Sum(l => l.quantity);
+        var rewardCounts = legacyQuest.rewards.Where(r => !r.itemSO.isGold && !r.itemSO.isEXP)
+            .ToDictionary(r => r.itemSO, r => CountReward(r.itemSO));
         ui.OnCompleteQuestClicked(); ui.Close();
-        Require(manager.GetHasCompletedQuest(harvestQuest) && inventory.gold == beforeHarvestGold + 50,
-            "Legacy pumpkin harvest/reward regressed.");
-        Pass("Existing pumpkin quest still offers at farmer, consumes 3 pumpkins and pays 50 gold through existing dialogue/UI.");
+        Require(manager.GetHasCompletedQuest(legacyQuest) && inventory.gold == beforeLegacyGold + 100,
+            "Original Green Hills NPC turn-in/reward regressed.");
+        foreach (var reward in legacyQuest.rewards)
+            if (rewardCounts.TryGetValue(reward.itemSO, out int beforeReward))
+                Require(CountReward(reward.itemSO) == beforeReward + reward.quantity, "Original quest lost overflow reward: " + reward.itemSO.itemName);
+        Require(inventory.GetItemQuantity(legacyQuest.objectives[0].targetItem) == 0, "Original quest did not consume its mushrooms.");
+        ui.OnCompleteQuestClicked();
+        Require(inventory.gold == beforeLegacyGold + 100 && manager.GetHasCompletedQuest(quest), "Legacy claim repeated or changed forest completion.");
+        Require(UnityEngine.Object.FindObjectsByType<Loot>(FindObjectsSortMode.None).Where(l => l.dropId != null && l.IsAvailable)
+            .All(l => l.quantity <= Mathf.Max(1, l.itemSO.stackSize)), "Legacy overflow must remain collectible with the normal bag capacity.");
+        Pass("Original Green Hills NPC offer/turn-in consumes mushrooms, grants the unchanged reward once and keeps overflow as collectible loot; Forest Medicine stays complete.");
         Require(errors.Count == 0, "Console errors: " + string.Join("\n", errors));
         Pass("Console contains no errors/exceptions during automated checks.");
     }

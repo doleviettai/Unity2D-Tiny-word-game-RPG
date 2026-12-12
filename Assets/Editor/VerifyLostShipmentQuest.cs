@@ -41,15 +41,8 @@ public static class VerifyLostShipmentQuest
         EditorApplication.isPlaying = true;
     }
 
-    // The shared quest UI must still support the existing farmer's NPC turn-in.
-    public static void RunLegacyQuestRegression()
-    {
-        EditorSceneManager.OpenScene("Assets/Scenes/SampleScene4.unity");
-        SessionState.SetBool(Key + ".Legacy", true);
-        SessionState.SetBool(Key, true);
-        Poll();
-        EditorApplication.isPlaying = true;
-    }
+    // Retain the existing CLI entry point; the full regression now checks Green Hills NPC turn-in.
+    public static void RunLegacyQuestRegression() => VerifyForestMedicine.RunBatch();
 
     private static void Poll()
     {
@@ -77,11 +70,6 @@ public static class VerifyLostShipmentQuest
             if (stage == 0) { readyAt = now + 2; deadline = now + 120; stage = 1; return; }
             Require(now < deadline, "Lost shipment test timed out at stage " + stage);
             if (now < readyAt) return;
-            if (SessionState.GetBool(Key + ".Legacy", false))
-            {
-                VerifyLegacyQuest(now);
-                return;
-            }
             if (expectedScene != null)
             {
                 if (SceneManager.GetActiveScene().name != expectedScene) return;
@@ -134,12 +122,16 @@ public static class VerifyLostShipmentQuest
                 var oldQuest = AssetDatabase.LoadAssetAtPath<QuestSO>("Assets/Scripts/QuestSystem/Quest_LikeTheVideo.asset");
                 var forestQuest = AssetDatabase.LoadAssetAtPath<QuestSO>(ForestMedicineSetup.QuestPath);
                 var boardQuests = board.GetQuests();
-                Require(boardQuests.Count == 3 && boardQuests.Contains(oldQuest) && boardQuests.Contains(forestQuest),
-                    "Hub must preserve Green Hills, Lost Shipment and Forest Medicine.");
+                var flockQuest = AssetDatabase.LoadAssetAtPath<QuestSO>(BuildPeaceForTheFlockQuest.QuestPath);
+                Require(boardQuests.Count == 4 && boardQuests.Contains(oldQuest) && boardQuests.Contains(forestQuest) && boardQuests.Contains(flockQuest),
+                    "Hub must preserve Green Hills, Lost Shipment, Forest Medicine and Peace For The Flock.");
                 Field<QuestLogSlot[]>("questSlots").Single(s => s.currentQuest == oldQuest).OnSlotClicked();
                 Require(ui.SelectedQuest == oldQuest, "Original quest cannot be selected from board list.");
                 ui.OnAcceptQuestClicked();
                 Require(manager.IsQuestAccepted(oldQuest), "Original Green Hills quest can no longer be accepted.");
+                Field<QuestLogSlot[]>("questSlots").Single(s => s.currentQuest == flockQuest).OnSlotClicked();
+                ui.OnAcceptQuestClicked();
+                Require(manager.IsQuestAccepted(flockQuest), "Flock quest cannot be accepted alongside Green Hills.");
                 Field<QuestLogSlot[]>("questSlots").Single(s => s.currentQuest == forestQuest).OnSlotClicked();
                 ui.OnAcceptQuestClicked();
                 Require(manager.IsQuestAccepted(forestQuest), "Forest Medicine cannot be accepted alongside Green Hills.");
@@ -151,7 +143,7 @@ public static class VerifyLostShipmentQuest
                 Require(manager.GetCurrentAmount(quest, quest.objectives[1]) == 0, "Earlier NPC conversation counted as confirmation.");
                 Require(!manager.CompleteQuest(quest, board), "Incomplete quest could be claimed.");
                 report.AppendLine("PASS: hub board offers/declines/accepts the quest through QuestCanvas; early NPC history does not complete confirmation.");
-                report.AppendLine("PASS: original Green Hills quest remains selectable/acceptable alongside both map quests; switching selection keeps quest actions separate.");
+                report.AppendLine("PASS: original Green Hills quest remains selectable/acceptable alongside all map quests; switching selection keeps quest actions separate.");
                 TravelToIslands(3, now);
             }
             else if (stage == 3)
@@ -318,8 +310,48 @@ public static class VerifyLostShipmentQuest
                     InventoryManager.Instance.GetItemQuantity(mushrooms) == before - 3, "Combined quest rewards or mushroom cost are incorrect.");
                 var oldQuest = AssetDatabase.LoadAssetAtPath<QuestSO>("Assets/Scripts/QuestSystem/Quest_LikeTheVideo.asset");
                 Require(manager.IsQuestAccepted(oldQuest) && !manager.GetHasCompletedQuest(oldQuest), "Completing map quests changed the original Green Hills quest.");
-                report.AppendLine("PASS: all three quests accepted together; island then forest gameplay pays exactly 180 gold + three steaks, consumes only their own items and keeps Green Hills active.");
-                Finish(true, "Lost Shipment, Forest Medicine and original Green Hills coexist correctly in one Play Mode session.");
+                report.AppendLine("PASS: island then forest gameplay pays exactly 180 gold + three steaks, consumes only their own items and keeps Green Hills and the flock quest active.");
+                var eastGate = UnityEngine.Object.FindObjectsByType<SceneChanger>(FindObjectsSortMode.None).Single(p => p.sceneToLoad == "SampleScene4");
+                Travel(eastGate.name, 14, now);
+            }
+            else if (stage == 14)
+            {
+                RequireScene("SampleScene4");
+                CheckPersistence();
+                PrepareIsland();
+                var flockQuest = AssetDatabase.LoadAssetAtPath<QuestSO>(BuildPeaceForTheFlockQuest.QuestPath);
+                Require(manager.IsQuestAccepted(flockQuest) && manager.GetCurrentAmount(flockQuest, flockQuest.objectives[0]) == 0,
+                    "Flock combat progress was changed by earlier quests.");
+                var thieves = UnityEngine.Object.FindObjectsByType<QuestEnemyTarget>(FindObjectsSortMode.None)
+                    .Where(t => t.quest == flockQuest).ToArray();
+                Require(thieves.Length == 3, "Combined session is missing its three sheep thieves.");
+                foreach (var thief in thieves) thief.GetComponent<Enemy_Health>().ChangeHealth(-999);
+                Require(manager.GetCurrentAmount(flockQuest, flockQuest.objectives[0]) == 3 && !manager.IsQuestComplete(flockQuest),
+                    "Flock kills did not remain separate from NPC confirmation.");
+                var farmer = GameObject.Find("Farmer - Quest Giver").GetComponent<NPC_Talk>();
+                Place(BuildPeaceForTheFlockQuest.FarmerPosition + Vector2.down);
+                CompleteDialogue(Available(farmer), farmer);
+                Require(manager.IsQuestComplete(flockQuest) && InventoryManager.Instance.gold == initialGold + 180,
+                    "Farmer did not confirm independently or granted reward outside the board.");
+                var gate = UnityEngine.Object.FindObjectsByType<SceneChanger>(FindObjectsSortMode.None).Single(p => p.sceneToLoad == "SampleScene");
+                Travel(gate.name, 15, now);
+            }
+            else if (stage == 15)
+            {
+                RequireScene("SampleScene");
+                var flockQuest = AssetDatabase.LoadAssetAtPath<QuestSO>(BuildPeaceForTheFlockQuest.QuestPath);
+                var pumpkin = flockQuest.rewards.Single(r => r.itemSO.name == "Pumpkin").itemSO;
+                int beforePumpkin = InventoryManager.Instance.GetItemQuantity(pumpkin);
+                OpenBoard(flockQuest);
+                for (int i = 0; i < 30; i++) ui.OnCompleteQuestClicked();
+                Require(manager.GetHasCompletedQuest(flockQuest) && manager.GetHasCompletedQuest(quest) &&
+                    manager.GetHasCompletedQuest(AssetDatabase.LoadAssetAtPath<QuestSO>(ForestMedicineSetup.QuestPath)), "Combined completions were not retained.");
+                Require(InventoryManager.Instance.gold == initialGold + 300 && InventoryManager.Instance.GetItemQuantity(steak) == initialSteak + 3 &&
+                    InventoryManager.Instance.GetItemQuantity(pumpkin) == beforePumpkin + 3, "Three-map combined rewards are incorrect or duplicated.");
+                Require(manager.IsQuestAccepted(AssetDatabase.LoadAssetAtPath<QuestSO>("Assets/Scripts/QuestSystem/Quest_LikeTheVideo.asset")),
+                    "Completing the farm quest removed Green Hills.");
+                report.AppendLine("PASS: all four board quests coexist; islands, forest and farm pay exactly 300 gold, three steaks and three pumpkins; original Green Hills stays active.");
+                Finish(true, "Map 2, map 3, map 4 and original Green Hills coexist correctly in one Play Mode session.");
             }
         }
         catch (Exception e) { Debug.LogException(e); Finish(false, e.Message); }
@@ -340,43 +372,6 @@ public static class VerifyLostShipmentQuest
         Require(dialogueManager.isDialogueActive, "Could not start dock keeper dialogue.");
         for (int i = 0; i < 8 && dialogueManager.isDialogueActive; i++) dialogueManager.AdvanceDialogue();
         Require(!dialogueManager.isDialogueActive, "Dock keeper dialogue did not close.");
-    }
-
-    private static void VerifyLegacyQuest(double now)
-    {
-        var farmer = GameObject.Find("Farmer - Quest Giver").GetComponent<NPC_Talk>();
-        if (stage == 1)
-        {
-            manager = QuestManager.Instance;
-            ui = UnityEngine.Object.FindFirstObjectByType<QuestLogUI>();
-            player = UnityEngine.Object.FindFirstObjectByType<PlayerHealth>().GetComponent<Rigidbody2D>();
-            PrepareIsland();
-            Place(farmer.transform.position + Vector3.down);
-            var offer = farmer.conversations.Single(d => d.offerQuestOnEnd != null);
-            quest = offer.offerQuestOnEnd;
-            initialGold = InventoryManager.Instance.gold;
-            CompleteDialogue(offer, farmer);
-            ui.OnAcceptQuestClicked();
-            Require(manager.IsQuestAccepted(quest), "Existing farmer offer no longer accepts through quest UI.");
-            ui.Close();
-            parcel = quest.objectives[0].targetItem;
-            int needed = Mathf.Max(0, 3 - InventoryManager.Instance.GetItemQuantity(parcel));
-            Require(needed == 0 || InventoryManager.Instance.TryAddItem(parcel, needed), "Could not prepare existing pumpkin objective.");
-            stage = 2;
-            readyAt = now + .3;
-        }
-        else
-        {
-            var turnIn = farmer.conversations.Single(d => d.turnInQuestOnEnd == quest);
-            CompleteDialogue(turnIn, farmer);
-            ui.OnCompleteQuestClicked();
-            Require(manager.GetHasCompletedQuest(quest), "Existing NPC turn-in no longer completes.");
-            Require(InventoryManager.Instance.gold == initialGold + 50 && InventoryManager.Instance.GetItemQuantity(parcel) == 0,
-                "Existing NPC turn-in did not consume three pumpkins and grant 50 gold.");
-            ui.OnCompleteQuestClicked();
-            Require(InventoryManager.Instance.gold == initialGold + 50, "Existing NPC quest could reward twice.");
-            Finish(true, "Existing farmer offer, accept, inventory objective and NPC reward remain compatible.");
-        }
     }
 
     private static QuestBoard OpenBoard(QuestSO selected = null)
@@ -442,14 +437,13 @@ public static class VerifyLostShipmentQuest
         GameplayModal.CloseCurrent();
         report.AppendLine((pass ? "PASS: " : "FAIL: ") + message);
         Directory.CreateDirectory("Logs");
-        bool legacy = SessionState.GetBool(Key + ".Legacy", false);
-        File.WriteAllText(legacy ? "Logs/shipment-legacy-quest-test.txt" : "Logs/lost-shipment-test.txt", report.ToString());
+        File.WriteAllText("Logs/lost-shipment-test.txt", report.ToString());
         SessionState.SetBool(Key, false);
         SessionState.SetInt(Key + ".Exit", pass ? 0 : 1);
         EditorApplication.update -= Tick;
         Physics2D.simulationMode = SimulationMode2D.FixedUpdate;
         EditorApplication.isPlaying = false;
-        Debug.Log((legacy ? "LEGACY_QUEST_TEST " : "LOST_SHIPMENT_TEST ") + (pass ? "PASS: " : "FAIL: ") + message);
+        Debug.Log("LOST_SHIPMENT_TEST " + (pass ? "PASS: " : "FAIL: ") + message);
     }
 
     private static void OnPlayModeChanged(PlayModeStateChange state)
@@ -457,7 +451,6 @@ public static class VerifyLostShipmentQuest
         int exitCode = SessionState.GetInt(Key + ".Exit", -1);
         if (state != PlayModeStateChange.EnteredEditMode || exitCode < 0) return;
         SessionState.EraseInt(Key + ".Exit");
-        SessionState.EraseBool(Key + ".Legacy");
         if (Application.isBatchMode) EditorApplication.Exit(exitCode);
     }
 }
