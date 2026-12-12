@@ -16,6 +16,7 @@ public class GameplayModal : MonoBehaviour
     private static float inventoryAlpha;
     private static bool inventoryInteractable, inventoryRaycasts;
     private static bool blocksInventory = true;
+    private static bool dismissible = true;
     public static bool IsOpen => owner != null;
     public static bool IsBlockingInventory => IsOpen && blocksInventory;
     public static bool CanInteract => !IsOpen && Time.frameCount > closedFrame;
@@ -26,18 +27,26 @@ public class GameplayModal : MonoBehaviour
     {
         owner = null; close = null; closedFrame = -1; openedFrame = -1; inventoryGroup = null;
         blocksInventory = true;
+        dismissible = true;
         Time.timeScale = 1;
     }
     private void OnEnable() => SceneManager.sceneLoaded += SceneLoaded;
     private void OnDisable() { SceneManager.sceneLoaded -= SceneLoaded; CloseCurrent(); }
 
-    public static bool TryOpen(UnityEngine.Object candidate, Action closeAction, bool blockInventoryInteraction = true)
+    public static bool TryOpen(UnityEngine.Object candidate, Action closeAction, bool blockInventoryInteraction = true,
+        bool allowDismiss = true, bool force = false)
     {
         if (Owns(candidate)) return true;
+        if (force)
+        {
+            CloseCurrent(force: true);
+            if (Time.timeScale <= 0) Time.timeScale = 1;
+        }
         if (Time.timeScale <= 0 && !IsOpen) return false;
         if (candidate == null || IsOpen) return false;
         owner = candidate;
         blocksInventory = blockInventoryInteraction;
+        dismissible = allowDismiss;
         openedFrame = Time.frameCount;
         close = closeAction;
         previousScale = Time.timeScale;
@@ -78,10 +87,12 @@ public class GameplayModal : MonoBehaviour
         }
         inventoryGroup = null;
         blocksInventory = true;
+        dismissible = true;
     }
 
-    public static void CloseCurrent()
+    public static void CloseCurrent(bool force = false)
     {
+        if (!force && !dismissible) return;
         var candidate = owner;
         var callback = close;
         callback?.Invoke();

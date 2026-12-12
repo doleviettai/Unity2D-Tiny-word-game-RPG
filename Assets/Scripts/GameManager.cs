@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 
 public class GameManager : MonoBehaviour
 {
@@ -7,6 +8,9 @@ public class GameManager : MonoBehaviour
 
     [Header("Persistent Objects")]
     public GameObject[] persistentObject;
+    [SerializeField] private GameObject controlsGuidePrefab;
+    [SerializeField] private GameObject gameOverPrefab;
+    public bool IsGameOver { get; private set; }
 
     [Header("NPC Services")]
     [SerializeField] private DialogueManager dialogueManager;
@@ -33,6 +37,8 @@ public class GameManager : MonoBehaviour
         MarkPersistentObjects();
         ResolveNpcServices();
         if (GetComponent<GameplayModal>() == null) gameObject.AddComponent<GameplayModal>();
+        if (controlsGuidePrefab != null && ControlsGuideUI.Instance == null) Instantiate(controlsGuidePrefab);
+        if (gameOverPrefab != null && GameOverUI.Instance == null) Instantiate(gameOverPrefab);
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
@@ -77,31 +83,32 @@ public class GameManager : MonoBehaviour
             if (obj != null) DontDestroyOnLoad(obj);
     }
 
-    public void RecoverQuestPlayer(PlayerHealth player)
+    public void ShowGameOver()
     {
-        StartCoroutine(Recover(player));
+        if (IsGameOver) return;
+        IsGameOver = true;
+        if (GameOverUI.Instance == null && gameOverPrefab != null) Instantiate(gameOverPrefab);
+        if (GameOverUI.Instance != null) GameOverUI.Instance.Show(this);
+        else Debug.LogError("Game Over UI prefab is missing.", this);
     }
 
-    private System.Collections.IEnumerator Recover(PlayerHealth player)
+    // Explicitly collect game-owned persistent roots so replay resets the entire
+    // session without deleting engine/package objects in DontDestroyOnLoad.
+    public GameObject[] GetSessionRoots()
     {
-        GameplayModal.CloseCurrent();
-        QuestEvents.OnNotice?.Invoke("Bạn bị hạ. Đang trở lại lối vào, tiến độ nhiệm vụ được giữ.");
-        yield return new WaitForSecondsRealtime(1);
-        if (player == null) yield break;
-        Vector2 safe = SceneManager.GetActiveScene().name switch
+        var roots = new HashSet<GameObject>();
+        void AddRoot(GameObject target)
         {
-            "SampleScene3" => new(8, -5.5f),
-            "SampleScene2" => new(28, 15),
-            "SampleScene4" => new(-12, 6.5f),
-            "SampleScene5" => new(8, 18.5f),
-            _ => new(8, 12)
-        };
-        player.transform.position = safe;
-        var body = player.GetComponent<Rigidbody2D>();
-        if (body != null) { body.position = safe; body.linearVelocity = Vector2.zero; }
-        StatsManager.Instance?.UpdateHealth(StatsManager.Instance.maxHealth);
-        player.gameObject.SetActive(true);
-        Physics2D.SyncTransforms();
+            if (target != null) roots.Add(target.transform.root.gameObject);
+        }
+        AddRoot(gameObject);
+        if (persistentObject != null) foreach (var target in persistentObject) AddRoot(target);
+        foreach (var service in new Component[] { InventoryManager.Instance, QuestManager.Instance, DialogueManager.Instance,
+            ShopManager.Instance, ControlsGuideUI.Instance, StatsManager.Instance, dialogueHistory, locationHistory })
+            if (service != null) AddRoot(service.gameObject);
+        foreach (var history in FindObjectsByType<DialogueHistoryTracker>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (history.gameObject.scene == gameObject.scene) AddRoot(history.gameObject);
+        var result = new GameObject[roots.Count]; roots.CopyTo(result); return result;
     }
 
     private void CleanUpAndDestroy()

@@ -34,6 +34,7 @@ public class StatsUI : MonoBehaviour
 
     private void Update()
     {
+        if (GameplayModal.IsOpen) return;
         if (!Input.GetButtonDown("ToggleStats") || statsCanvas == null) return;
 
         UIManager menus = GetComponentInParent<UIManager>();

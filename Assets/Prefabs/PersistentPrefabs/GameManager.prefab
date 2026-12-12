@@ -52,3 +52,8 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  controlsGuidePrefab: {fileID: 4888456465886886135, guid: a66cd0b71cfa44240a3a6797f850d99c, type: 3}
+  gameOverPrefab: {fileID: 5772659372614031165, guid: 0223a541ba9894c4096e841d2c31ab1b, type: 3}
+  dialogueManager: {fileID: 0}
+  dialogueHistory: {fileID: 0}
+  locationHistory: {fileID: 0}

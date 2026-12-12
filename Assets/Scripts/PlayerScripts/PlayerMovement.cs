@@ -13,6 +13,7 @@ public class PlayerMovement : MonoBehaviour
     public bool isShooting;
 
     public Player_Combat player_Combat;
+    private PlayerHealth health;
 
     private void Update()
     {
@@ -24,9 +25,9 @@ public class PlayerMovement : MonoBehaviour
     }
 
 
-    void Start()
+    void Awake()
     {
-        // Initialization code here
+        health = GetComponent<PlayerHealth>();
     }
 
     // fixed update is called 50x frame
@@ -64,6 +65,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void Knockback(Transform enemy, float force , float stunTime)
     {
+        if (!isActiveAndEnabled || (health != null && health.IsDead)) return;
         // Implementation for knockback effect
         isKnockback = true;
         Vector2 direction = (transform.position - enemy.position).normalized;

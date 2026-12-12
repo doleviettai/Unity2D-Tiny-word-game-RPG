@@ -1,5 +1,7 @@
 # Triển khai “Nấm thuốc cho dân làng” — SampleScene3
 
+> Cập nhật sau khi thêm Game Over: hết máu hiện mở màn hình thua, Chơi lại trở về làng với phiên mới và đặt lại tiến độ. Luồng tự hồi sinh tại lối vào trong báo cáo ban đầu đã được thay thế. Kiểm tra bằng `Tools > UI > Verify Game Over`; xem [hướng dẫn chơi](../player-guide.md#hết-máu-và-chơi-lại).
+
 ## Kết quả
 
 Đã thêm nhiệm vụ vào QuestBoard ở SampleScene, giữ nhiệm vụ cũ trên bảng. Player thu thập 3 Mushroom, đọc xong thoại xác nhận của người hái thuốc ở rừng, rồi quay về đúng bảng ở làng nhận 100 Gold và 2 Steak. Nấm có trước khi nhận vẫn được tính, nhưng không thay thế bước nhận quest/xác nhận.
@@ -11,7 +13,7 @@ Chỉ thay scene SampleScene và SampleScene3. Scene 2, 4, 5 và dữ liệu nhi
 - QuestManager ban đầu chỉ theo dõi item, NPC đã nói chuyện và địa điểm. Xác nhận nhiệm vụ hiện được lưu riêng theo QuestSO + ActorSO.
 - requiredCompletedQuests hiện kiểm tra IsQuestComplete của nhiệm vụ đang làm, không phải lịch sử đã nhận thưởng. Giữ nguyên ý nghĩa này cho hội thoại cũ; người hái thuốc dùng điều kiện riêng để tránh vòng chờ.
 - Loot ban đầu gửi sự kiện cho inventory rồi hủy object; khi đầy túi, inventory tạo loot tràn ra ngoài. Pickup mới kiểm tra toàn bộ lượng cần nhặt trước, giữ nguyên object nếu không đủ chỗ.
-- Chưa có màn Game Over hoặc hệ thống chơi lại: PlayerHealth chỉ tắt Player khi hết máu. Khi đang làm quest có giới hạn nơi trả thưởng, đã thêm hồi phục ở lối vào sau 1 giây, giữ túi và tiến độ. Không thêm màn game over hoặc save ra đĩa.
+- Bản đầu hồi phục Player ở lối vào sau 1 giây. Cập nhật Game Over hiện thay bằng màn hình thua và nút Chơi lại để bắt đầu phiên mới từ làng. Chưa lưu ra đĩa.
 - Rương 100 vàng góc tây bắc không được gắn vào nhiệm vụ và không thay code/nội dung.
 
 ## Nội dung trong scene
@@ -55,7 +57,7 @@ Bài kiểm tra dùng Loot, inventory, DialogueManager, QuestLogUI và cổng th
 | 4. Dùng hết nấm trước/sau xác nhận | Đạt tự động | Mọc lại đúng phần thiếu sau khoảng 10 giây; giữ xác nhận |
 | 5. Đóng thoại giữa chừng | Đạt tự động | Không xác nhận; khôi phục modal/timeScale |
 | 6. Đầy túi khi nhặt / trả thưởng | Đạt tự động | Loot không mất; giao dịch thất bại không thay trạng thái; ô nấm vừa trống chứa được Steak |
-| 7. Chết sau xác nhận | Đạt tự động | Player hồi phục ở lối vào, còn quest/túi/xác nhận |
+| 7. Chết sau xác nhận | Luồng mới | Game Over và Chơi lại về làng, đặt lại quest/túi/xác nhận; kiểm tra riêng bằng Verify Game Over |
 | 8. Qua cổng 10 lần | Đạt tự động | Không mất tiến độ, không nhân đôi Player/manager/hội thoại; loot vứt qua scene còn nguyên |
 | 9. Bấm liên tục tương tác / Nhận thưởng | Đạt phần nhận thưởng; chưa kiểm tra K liên tục bằng tay | Gọi handler Nhận thưởng 30 lần chỉ trả một lần; phím K thực tế cần kiểm tra thêm trong Game view |
 
@@ -111,8 +113,8 @@ Dừng rồi Play lại để bắt đầu phiên mới. Chưa có nút New Game
 - Assets/Scripts/NPC Script/NPC States/NPC_Talk.cs: thứ tự hội thoại tùy chọn, hủy thoại đúng cách.
 - Assets/Scripts/NPC Script/NPC States/NPC_Patrol.cs: tránh gọi animator khi object không hoạt động.
 - Assets/Scripts/World/ForestMedicineGathering.cs: điểm nấm, đếm nguồn nấm và mọc bù.
-- Assets/Scripts/GameManager.cs: dịch vụ hội thoại xuyên scene, hồi phục Player làm quest.
-- Assets/Scripts/PlayerScripts/PlayerHealth.cs: bảo vệ khi UI mở, hồi phục sau khi bị hạ trong quest.
+- Assets/Scripts/GameManager.cs: dịch vụ xuyên scene, khởi tạo Game Over và thu thập các đối tượng của phiên cũ để chơi lại.
+- Assets/Scripts/PlayerScripts/PlayerHealth.cs: bảo vệ khi UI mở, ghi nhận trạng thái chết và thông báo Game Over khi hết máu.
 - Assets/Scripts/PlayerScripts/PlayerMovement.cs
 - Assets/Scripts/PlayerScripts/Player_Bow.cs
 - Assets/Scripts/PlayerScripts/Player_ChangeEquipment.cs

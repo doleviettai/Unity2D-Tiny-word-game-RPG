@@ -283,7 +283,7 @@ public static class VerifyForestMedicine
         Pass("Confirmation rechecks current mushroom quantity when the conversation ends.");
 
         // Consume all mushrooms through the real UseItem path before confirmation.
-        StatsManager.Instance.UpdateHealth(-5);
+        StatsManager.Instance.UpdateHealth(-Mathf.Min(5, Mathf.Max(0, StatsManager.Instance.currentHealth - 1)));
         while (inventory.GetItemQuantity(mushroom) > 0)
         {
             var slot = inventory.itemSlots.First(s => s.itemSO == mushroom && s.quantity > 0);
@@ -351,10 +351,9 @@ public static class VerifyForestMedicine
         if (SceneManager.GetActiveScene().name != "SampleScene3") SceneManager.LoadScene("SampleScene3");
         wait = Wait(.8f); while (wait.MoveNext()) yield return null;
         DisableInput(); GameplayModal.CloseCurrent();
-        body.GetComponent<PlayerHealth>().ChangeHealth(-1000);
-        wait = Wait(1.3f); while (wait.MoveNext()) yield return null;
-        Require(body.gameObject.activeSelf && StatsManager.Instance.currentHealth > 0 && manager.HasConfirmed(quest), "Death recovery failed.");
-        Pass("Death after confirmation returns player to entrance with quest state and inventory preserved.");
+        if (StatsManager.Instance.currentHealth > 1) body.GetComponent<PlayerHealth>().ChangeHealth(-1);
+        Require(body.gameObject.activeSelf && StatsManager.Instance.currentHealth > 0 && manager.HasConfirmed(quest), "Nonlethal damage lost quest confirmation.");
+        Pass("Nonlethal damage keeps quest/confirmation; fatal damage and new-session replay are covered by Verify Game Over.");
 
         SceneManager.LoadScene("SampleScene");
         wait = Wait(1.6f); while (wait.MoveNext()) yield return null;
