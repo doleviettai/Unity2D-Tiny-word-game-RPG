@@ -21,6 +21,7 @@ public class Player_Combat : MonoBehaviour
 
     public void Attack()
     {
+        if (GameplayModal.IsOpen) return;
         if(timer <= 0)
         {
             anim.SetBool("isAttacking", true);
@@ -34,6 +35,7 @@ public class Player_Combat : MonoBehaviour
 
     public void DealDamage()
     {
+        if (GameplayModal.IsOpen) return;
         StatsManager.Instance.UpdateDamage(1);
 
         Collider2D[] enemies = Physics2D.OverlapCircleAll(attackPoint.position, StatsManager.Instance.weaponRange, enemyLayers);

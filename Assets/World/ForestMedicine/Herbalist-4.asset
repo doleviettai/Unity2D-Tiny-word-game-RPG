@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9e380f176f81c942ba82dbc930b5c92, type: 3}
+  m_Name: Herbalist-4
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
+  lines:
+  - speaker: {fileID: 11400000, guid: ac7ebc872c51d854aae542df440705cf, type: 2}
+    text: "\u0110\xFAng lo\u1EA1i n\u1EA5m t\xF4i c\u1EA7n r\u1ED3i! C\u1EA3m \u01A1n
+      b\u1EA1n, d\xE2n l\xE0ng s\u1EBD c\xF3 thu\u1ED1c s\u1EDBm th\xF4i. Gi\u1EEF
+      \u0111\u1EE7 ba c\xE2y v\xE0 mang v\u1EC1 b\u1EA3ng nhi\u1EC7m v\u1EE5 \u0111\u1EC3
+      nh\u1EADn th\u01B0\u1EDFng nh\xE9."
+  options: []
+  questCondition:
+    quest: {fileID: 11400000, guid: 9a792ceca198d554a8c1383f3353ed0d, type: 2}
+    actor: {fileID: 11400000, guid: ac7ebc872c51d854aae542df440705cf, type: 2}
+    state: 4
+  confirmQuestOnEnd: {fileID: 11400000, guid: 9a792ceca198d554a8c1383f3353ed0d, type: 2}
+  requiredNPCs: []
+  requiredLocations: []
+  requiredItems: []
+  requiredCompletedQuests: []
+  offerQuestOnEnd: {fileID: 0}
+  turnInQuestOnEnd: {fileID: 0}
+  removeAfterPlay: 0
+  removeTheseOnPlay: []

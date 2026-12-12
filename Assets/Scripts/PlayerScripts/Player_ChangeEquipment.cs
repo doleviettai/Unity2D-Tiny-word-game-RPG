@@ -8,6 +8,7 @@ public class Player_ChangeEquipment : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (GameplayModal.IsOpen) return;
         if (Input.GetButtonDown("ChangeEquipment"))
         {
   

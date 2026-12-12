@@ -42,7 +42,7 @@ public class NPC_Patrol : MonoBehaviour
         if (pauseRoutine != null) StopCoroutine(pauseRoutine);
         pauseRoutine = null;
         if (body != null) body.linearVelocity = Vector2.zero;
-        npcAnimator?.Play("Idle");
+        if (npcAnimator != null && npcAnimator.isActiveAndEnabled) npcAnimator.Play("Idle");
     }
 
     private void Update()
@@ -70,7 +70,7 @@ public class NPC_Patrol : MonoBehaviour
     private IEnumerator PauseAtPoint()
     {
         if (body != null) body.linearVelocity = Vector2.zero;
-        npcAnimator?.Play("Idle");
+        if (npcAnimator != null && npcAnimator.isActiveAndEnabled) npcAnimator.Play("Idle");
         yield return new WaitForSeconds(pauseDuration);
 
         if (!isActiveAndEnabled) yield break;

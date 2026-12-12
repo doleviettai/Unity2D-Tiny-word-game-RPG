@@ -35,6 +35,7 @@ MonoBehaviour:
   - itemSO: {fileID: 11400000, guid: fff0d30373a2f654da390799d25d006e, type: 2}
     quantity: 1
   boardOnly: 1
+  turnInScene: SampleScene
   confirmationHint: "Quay l\u1EA1i b\xE3i c\u1EADp b\u1EDD ph\xEDa \u0111\xF4ng v\xE0
     n\xF3i chuy\u1EC7n h\u1EBFt l\u1EDDi x\xE1c nh\u1EADn v\u1EDBi ng\u01B0\u1EDDi
     gi\u1EEF b\u1EBFn. Gi\u1EEF ki\u1EC7n h\xE0ng \u0111\u1EBFn khi tr\u1EA3 t\u1EA1i

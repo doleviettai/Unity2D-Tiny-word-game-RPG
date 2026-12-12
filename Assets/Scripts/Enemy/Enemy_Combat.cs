@@ -21,6 +21,7 @@ public class Enemy_Combat : MonoBehaviour
 
     public void Attack()
     {
+        if (GameplayModal.IsOpen) return;
         Collider2D[] hits = Physics2D.OverlapCircleAll(attackPoint.position, weaponRange, playerLayer);
 
         if(hits.Length > 0)

@@ -23,6 +23,7 @@ public static class VerifyLostShipmentQuest
     private static ItemSO parcel, steak;
     private static StringBuilder report;
     private static string expectedScene;
+    private static int lastFrame;
 
     static VerifyLostShipmentQuest()
     {
@@ -54,6 +55,7 @@ public static class VerifyLostShipmentQuest
     {
         stage = 0;
         expectedScene = null;
+        lastFrame = -1;
         report = new StringBuilder();
         EditorApplication.update -= Tick;
         EditorApplication.update += Tick;
@@ -67,6 +69,8 @@ public static class VerifyLostShipmentQuest
     private static void Tick()
     {
         if (!EditorApplication.isPlaying) return;
+        if (Time.frameCount == lastFrame) return;
+        lastFrame = Time.frameCount;
         try
         {
             double now = EditorApplication.timeSinceStartup;
@@ -121,13 +125,33 @@ public static class VerifyLostShipmentQuest
                 ui.HandleQuestClicked(quest);
                 ui.OnAcceptQuestClicked();
                 Require(!manager.IsQuestAccepted(quest), "Quest could be accepted from the menu away from board interaction.");
-                board.Interact();
+                readyAt = now + .2;
+                stage = 10;
+            }
+            else if (stage == 10)
+            {
+                var board = OpenBoard();
+                var oldQuest = AssetDatabase.LoadAssetAtPath<QuestSO>("Assets/Scripts/QuestSystem/Quest_LikeTheVideo.asset");
+                var forestQuest = AssetDatabase.LoadAssetAtPath<QuestSO>(ForestMedicineSetup.QuestPath);
+                var boardQuests = board.GetQuests();
+                Require(boardQuests.Count == 3 && boardQuests.Contains(oldQuest) && boardQuests.Contains(forestQuest),
+                    "Hub must preserve Green Hills, Lost Shipment and Forest Medicine.");
+                Field<QuestLogSlot[]>("questSlots").Single(s => s.currentQuest == oldQuest).OnSlotClicked();
+                Require(ui.SelectedQuest == oldQuest, "Original quest cannot be selected from board list.");
+                ui.OnAcceptQuestClicked();
+                Require(manager.IsQuestAccepted(oldQuest), "Original Green Hills quest can no longer be accepted.");
+                Field<QuestLogSlot[]>("questSlots").Single(s => s.currentQuest == forestQuest).OnSlotClicked();
+                ui.OnAcceptQuestClicked();
+                Require(manager.IsQuestAccepted(forestQuest), "Forest Medicine cannot be accepted alongside Green Hills.");
+                Field<QuestLogSlot[]>("questSlots").Single(s => s.currentQuest == quest).OnSlotClicked();
+                Require(ui.SelectedQuest == quest, "Switching from original quest to Lost Shipment failed.");
                 ui.OnAcceptQuestClicked();
                 ui.OnAcceptQuestClicked();
                 Require(manager.IsQuestAccepted(quest), "Board UI failed to accept the quest.");
                 Require(manager.GetCurrentAmount(quest, quest.objectives[1]) == 0, "Earlier NPC conversation counted as confirmation.");
                 Require(!manager.CompleteQuest(quest, board), "Incomplete quest could be claimed.");
                 report.AppendLine("PASS: hub board offers/declines/accepts the quest through QuestCanvas; early NPC history does not complete confirmation.");
+                report.AppendLine("PASS: original Green Hills quest remains selectable/acceptable alongside both map quests; switching selection keeps quest actions separate.");
                 TravelToIslands(3, now);
             }
             else if (stage == 3)
@@ -194,6 +218,8 @@ public static class VerifyLostShipmentQuest
                 var keeper = Keeper();
                 CompleteDialogue(Available(keeper), keeper);
                 Require(manager.IsQuestComplete(quest) && manager.IsQuestConfirmed(quest), "Finished confirmation did not complete objective.");
+                Require(!manager.HasConfirmed(AssetDatabase.LoadAssetAtPath<QuestSO>(ForestMedicineSetup.QuestPath)),
+                    "Dock keeper confirmation leaked into Forest Medicine.");
                 Require(Available(keeper).name == "KeeperConfirmed", "Confirmed reminder dialogue was not selected.");
                 Require(InventoryManager.Instance.GetItemQuantity(parcel) == 1 && InventoryManager.Instance.gold == initialGold,
                     "NPC consumed parcel or granted reward.");
@@ -214,7 +240,13 @@ public static class VerifyLostShipmentQuest
                 Place(board.transform.position + Vector3.down * 4);
                 ui.OnCompleteQuestClicked();
                 Require(!manager.GetHasCompletedQuest(quest), "Stale button granted reward after leaving board range.");
-                OpenBoard();
+                ui.Close();
+                readyAt = now + .2;
+                stage = 11;
+            }
+            else if (stage == 11)
+            {
+                var board = OpenBoard();
                 ui.OnCompleteQuestClicked();
                 Require(manager.GetHasCompletedQuest(quest) && !manager.IsQuestAccepted(quest), "Quest was not marked rewarded.");
                 Require(InventoryManager.Instance.GetItemQuantity(parcel) == 0, "Board did not consume the parcel.");
@@ -247,7 +279,47 @@ public static class VerifyLostShipmentQuest
                 Require(InventoryManager.Instance.gold == initialGold + 80 && InventoryManager.Instance.GetItemQuantity(steak) == initialSteak + 1,
                     "Scene round trip duplicated rewards.");
                 report.AppendLine("PASS: claimed state, NPC thanks and empty chest persist through another island/hub round trip; no duplicate items or rewards.");
-                Finish(true, "Full lost-shipment gameplay and edge cases verified in Play Mode.");
+                var northGate = UnityEngine.Object.FindObjectsByType<SceneChanger>(FindObjectsSortMode.None).Single(p => p.sceneToLoad == "SampleScene3");
+                Travel(northGate.name, 12, now);
+            }
+            else if (stage == 12)
+            {
+                RequireScene("SampleScene3");
+                CheckPersistence();
+                PrepareIsland();
+                var gathering = UnityEngine.Object.FindFirstObjectByType<ForestMedicineGathering>();
+                var forestQuest = gathering.quest;
+                Require(manager.IsQuestAccepted(forestQuest) && !manager.HasConfirmed(forestQuest), "Forest quest lost its independent accepted state.");
+                foreach (var point in gathering.points)
+                {
+                    Place(point.position);
+                    if (point.loot != null && point.loot.IsAvailable) point.loot.TryPickup(player.GetComponent<Collider2D>());
+                }
+                Require(InventoryManager.Instance.GetItemQuantity(gathering.mushroom) >= 3, "Combined session could not gather three mushrooms.");
+                var herbalist = UnityEngine.Object.FindObjectsByType<NPC_Talk>(FindObjectsSortMode.None).Single(n => n.useConversationOrder);
+                Place(herbalist.transform.position + Vector3.down);
+                CompleteDialogue(Available(herbalist), herbalist);
+                Require(manager.IsQuestComplete(forestQuest) && manager.GetHasCompletedQuest(quest), "Forest confirmation changed shipment state.");
+                Require(InventoryManager.Instance.gold == initialGold + 80, "Herbalist granted a board-only reward.");
+                var southGate = UnityEngine.Object.FindObjectsByType<SceneChanger>(FindObjectsSortMode.None).Single(p => p.sceneToLoad == "SampleScene");
+                Travel(southGate.name, 13, now);
+            }
+            else if (stage == 13)
+            {
+                RequireScene("SampleScene");
+                var forestQuest = AssetDatabase.LoadAssetAtPath<QuestSO>(ForestMedicineSetup.QuestPath);
+                var mushrooms = forestQuest.objectives[0].targetItem;
+                int before = InventoryManager.Instance.GetItemQuantity(mushrooms);
+                OpenBoard(forestQuest);
+                Require(Visible("completeCanvasGroup"), "Forest reward did not appear after shipment was paid.");
+                for (int i = 0; i < 30; i++) ui.OnCompleteQuestClicked();
+                Require(manager.GetHasCompletedQuest(forestQuest) && manager.GetHasCompletedQuest(quest), "Combined quest completions were not retained.");
+                Require(InventoryManager.Instance.gold == initialGold + 180 && InventoryManager.Instance.GetItemQuantity(steak) == initialSteak + 3 &&
+                    InventoryManager.Instance.GetItemQuantity(mushrooms) == before - 3, "Combined quest rewards or mushroom cost are incorrect.");
+                var oldQuest = AssetDatabase.LoadAssetAtPath<QuestSO>("Assets/Scripts/QuestSystem/Quest_LikeTheVideo.asset");
+                Require(manager.IsQuestAccepted(oldQuest) && !manager.GetHasCompletedQuest(oldQuest), "Completing map quests changed the original Green Hills quest.");
+                report.AppendLine("PASS: all three quests accepted together; island then forest gameplay pays exactly 180 gold + three steaks, consumes only their own items and keeps Green Hills active.");
+                Finish(true, "Lost Shipment, Forest Medicine and original Green Hills coexist correctly in one Play Mode session.");
             }
         }
         catch (Exception e) { Debug.LogException(e); Finish(false, e.Message); }
@@ -286,6 +358,7 @@ public static class VerifyLostShipmentQuest
             CompleteDialogue(offer, farmer);
             ui.OnAcceptQuestClicked();
             Require(manager.IsQuestAccepted(quest), "Existing farmer offer no longer accepts through quest UI.");
+            ui.Close();
             parcel = quest.objectives[0].targetItem;
             int needed = Mathf.Max(0, 3 - InventoryManager.Instance.GetItemQuantity(parcel));
             Require(needed == 0 || InventoryManager.Instance.TryAddItem(parcel, needed), "Could not prepare existing pumpkin objective.");
@@ -306,13 +379,13 @@ public static class VerifyLostShipmentQuest
         }
     }
 
-    private static QuestBoard OpenBoard()
+    private static QuestBoard OpenBoard(QuestSO selected = null)
     {
         var board = UnityEngine.Object.FindFirstObjectByType<QuestBoard>();
         Place(board.GetComponent<Collider2D>().bounds.center);
         Require(board.CanAccessQuest(quest), "Physical hub board trigger is not available.");
         board.Interact();
-        ui.HandleQuestClicked(quest);
+        ui.HandleQuestClicked(selected != null ? selected : quest);
         return board;
     }
 
@@ -354,6 +427,7 @@ public static class VerifyLostShipmentQuest
 
     private static void Travel(string gateName, int next, double now)
     {
+        ui.Close();
         var gate = GameObject.Find(gateName).GetComponent<SceneChanger>();
         expectedScene = gate.sceneToLoad;
         Place(gate.GetComponent<Collider2D>().bounds.center);
@@ -365,6 +439,7 @@ public static class VerifyLostShipmentQuest
 
     private static void Finish(bool pass, string message)
     {
+        GameplayModal.CloseCurrent();
         report.AppendLine((pass ? "PASS: " : "FAIL: ") + message);
         Directory.CreateDirectory("Logs");
         bool legacy = SessionState.GetBool(Key + ".Legacy", false);

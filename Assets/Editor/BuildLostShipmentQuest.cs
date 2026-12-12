@@ -75,6 +75,7 @@ public static class BuildLostShipmentQuest
         quest.questDescription = "Goblin đã mang kiện hàng tiếp tế ra đảo xa phía tây. Hãy lấy lại kiện hàng, nhờ người giữ bến xác nhận rồi về bảng nhiệm vụ nhận thưởng.";
         quest.questLevel = 1;
         quest.boardOnly = true;
+        quest.turnInScene = "SampleScene";
         quest.confirmationHint = "Quay lại bãi cập bờ phía đông và nói chuyện hết lời xác nhận với người giữ bến. Giữ kiện hàng đến khi trả tại bảng.";
         quest.objectives = new List<QuestObjective>
         {
@@ -100,7 +101,7 @@ public static class BuildLostShipmentQuest
         var board = UnityEngine.Object.FindFirstObjectByType<QuestBoard>();
         if (board == null) throw new InvalidOperationException("Hub QuestBoard is missing.");
         var data = new SerializedObject(board);
-        var quests = data.FindProperty("quests");
+        var quests = data.FindProperty("additionalQuests");
         bool found = false;
         for (int i = 0; i < quests.arraySize; i++)
             if (quests.GetArrayElementAtIndex(i).objectReferenceValue == quest) found = true;

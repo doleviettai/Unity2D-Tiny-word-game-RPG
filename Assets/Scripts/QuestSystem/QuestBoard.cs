@@ -1,55 +1,47 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
 
 public class QuestBoard : MonoBehaviour
 {
     [SerializeField] private QuestSO questToOffer;
     [SerializeField] private QuestSO questToTurnIn;
-    [SerializeField] private List<QuestSO> quests = new();
-    private readonly HashSet<Collider2D> playersInRange = new();
-
+    [FormerlySerializedAs("quests")]
+    [SerializeField] private List<QuestSO> additionalQuests = new();
+    private readonly HashSet<Collider2D> players = new();
+    public bool PlayerInRange => players.Count > 0;
     public List<QuestSO> GetQuests()
     {
-        var result = new List<QuestSO>();
-        foreach (var quest in quests)
-            if (quest != null && !result.Contains(quest)) result.Add(quest);
-        if (questToOffer != null && !result.Contains(questToOffer)) result.Add(questToOffer);
-        if (questToTurnIn != null && !result.Contains(questToTurnIn)) result.Add(questToTurnIn);
-        return result;
+        var quests = new List<QuestSO>();
+        void Add(QuestSO quest) { if (quest != null && !quests.Contains(quest)) quests.Add(quest); }
+        Add(questToOffer); Add(questToTurnIn);
+        foreach (var quest in additionalQuests) Add(quest);
+        return quests;
     }
-
-    public bool CanAccessQuest(QuestSO quest)
+    public bool CanAccessQuest(QuestSO quest) => isActiveAndEnabled && PlayerInRange && GetQuests().Contains(quest);
+    public bool CanTurnIn(QuestSO quest)
     {
-        return isActiveAndEnabled && playersInRange.Count > 0 && GetQuests().Contains(quest);
+        if (!CanAccessQuest(quest)) return false;
+        string scene = !string.IsNullOrEmpty(quest.turnInScene) ? quest.turnInScene : quest.boardOnly ? "SampleScene" : null;
+        return string.IsNullOrEmpty(scene) || (gameObject.scene.name == scene && SceneManager.GetActiveScene().name == scene);
     }
 
     private void Update()
     {
-        if (playersInRange.Count > 0 && Input.GetButtonDown("Interact") &&
-            !(GameManager.Instance?.Dialogue?.isDialogueActive ?? false)) Interact();
+        if (PlayerInRange && GameplayModal.CanInteract && Input.GetButtonDown("Interact"))
+            Open();
     }
-
-    public void Interact()
+    public void Open()
     {
-        if (!isActiveAndEnabled || playersInRange.Count == 0) return;
-        QuestEvents.OnQuestBoardRequested?.Invoke(this);
+        if (!isActiveAndEnabled || !PlayerInRange || !GameplayModal.CanInteract) return;
+        QuestEvents.OnBoardRequested?.Invoke(this);
     }
-
-    private void OnTriggerEnter2D(Collider2D collision)
+    public void Interact() => Open();
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        if (collision.CompareTag("Player") || collision.transform.root.CompareTag("Player"))
-            playersInRange.Add(collision);
+        if (other.CompareTag("Player") || other.transform.root.CompareTag("Player")) players.Add(other);
     }
-
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (playersInRange.Remove(collision) && playersInRange.Count == 0)
-            QuestEvents.OnQuestBoardClosed?.Invoke(this);
-    }
-
-    private void OnDisable()
-    {
-        playersInRange.Clear();
-        QuestEvents.OnQuestBoardClosed?.Invoke(this);
-    }
+    private void OnTriggerExit2D(Collider2D other) => players.Remove(other);
+    private void OnDisable() => players.Clear();
 }

@@ -14,7 +14,7 @@ public class SceneChanger : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (isChangingScene || !IsPlayer(collision)) return;
+        if (GameplayModal.IsOpen || isChangingScene || !IsPlayer(collision)) return;
 
         player = collision.transform.root;
         isChangingScene = true;

@@ -14,6 +14,7 @@ public class DialogueManager : MonoBehaviour
     public Button closeButton;
     [SerializeField, Min(0f)] private float reentryCooldown = 0.15f;
 
+    public static DialogueManager Instance { get; private set; }
     public bool isDialogueActive { get; private set; }
 
     private DialogueSO rootDialogue;
@@ -26,8 +27,14 @@ public class DialogueManager : MonoBehaviour
     private bool choicesVisible;
     private bool closeChoiceVisible;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatic() => Instance = null;
+
     private void Awake()
     {
+        if (Instance != null && Instance != this) { Destroy(transform.root.gameObject); return; }
+        Instance = this;
+        DontDestroyOnLoad(transform.root.gameObject);
         SetDialogueVisible(false);
         ClearChoices();
 
@@ -41,6 +48,8 @@ public class DialogueManager : MonoBehaviour
     private void Update()
     {
         if (!isDialogueActive || Time.frameCount == dialogueStartFrame) return;
+        if (canvasGroup == null || !canvasGroup.gameObject.activeInHierarchy || canvasGroup.alpha < .5f)
+        { CancelDialogue(); return; }
 
         if (Input.GetKeyDown(KeyCode.L)) EndDialogue();
         else if (Input.GetKeyDown(KeyCode.K)) AdvanceDialogue();
@@ -48,7 +57,7 @@ public class DialogueManager : MonoBehaviour
 
     public bool CanStartDialogue()
     {
-        return !isDialogueActive &&
+        return !isDialogueActive && GameplayModal.CanInteract &&
                Time.unscaledTime - lastDialogueEndTime >= reentryCooldown;
     }
 
@@ -57,6 +66,7 @@ public class DialogueManager : MonoBehaviour
         if (!CanStartDialogue() || !IsValid(dialogue) || !dialogue.IsConditionMet())
             return;
 
+        if (!GameplayModal.TryOpen(this, EndDialogue)) return;
         rootDialogue = dialogue;
         currentNpc = npc;
         dialogueCompleted = false;
@@ -100,6 +110,7 @@ public class DialogueManager : MonoBehaviour
         }
 
         currentDialogue = dialogue;
+        dialogueCompleted = false;
         dialogueIndex = 0;
         choicesVisible = false;
         closeChoiceVisible = false;
@@ -215,18 +226,18 @@ public class DialogueManager : MonoBehaviour
     {
         if (!isDialogueActive) return;
 
-        if (!dialogueCompleted && currentDialogue != null &&
-            dialogueIndex >= currentDialogue.lines.Length &&
-            !HasOptions(currentDialogue))
+        // Preserve the existing legacy conversations; explicit per-quest confirmation needs an acknowledged full read.
+        if (!cancelling && !dialogueCompleted && currentDialogue != null && currentDialogue.confirmQuestOnEnd == null &&
+            dialogueIndex >= currentDialogue.lines.Length && !HasOptions(currentDialogue))
             dialogueCompleted = true;
-
         DialogueSO endedDialogue = currentDialogue;
         bool wasCompleted = dialogueCompleted;
+        if (wasCompleted && endedDialogue != null && endedDialogue.confirmQuestOnEnd != null)
+            wasCompleted = QuestManager.Instance != null && currentNpc != null &&
+                QuestManager.Instance.Confirm(endedDialogue.confirmQuestOnEnd, currentNpc.actor);
 
         if (wasCompleted && currentNpc != null)
         {
-            if (endedDialogue != null && endedDialogue.confirmQuestOnEnd != null)
-                QuestManager.Instance?.ConfirmQuest(endedDialogue.confirmQuestOnEnd, currentNpc.actor);
             currentNpc.MarkConversationCompleted(rootDialogue);
             GameManager.Instance?.DialogueHistory?.RecordNPC(currentNpc.actor);
         }
@@ -242,6 +253,7 @@ public class DialogueManager : MonoBehaviour
 
         ClearChoices();
         SetDialogueVisible(false);
+        GameplayModal.Release(this);
 
         if (wasCompleted && endedDialogue != null)
         {
@@ -255,6 +267,23 @@ public class DialogueManager : MonoBehaviour
             }
         }
     }
+
+    private bool cancelling;
+    public void CancelDialogue()
+    {
+        cancelling = true;
+        dialogueCompleted = false;
+        EndDialogue();
+        cancelling = false;
+    }
+
+    private void OnDisable()
+    {
+        CancelDialogue();
+        GameplayModal.Release(this);
+    }
+
+    private void OnDestroy() { if (Instance == this) Instance = null; }
 
     private void ClearChoices()
     {

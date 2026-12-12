@@ -1,7 +1,8 @@
 # Ý tưởng nhiệm vụ cho SampleScene2–5
 
-> Thiết kế chung cho nhóm. SampleScene2 — “Kiện hàng thất lạc” đã triển khai; các nhiệm vụ SampleScene3–5 dưới đây vẫn là đề xuất.
+> Thiết kế chung cho nhóm. SampleScene2 — “Kiện hàng thất lạc” và SampleScene3 — “Nấm thuốc cho dân làng” đã triển khai. Các nhiệm vụ mới SampleScene4–5 vẫn là đề xuất.
 > Mỗi map 2–5 có đúng **một nhiệm vụ mới**, nhận và lĩnh thưởng tại **QuestBoard trong SampleScene**. Giữ nguyên nhiệm vụ “Khám phá Đồi Xanh” đã có ở làng trung tâm.
+> Xem [báo cáo và kiểm thử map 3](sample-scene-3-implementation.md). Nhiệm vụ thu hoạch bí ngô hiện có được giữ nguyên.
 
 ## Bốn nhiệm vụ được đề xuất
 
@@ -53,34 +54,36 @@ Nhãn hiển thị ở đây là đề xuất nội dung. Không khẳng định
 
 ## Hiện trạng và căn cứ thiết kế
 
-Phần SampleScene2 đã bổ sung danh sách nhiệm vụ tại bảng làng, vật phẩm nhiệm vụ được bảo vệ, mục tiêu xác nhận riêng theo nhiệm vụ và cập nhật QuestCanvas theo tiến độ. Xem [chi tiết triển khai và cách kiểm tra map 2](sample-scene-2.md#triển-khai-trong-project). Các ghi chú hạn chế dưới đây mô tả thời điểm viết ý tưởng ban đầu; mục tiêu hạ quái và nội dung map 3–5 vẫn cần nhóm triển khai tiếp.
+SampleScene2 và SampleScene3 dùng chung danh sách bảng làng, xác nhận theo từng nhiệm vụ, giao dịch thu đồ/trao thưởng và cập nhật QuestCanvas. Xem [triển khai map 2](sample-scene-2.md#triển-khai-trong-project) và [triển khai map 3](sample-scene-3-implementation.md). Mục tiêu hạ quái và nội dung nhiệm vụ mới map 4–5 vẫn cần nhóm triển khai tiếp.
 
-Các căn cứ dưới đây được cập nhật theo phần triển khai map 2:
+Các căn cứ dưới đây được cập nhật theo phần triển khai map 2 và map 3:
 
 | Thành phần hiện có | Liên quan đến ý tưởng |
 | --- | --- |
 | [QuestSO](../../Assets/Scripts/QuestSystem/QuestSO.cs) | Có tên, mô tả, cấp độ, danh sách mục tiêu và danh sách thưởng; mục tiêu hiện nhận ItemSO, ActorSO hoặc LocationSO |
 | [QuestManager](../../Assets/Scripts/QuestSystem/QuestManager.cs) | Đếm item trong túi, kiểm tra lịch sử NPC/địa điểm; khi trả nhiệm vụ sẽ thu item mục tiêu và trao các phần thưởng |
-| [QuestBoard](../../Assets/Scripts/QuestSystem/QuestBoard.cs) | Có danh sách nhiệm vụ để chọn tại một bảng; bảng làng hiện gắn nhiệm vụ map 2, sẵn chỗ cho nhóm gắn thêm các map còn lại |
+| [QuestBoard](../../Assets/Scripts/QuestSystem/QuestBoard.cs) | Bảng làng giữ “Khám phá Đồi Xanh”, đồng thời có nhiệm vụ map 2 và map 3. Danh sách mới dùng additionalQuests, tương thích dữ liệu quests cũ |
 | [QuestLogUI](../../Assets/Scripts/QuestSystem/QuestLogUI.cs) | Đã có luồng đề nghị/nhận/trả nhiệm vụ, ô mục tiêu và ô thưởng để dùng lại |
 | [DialogueSO](../../Assets/Scripts/NPC%20Script/DialogueSOs/DialogueSO.cs) và [DialogueManager](../../Assets/Scripts/NPC%20Script/DialogueScripts/DialogueManager.cs) | Có hội thoại điều kiện và khả năng đề nghị/trả nhiệm vụ; thiết kế này chỉ trả thưởng ở bảng |
 | [Enemy_Health](../../Assets/Scripts/Enemy/Enemy_Health.cs) | Có sự kiện hạ quái truyền EXP, chưa truyền danh tính mục tiêu nhiệm vụ |
 | [QuestSupplyChest](../../Assets/Scripts/World/QuestSupplyChest.cs) | Rương map 2 cấp một kiện khi đã nhận nhiệm vụ và túi còn chỗ; giữ trạng thái khi qua cổng. Rương khám phá khác vẫn dùng ForestRewardChest |
 
-QuestBoard trong SampleScene2 đã tắt tương tác; bảng làng đã có nhiệm vụ map 2. Các QuestBoard trong scene 3–5 vẫn tham chiếu nhiệm vụ mẫu dùng chung. Thiết kế lấy bảng ở làng làm điểm nhận/trả cho cả bốn nhiệm vụ khi nhóm hoàn tất.
+QuestBoard trong SampleScene2 đã tắt tương tác; nhiệm vụ map 2 và map 3 chỉ trả thưởng ở bảng làng. Thiết kế lấy bảng ở làng làm điểm nhận/trả cho cả bốn nhiệm vụ khi nhóm hoàn tất.
 
 Nông trại hiện có “Thu hoạch bí ngô”, do nông dân phát và trả 50 vàng. Nếu chọn phương án map 4 dưới đây, nhiệm vụ bảo vệ cừu sẽ **thay** nhiệm vụ thu hoạch trong thiết kế sau này, để map vẫn chỉ có một nhiệm vụ. Tài liệu này chưa thay nội dung hiện có.
 
 ## Tiến độ các phần dùng chung và việc còn lại
 
-1. QuestBoard ở làng đã có danh sách để hiển thị/chọn nhiệm vụ và ưu tiên nhiệm vụ đủ điều kiện trả. Cần gắn dữ liệu map 3–5 khi triển khai xong.
+1. QuestBoard ở làng đã có danh sách để hiển thị/chọn nhiệm vụ và ưu tiên nhiệm vụ đủ điều kiện trả. Cần gắn dữ liệu nhiệm vụ mới map 4–5 khi triển khai xong.
 2. Theo dõi mục tiêu hạ quái có danh tính và tiến độ riêng cho từng nhiệm vụ. Hai map 4–5 cần phần này; hệ thống hiện chưa có loại mục tiêu đó.
 3. Đã có mục tiêu `requiresQuestConfirmation`, ghi nhận riêng theo nhiệm vụ sau khi đã nhận, đủ mục tiêu chính và hoàn tất hội thoại đúng NPC. Không dùng lịch sử HasSpokenWith cho bước xác nhận này.
 4. DialogueSO đã có điều kiện riêng cho nhiệm vụ đang làm, mục tiêu chính đã xong, đã xác nhận và đã lĩnh thưởng. Dùng `requiredPrimaryObjectivesQuest` để mở lời xác nhận, tránh vòng chờ với `requiredCompletedQuests`.
-5. Kiện hàng, rương và người giữ bến map 2 đã có. Cần bổ sung nội dung map 3–5 theo từng tài liệu; dùng lại Gold, Steak, Pumpkin, Mushroom và Armour đang có.
+5. Kiện hàng, rương và người giữ bến map 2; các điểm nấm và người hái thuốc map 3 đã có. Cần bổ sung nội dung nhiệm vụ mới map 4–5 theo từng tài liệu.
 6. Đã giữ tiến độ qua chuyển scene, làm mới QuestCanvas sau thay đổi túi/xác nhận và chặn lĩnh thưởng lần hai. Các map chiến đấu cần phát sự kiện cập nhật tiến độ khi bổ sung mục tiêu hạ quái. Phạm vi hiện tại là trong một phiên chơi; chưa lưu qua tắt game.
 
-Phần map 2 đã có công cụ kiểm tra Play Mode; các map còn lại cần bài kiểm tra theo luồng tương ứng khi nhóm triển khai.
+Map 2 và map 3 đã có công cụ kiểm tra Play Mode. `Tools > Quests > Verify Lost Shipment` kiểm tra cả phiên nhận đồng thời ba nhiệm vụ: hoàn tất map 2 rồi map 3, giữ nguyên nhiệm vụ Đồi Xanh đang làm. `Tools > Quests > Verify Forest Medicine Quest` kiểm tra sâu việc dùng nấm, mọc lại, túi đầy, hồi phục và qua cổng. Các bài kiểm tra ghi kết quả trong `Logs/`.
+
+Các công cụ dựng nhiệm vụ chỉ bổ sung dữ liệu của map tương ứng vào `additionalQuests`, giữ các nhiệm vụ đã có. Điều kiện hội thoại map 2 và `questCondition` map 3 dùng cùng trạng thái xác nhận trong QuestManager; mỗi lần kết thúc hội thoại chỉ xác nhận một lần. Phần thưởng của cả hai map dùng giao dịch kiểm tra túi trước khi thu đồ và đánh dấu hoàn thành.
 
 ## Cách duyệt ý tưởng
 

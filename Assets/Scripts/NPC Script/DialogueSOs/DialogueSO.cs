@@ -6,6 +6,9 @@ public class DialogueSO : ScriptableObject
 {
     public DialogueLine[] lines;
     public DialogueOption[] options;
+    [Header("Per-quest condition (optional; does not use global NPC history)")]
+    public QuestDialogueCondition questCondition;
+    public QuestSO confirmQuestOnEnd;
 
     [Header("Conditional Requirements")]
     public ActorSO[] requiredNPCs;
@@ -21,21 +24,19 @@ public class DialogueSO : ScriptableObject
     [Header("Quest Turn-In (Optional)")]
     public QuestSO turnInQuestOnEnd;
 
-    [Header("Quest Confirmation (Optional)")]
+    [Header("Quest State Requirements (Optional)")]
     public QuestSO requiredAcceptedQuest;
     public QuestSO requiredPrimaryObjectivesQuest;
     public QuestSO requiredConfirmedQuest;
     public QuestSO requiredRewardedQuest;
-    public QuestSO confirmQuestOnEnd;
 
     [Header("Conversation Flow")]
     public bool removeAfterPlay;
     public List<DialogueSO> removeTheseOnPlay = new List<DialogueSO>();
 
     public bool HasRequirements =>
-        HasAny(requiredNPCs) || HasAny(requiredLocations) || HasAny(requiredItems) || HasAny(requiredCompletedQuests) ||
-        requiredAcceptedQuest != null || requiredPrimaryObjectivesQuest != null ||
-        requiredConfirmedQuest != null || requiredRewardedQuest != null;
+        (questCondition != null && questCondition.quest != null) || HasAny(requiredNPCs) || HasAny(requiredLocations) || HasAny(requiredItems) || HasAny(requiredCompletedQuests) ||
+        requiredAcceptedQuest != null || requiredPrimaryObjectivesQuest != null || requiredConfirmedQuest != null || requiredRewardedQuest != null;
 
     public int GatePriority
     {
@@ -45,6 +46,7 @@ public class DialogueSO : ScriptableObject
             if (requiredConfirmedQuest != null) return 700;
             if (requiredPrimaryObjectivesQuest != null) return 600;
             if (requiredAcceptedQuest != null) return 500;
+            if (questCondition != null && questCondition.quest != null) return 500;
             if (HasAny(requiredCompletedQuests)) return 400 + Count(requiredCompletedQuests);
             if (HasAny(requiredItems)) return 300 + Count(requiredItems);
             if (HasAny(requiredLocations)) return 200 + Count(requiredLocations);
@@ -61,6 +63,8 @@ public class DialogueSO : ScriptableObject
     public string GetMissingRequirements()
     {
         var missing = new List<string>();
+        if (questCondition != null && questCondition.quest != null && !questCondition.Matches())
+            missing.Add("Quest dialogue condition");
         GameManager game = GameManager.Instance;
         QuestManager quests = QuestManager.Instance;
         if (requiredAcceptedQuest != null && (quests == null || !quests.IsQuestAccepted(requiredAcceptedQuest)))

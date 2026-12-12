@@ -11,12 +11,12 @@ public class QuestSupplyChest : MonoBehaviour
 
     private void OnEnable()
     {
-        QuestEvents.OnQuestProgressChanged += RefreshAppearance;
+        QuestEvents.OnProgressChanged += RefreshAppearance;
         RefreshAppearance();
     }
 
     private void Start() => RefreshAppearance();
-    private void OnDisable() => QuestEvents.OnQuestProgressChanged -= RefreshAppearance;
+    private void OnDisable() => QuestEvents.OnProgressChanged -= RefreshAppearance;
 
     private void RefreshAppearance()
     {

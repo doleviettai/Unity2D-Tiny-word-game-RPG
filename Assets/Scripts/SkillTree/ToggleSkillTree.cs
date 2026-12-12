@@ -7,6 +7,7 @@ public class ToggleSkillTree : MonoBehaviour
 
     void Update()
     {
+        if (GameplayModal.IsOpen) return;
         if (Input.GetButtonDown("ToggleSkillTree"))
         {
             if (skillTreeOpen)
