@@ -1,7 +1,7 @@
 # Ý tưởng nhiệm vụ cho SampleScene2–5
 
-> Tài liệu đề xuất để nhóm thảo luận. Chưa triển khai các nhiệm vụ dưới đây vào game.
-> Mỗi map có đúng **một nhiệm vụ**, nhận và lĩnh thưởng tại **QuestBoard trong SampleScene**.
+> Thiết kế chung cho nhóm. SampleScene2 — “Kiện hàng thất lạc” đã triển khai; các nhiệm vụ SampleScene3–5 dưới đây vẫn là đề xuất.
+> Mỗi map 2–5 có đúng **một nhiệm vụ mới**, nhận và lĩnh thưởng tại **QuestBoard trong SampleScene**. Giữ nguyên nhiệm vụ “Khám phá Đồi Xanh” đã có ở làng trung tâm.
 
 ## Bốn nhiệm vụ được đề xuất
 
@@ -51,34 +51,36 @@ Nhãn hiển thị ở đây là đề xuất nội dung. Không khẳng định
 - Không có giới hạn thời gian, hộ tống, nhiều đợt tấn công hoặc điều kiện cừu chết. “Bảo vệ cừu” là dẹp nhóm Goblin đe dọa đồng cỏ.
 - Rương/loot khám phá ngoài nhiệm vụ được phân biệt với thưởng tại bảng. Riêng rương dùng chứa kiện hàng ở đảo sẽ cần đổi nội dung khi triển khai, như tài liệu map 2.
 
-## Những gì đã đọc trong project
+## Hiện trạng và căn cứ thiết kế
 
-Các căn cứ dưới đây là từ file của project, chưa chạy Unity trong lần viết tài liệu này:
+Phần SampleScene2 đã bổ sung danh sách nhiệm vụ tại bảng làng, vật phẩm nhiệm vụ được bảo vệ, mục tiêu xác nhận riêng theo nhiệm vụ và cập nhật QuestCanvas theo tiến độ. Xem [chi tiết triển khai và cách kiểm tra map 2](sample-scene-2.md#triển-khai-trong-project). Các ghi chú hạn chế dưới đây mô tả thời điểm viết ý tưởng ban đầu; mục tiêu hạ quái và nội dung map 3–5 vẫn cần nhóm triển khai tiếp.
+
+Các căn cứ dưới đây được cập nhật theo phần triển khai map 2:
 
 | Thành phần hiện có | Liên quan đến ý tưởng |
 | --- | --- |
 | [QuestSO](../../Assets/Scripts/QuestSystem/QuestSO.cs) | Có tên, mô tả, cấp độ, danh sách mục tiêu và danh sách thưởng; mục tiêu hiện nhận ItemSO, ActorSO hoặc LocationSO |
 | [QuestManager](../../Assets/Scripts/QuestSystem/QuestManager.cs) | Đếm item trong túi, kiểm tra lịch sử NPC/địa điểm; khi trả nhiệm vụ sẽ thu item mục tiêu và trao các phần thưởng |
-| [QuestBoard](../../Assets/Scripts/QuestSystem/QuestBoard.cs) | Hiện giữ một nhiệm vụ đề nghị và một nhiệm vụ trả; chưa có lựa chọn bốn nhiệm vụ tại một bảng |
+| [QuestBoard](../../Assets/Scripts/QuestSystem/QuestBoard.cs) | Có danh sách nhiệm vụ để chọn tại một bảng; bảng làng hiện gắn nhiệm vụ map 2, sẵn chỗ cho nhóm gắn thêm các map còn lại |
 | [QuestLogUI](../../Assets/Scripts/QuestSystem/QuestLogUI.cs) | Đã có luồng đề nghị/nhận/trả nhiệm vụ, ô mục tiêu và ô thưởng để dùng lại |
 | [DialogueSO](../../Assets/Scripts/NPC%20Script/DialogueSOs/DialogueSO.cs) và [DialogueManager](../../Assets/Scripts/NPC%20Script/DialogueScripts/DialogueManager.cs) | Có hội thoại điều kiện và khả năng đề nghị/trả nhiệm vụ; thiết kế này chỉ trả thưởng ở bảng |
 | [Enemy_Health](../../Assets/Scripts/Enemy/Enemy_Health.cs) | Có sự kiện hạ quái truyền EXP, chưa truyền danh tính mục tiêu nhiệm vụ |
-| [ForestRewardChest](../../Assets/Scripts/World/ForestRewardChest.cs) | Rương hiện mở khi tới gần và tạo loot vàng trực tiếp |
+| [QuestSupplyChest](../../Assets/Scripts/World/QuestSupplyChest.cs) | Rương map 2 cấp một kiện khi đã nhận nhiệm vụ và túi còn chỗ; giữ trạng thái khi qua cổng. Rương khám phá khác vẫn dùng ForestRewardChest |
 
-Các QuestBoard trong scene 2–5 hiện vẫn tham chiếu nhiệm vụ mẫu dùng chung. Đề xuất này lấy bảng ở làng làm điểm nhận/trả cho cả bốn nhiệm vụ.
+QuestBoard trong SampleScene2 đã tắt tương tác; bảng làng đã có nhiệm vụ map 2. Các QuestBoard trong scene 3–5 vẫn tham chiếu nhiệm vụ mẫu dùng chung. Thiết kế lấy bảng ở làng làm điểm nhận/trả cho cả bốn nhiệm vụ khi nhóm hoàn tất.
 
 Nông trại hiện có “Thu hoạch bí ngô”, do nông dân phát và trả 50 vàng. Nếu chọn phương án map 4 dưới đây, nhiệm vụ bảo vệ cừu sẽ **thay** nhiệm vụ thu hoạch trong thiết kế sau này, để map vẫn chỉ có một nhiệm vụ. Tài liệu này chưa thay nội dung hiện có.
 
-## Các phần cần bổ sung khi nhóm quyết định triển khai
+## Tiến độ các phần dùng chung và việc còn lại
 
-1. Cho một QuestBoard ở làng hiển thị/chọn bốn nhiệm vụ, đồng thời chọn được nhiệm vụ đủ điều kiện trả.
+1. QuestBoard ở làng đã có danh sách để hiển thị/chọn nhiệm vụ và ưu tiên nhiệm vụ đủ điều kiện trả. Cần gắn dữ liệu map 3–5 khi triển khai xong.
 2. Theo dõi mục tiêu hạ quái có danh tính và tiến độ riêng cho từng nhiệm vụ. Hai map 4–5 cần phần này; hệ thống hiện chưa có loại mục tiêu đó.
-3. Ghi nhận “NPC xác nhận nhiệm vụ này” theo từng nhiệm vụ. Lịch sử HasSpokenWith hiện chỉ biết từng nói chuyện với NPC, nên không đủ để bảo đảm thứ tự.
-4. Tách điều kiện hiện hội thoại cảm ơn khỏi điều kiện hoàn thành toàn bộ nhiệm vụ. Trong code hiện tại, requiredCompletedQuests gọi IsQuestComplete cho nhiệm vụ đang làm; nếu dùng nó để mở hội thoại mà chính hội thoại là mục tiêu cuối thì sẽ tạo vòng chờ.
-5. Thêm kiện hàng, điểm nhặt và NPC được ghi rõ trong từng tài liệu; dùng lại Gold, Steak, Pumpkin, Mushroom và Armour đang có.
-6. Giữ tiến độ qua chuyển scene, làm mới QuestCanvas sau nhặt đồ/chiến đấu/xác nhận và chặn lĩnh thưởng lần hai. Phạm vi đề xuất là trong một phiên chơi; lưu qua tắt game chưa được thiết kế ở đây.
+3. Đã có mục tiêu `requiresQuestConfirmation`, ghi nhận riêng theo nhiệm vụ sau khi đã nhận, đủ mục tiêu chính và hoàn tất hội thoại đúng NPC. Không dùng lịch sử HasSpokenWith cho bước xác nhận này.
+4. DialogueSO đã có điều kiện riêng cho nhiệm vụ đang làm, mục tiêu chính đã xong, đã xác nhận và đã lĩnh thưởng. Dùng `requiredPrimaryObjectivesQuest` để mở lời xác nhận, tránh vòng chờ với `requiredCompletedQuests`.
+5. Kiện hàng, rương và người giữ bến map 2 đã có. Cần bổ sung nội dung map 3–5 theo từng tài liệu; dùng lại Gold, Steak, Pumpkin, Mushroom và Armour đang có.
+6. Đã giữ tiến độ qua chuyển scene, làm mới QuestCanvas sau thay đổi túi/xác nhận và chặn lĩnh thưởng lần hai. Các map chiến đấu cần phát sự kiện cập nhật tiến độ khi bổ sung mục tiêu hạ quái. Phạm vi hiện tại là trong một phiên chơi; chưa lưu qua tắt game.
 
-Đây là ghi chú khả thi cho giai đoạn sau, không phải yêu cầu viết code trong lần này.
+Phần map 2 đã có công cụ kiểm tra Play Mode; các map còn lại cần bài kiểm tra theo luồng tương ứng khi nhóm triển khai.
 
 ## Cách duyệt ý tưởng
 

@@ -21,17 +21,30 @@ public class DialogueSO : ScriptableObject
     [Header("Quest Turn-In (Optional)")]
     public QuestSO turnInQuestOnEnd;
 
+    [Header("Quest Confirmation (Optional)")]
+    public QuestSO requiredAcceptedQuest;
+    public QuestSO requiredPrimaryObjectivesQuest;
+    public QuestSO requiredConfirmedQuest;
+    public QuestSO requiredRewardedQuest;
+    public QuestSO confirmQuestOnEnd;
+
     [Header("Conversation Flow")]
     public bool removeAfterPlay;
     public List<DialogueSO> removeTheseOnPlay = new List<DialogueSO>();
 
     public bool HasRequirements =>
-        HasAny(requiredNPCs) || HasAny(requiredLocations) || HasAny(requiredItems) || HasAny(requiredCompletedQuests);
+        HasAny(requiredNPCs) || HasAny(requiredLocations) || HasAny(requiredItems) || HasAny(requiredCompletedQuests) ||
+        requiredAcceptedQuest != null || requiredPrimaryObjectivesQuest != null ||
+        requiredConfirmedQuest != null || requiredRewardedQuest != null;
 
     public int GatePriority
     {
         get
         {
+            if (requiredRewardedQuest != null) return 800;
+            if (requiredConfirmedQuest != null) return 700;
+            if (requiredPrimaryObjectivesQuest != null) return 600;
+            if (requiredAcceptedQuest != null) return 500;
             if (HasAny(requiredCompletedQuests)) return 400 + Count(requiredCompletedQuests);
             if (HasAny(requiredItems)) return 300 + Count(requiredItems);
             if (HasAny(requiredLocations)) return 200 + Count(requiredLocations);
@@ -49,6 +62,15 @@ public class DialogueSO : ScriptableObject
     {
         var missing = new List<string>();
         GameManager game = GameManager.Instance;
+        QuestManager quests = QuestManager.Instance;
+        if (requiredAcceptedQuest != null && (quests == null || !quests.IsQuestAccepted(requiredAcceptedQuest)))
+            missing.Add(requiredAcceptedQuest.questName);
+        if (requiredPrimaryObjectivesQuest != null && (quests == null || !quests.ArePrimaryObjectivesComplete(requiredPrimaryObjectivesQuest)))
+            missing.Add(requiredPrimaryObjectivesQuest.questName);
+        if (requiredConfirmedQuest != null && (quests == null || !quests.IsQuestConfirmed(requiredConfirmedQuest)))
+            missing.Add(requiredConfirmedQuest.questName);
+        if (requiredRewardedQuest != null && (quests == null || !quests.GetHasCompletedQuest(requiredRewardedQuest)))
+            missing.Add(requiredRewardedQuest.questName);
 
         if (requiredCompletedQuests != null)
         {

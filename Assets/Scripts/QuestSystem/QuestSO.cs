@@ -10,6 +10,8 @@ public class QuestSO : ScriptableObject
     public int questLevel;
     public List<QuestObjective> objectives;
     public List<QuestReward> rewards;
+    public bool boardOnly;
+    [TextArea] public string confirmationHint;
 }
 
 [System.Serializable]
@@ -20,6 +22,7 @@ public class QuestObjective
     public ItemSO targetItem => target as ItemSO;
     public ActorSO targetNPC => target as ActorSO;
     public LocationSO targetLocation => target as LocationSO;
+    public bool requiresQuestConfirmation;
 
     public int requiredAmount;
     public int currentAmount;

@@ -8,7 +8,8 @@ Chạy thẳng sang phải từ bãi cập bờ để về làng trung tâm `Sam
 - Đảo trung tâm có Goblin House, Wood Tower, thùng tiếp tế và các goblin giữ đầu cầu.
 - Nhánh phía bắc dẫn tới đảo vách đá cao với cầu thang đá rộng 2 ô, cao hai hàng tile.
 - Đi từ đảo trung tâm xuống đảo nhỏ phía nam, rồi qua cầu tây để tới đảo xa nhất.
-- Đảo xa nhất có rương 100 vàng và cổng dạng hang đá quay về hub tại `(-13, 12)`.
+- Đảo xa nhất có rương chứa kiện hàng nhiệm vụ và cổng dạng hang đá quay về hub tại `(-13, 12)`. Rương không còn trao 100 vàng trực tiếp.
+- Người giữ bến tại `(29, 17)` xác nhận kiện hàng. Nhận/trả “Kiện hàng thất lạc” tại bảng trong hub; thưởng 80 vàng và một thịt nướng. Xem [nhiệm vụ SampleScene2](quest-ideas/sample-scene-2.md).
 
 Cả 5 đảo có nền cỏ và viền cát. Bốn cầu gỗ đều rộng 2 ô. Hai cạnh mỗi cầu có BoxCollider2D; nước ngoài đảo và mặt cầu dùng TilemapCollider2D kết hợp CompositeCollider2D để chặn nhân vật. Vách đá, gốc cây và thân công trình cũng có va chạm. Foam ven bờ và đá nổi có 8 khung hình hoạt ảnh, lệch pha để mặt nước không chuyển động đồng loạt.
 
@@ -20,6 +21,6 @@ Camera có một Confiner hoạt động ở Transform `(0, 0, 0)`, giới hạn
 
 `Tools > World > Add Right Island Teleport` cập nhật riêng cổng phải. `Tools > World > Verify Right Island Teleport` cho player chạy sang phải bằng Rigidbody2D để kiểm tra trigger thực tế, điểm đến trong làng, lượt quay về đảo, camera và việc không bị chuyển ngược ngay khi xuất hiện; kết quả ghi tại `Logs/right-island-teleport-test.txt`.
 
-Đã kiểm tra Play Mode: collider thật của player qua cả 5 đảo và 4 cầu, lên cầu thang, nhận đúng 100 vàng; mép hai bên của từng cầu và mép bờ chặn đường xuống nước; camera theo player tại cả 5 đảo; đi đảo xa → hub → bãi cập bờ đúng tọa độ và giữ camera/player xuyên scene.
+Bài kiểm tra `Verify Coastal Islands` kiểm tra collider thật của player qua cả 5 đảo và 4 cầu, cầu thang, nhận đúng một kiện hàng và không nhận vàng từ rương; mép hai bên của từng cầu và mép bờ chặn đường xuống nước; camera theo player tại cả 5 đảo; đi đảo xa → hub → bãi cập bờ đúng tọa độ và giữ camera/player xuyên scene. `Tools > Quests > Verify Lost Shipment` kiểm tra riêng luồng nhận/xác nhận/trả nhiệm vụ và các trường hợp biên, ghi tại `Logs/lost-shipment-test.txt`.
 
 Ảnh toàn cảnh: [coastal-islands.png](previews/coastal-islands.png).

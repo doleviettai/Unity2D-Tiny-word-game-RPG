@@ -28,6 +28,13 @@ public class QuestLogSlot : MonoBehaviour
 
         questNameText.text = questSO.questName;
         questLevelText.text = "Cấp " + questSO.questLevel.ToString();
+        if (QuestManager.Instance != null)
+        {
+            if (questDescriptionText != null)
+                questDescriptionText.text = QuestManager.Instance.GetStatusText(questSO);
+            else if (QuestManager.Instance.GetHasCompletedQuest(questSO))
+                questLevelText.text = "Đã nhận thưởng";
+        }
         gameObject.SetActive(true);
     }
 

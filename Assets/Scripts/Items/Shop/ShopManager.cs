@@ -56,7 +56,7 @@ public class ShopManager : MonoBehaviour
 
     public void SellItem(ItemSO itemSO)
     {
-        if (itemSO == null)
+        if (itemSO == null || itemSO.isQuestItem)
         {
             return;
         }

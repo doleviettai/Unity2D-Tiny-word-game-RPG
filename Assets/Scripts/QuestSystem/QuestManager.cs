@@ -1,137 +1,159 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class QuestManager : MonoBehaviour
 {
-    private Dictionary<QuestSO, Dictionary<QuestObjective, int>> questProgress = new();
-    private List<QuestSO> completedQuests = new();
+    public static QuestManager Instance { get; private set; }
+    private readonly Dictionary<QuestSO, Dictionary<QuestObjective, int>> questProgress = new();
+    private readonly List<QuestSO> completedQuests = new();
 
-    private void OnEnable()
+    private void Awake()
     {
-        QuestEvents.IsQuestComplete += IsQuestComplete;
+        // GameManager preserves QuestCanvas and removes scene copies of its UI.
+        if (Instance != null && Instance != this) { enabled = false; return; }
+        Instance = this;
     }
 
-    private void OnDisable()
-    {
-        QuestEvents.IsQuestComplete -= IsQuestComplete;
-    }
+    private void OnEnable() => QuestEvents.IsQuestComplete += IsQuestComplete;
+    private void OnDisable() => QuestEvents.IsQuestComplete -= IsQuestComplete;
+    private void OnDestroy() { if (Instance == this) Instance = null; }
 
-    #region Quest Accept Logic
-    public bool IsQuestAccepted(QuestSO questSO)
-    {
-        return questProgress.ContainsKey(questSO);
-    }
+    public bool IsQuestAccepted(QuestSO questSO) => questSO != null && questProgress.ContainsKey(questSO);
+    public List<QuestSO> GetActiveQuests() => new(questProgress.Keys);
 
-    public List<QuestSO> GetActiveQuests()
+    public List<QuestSO> GetTrackedQuests()
     {
-        return new List<QuestSO>(questProgress.Keys);
+        var quests = GetActiveQuests();
+        quests.AddRange(completedQuests);
+        return quests;
     }
 
     public void AcceptQuest(QuestSO questSO)
     {
-        questProgress[questSO] = new Dictionary<QuestObjective, int>();
-
-        foreach (var objective in questSO.objectives)
-        {
-            UpdateObjectiveProgress(questSO, objective);
-        }
-
+        if (questSO == null || IsQuestAccepted(questSO) || GetHasCompletedQuest(questSO)) return;
+        questProgress.Add(questSO, new Dictionary<QuestObjective, int>());
+        foreach (var objective in questSO.objectives) UpdateObjectiveProgress(questSO, objective);
         QuestEvents.OnQuestAccepted?.Invoke(questSO);
+        QuestEvents.OnQuestProgressChanged?.Invoke();
     }
-    #endregion
 
-    #region Quest Complete Logic
     public bool IsQuestComplete(QuestSO questSO)
     {
-        if (!questProgress.TryGetValue(questSO, out var progressDictionary))
-            return false;
-
+        if (!IsQuestAccepted(questSO)) return false;
         foreach (var objective in questSO.objectives)
-        {
-            UpdateObjectiveProgress(questSO, objective);
-        }
-
-        foreach (var objective in questSO.objectives)
-        {
-            if (progressDictionary[objective] < objective.requiredAmount)
-                return false;
-        }
-
+            if (GetCurrentAmount(questSO, objective) < objective.requiredAmount) return false;
         return true;
     }
 
-    public void CompleteQuest(QuestSO questSO)
+    public bool ArePrimaryObjectivesComplete(QuestSO questSO)
     {
-        questProgress.Remove(questSO);
-        completedQuests.Add(questSO);
+        if (!IsQuestAccepted(questSO)) return false;
+        foreach (var objective in questSO.objectives)
+            if (!objective.requiresQuestConfirmation &&
+                GetCurrentAmount(questSO, objective) < objective.requiredAmount) return false;
+        return true;
+    }
 
+    public bool IsQuestConfirmed(QuestSO questSO)
+    {
+        if (!IsQuestAccepted(questSO)) return false;
+        bool hasConfirmation = false;
         foreach (var objective in questSO.objectives)
         {
-            if (objective.targetItem != null && objective.requiredAmount > 0)
-            {
-                InventoryManager.Instance.RemoveItem(objective.targetItem, objective.requiredAmount);
-            }
+            if (!objective.requiresQuestConfirmation) continue;
+            hasConfirmation = true;
+            if (GetCurrentAmount(questSO, objective) < objective.requiredAmount) return false;
         }
-
-        foreach (var reward in questSO.rewards)
-        {
-            if (reward.itemSO != null)
-            {
-                InventoryManager.Instance.AddItem(reward.itemSO, reward.quantity);
-            }
-        }
+        return hasConfirmation;
     }
 
-    public bool GetHasCompletedQuest(QuestSO questSO)
+    public bool ConfirmQuest(QuestSO questSO, ActorSO actor)
     {
-        return completedQuests.Contains(questSO);
+        if (actor == null || !ArePrimaryObjectivesComplete(questSO)) return false;
+        bool changed = false;
+        foreach (var objective in questSO.objectives)
+        {
+            if (!objective.requiresQuestConfirmation || objective.targetNPC != actor) continue;
+            questProgress[questSO][objective] = objective.requiredAmount;
+            changed = true;
+        }
+        if (changed) QuestEvents.OnQuestProgressChanged?.Invoke();
+        return changed;
     }
-    #endregion
+
+    public bool CompleteQuest(QuestSO questSO, QuestBoard board = null)
+    {
+        if (!IsQuestComplete(questSO) || InventoryManager.Instance == null) return false;
+        if (questSO.boardOnly && (board == null || !board.CanAccessQuest(questSO))) return false;
+
+        // Close the transaction before inventory events refresh the UI.
+        questProgress.Remove(questSO);
+        completedQuests.Add(questSO);
+        foreach (var objective in questSO.objectives)
+            if (objective.targetItem != null && objective.requiredAmount > 0)
+                InventoryManager.Instance.RemoveItem(objective.targetItem, objective.requiredAmount);
+        foreach (var reward in questSO.rewards)
+            if (reward.itemSO != null && reward.quantity > 0)
+                InventoryManager.Instance.AddItem(reward.itemSO, reward.quantity);
+        QuestEvents.OnQuestProgressChanged?.Invoke();
+        return true;
+    }
+
+    public bool GetHasCompletedQuest(QuestSO questSO) => questSO != null && completedQuests.Contains(questSO);
 
     public void UpdateObjectiveProgress(QuestSO questSO, QuestObjective objective)
     {
-        if (!questProgress.ContainsKey(questSO))
+        if (!IsQuestAccepted(questSO) || objective == null) return;
+        var progress = questProgress[questSO];
+        // Confirmation belongs to this quest, never casual NPC talk history.
+        if (objective.requiresQuestConfirmation)
+        {
+            if (!progress.ContainsKey(objective)) progress[objective] = 0;
             return;
-
-        var progressDictionary = questProgress[questSO];
-        int newAmount = 0;
-
+        }
+        int amount = 0;
         if (objective.targetItem != null)
-        {
-            newAmount = InventoryManager.Instance.GetItemQuantity(objective.targetItem);
-        }
-        else if (objective.targetLocation != null && GameManager.Instance.LocationHistory.HasVisitedLocation(objective.targetLocation))
-        {
-            newAmount = objective.requiredAmount;
-        }
-        else if (objective.targetNPC != null && GameManager.Instance.DialogueHistory.HasSpokenWith(objective.targetNPC))
-        {
-            newAmount = objective.requiredAmount;
-        }
-
-        progressDictionary[objective] = newAmount;
-    }
-
-    public string GetProgressText(QuestSO questSO, QuestObjective objective)
-    {
-        int currentAmount = GetCurrentAmount(questSO, objective);
-
-        if (currentAmount >= objective.requiredAmount)
-            return "Hoàn thành";
-        else if (objective.targetItem != null)
-            return $"{currentAmount}/{objective.requiredAmount}";
-        else
-            return "Đang làm";
+            amount = InventoryManager.Instance != null ? InventoryManager.Instance.GetItemQuantity(objective.targetItem) : 0;
+        else if (objective.targetLocation != null &&
+                 (GameManager.Instance?.LocationHistory?.HasVisitedLocation(objective.targetLocation) ?? false))
+            amount = objective.requiredAmount;
+        else if (objective.targetNPC != null &&
+                 (GameManager.Instance?.DialogueHistory?.HasSpokenWith(objective.targetNPC) ?? false))
+            amount = objective.requiredAmount;
+        progress[objective] = amount;
     }
 
     public int GetCurrentAmount(QuestSO questSO, QuestObjective objective)
     {
-        if (questProgress.TryGetValue(questSO, out var objectiveDictionary))
-        {
-            if (objectiveDictionary.TryGetValue(objective, out int amount))
-                return amount;
-        }
-        return 0;
+        if (GetHasCompletedQuest(questSO)) return objective.requiredAmount;
+        UpdateObjectiveProgress(questSO, objective);
+        return IsQuestAccepted(questSO) && questProgress[questSO].TryGetValue(objective, out int amount) ? amount : 0;
+    }
+
+    public string GetProgressText(QuestSO questSO, QuestObjective objective)
+    {
+        int amount = GetCurrentAmount(questSO, objective);
+        if (amount >= objective.requiredAmount) return "Hoàn thành";
+        return objective.targetItem != null ? $"{amount}/{objective.requiredAmount}" : "Đang làm";
+    }
+
+    public string GetStatusText(QuestSO questSO)
+    {
+        if (GetHasCompletedQuest(questSO)) return "Đã nhận thưởng";
+        if (IsQuestComplete(questSO)) return "Đủ điều kiện nhận thưởng";
+        return IsQuestAccepted(questSO) ? "Đang làm" : "Chưa nhận";
+    }
+
+    public string GetGuidance(QuestSO questSO)
+    {
+        if (GetHasCompletedQuest(questSO)) return "Đã nhận thưởng.";
+        if (!IsQuestAccepted(questSO)) return string.Empty;
+        if (IsQuestComplete(questSO))
+            return questSO.boardOnly ? "Về QuestBoard trong làng để trả nhiệm vụ và nhận thưởng." : "Đã đủ điều kiện trả nhiệm vụ.";
+        if (ArePrimaryObjectivesComplete(questSO) && !string.IsNullOrEmpty(questSO.confirmationHint))
+            return questSO.confirmationHint;
+        foreach (var objective in questSO.objectives)
+            if (GetCurrentAmount(questSO, objective) < objective.requiredAmount) return "Tiếp theo: " + objective.description + ".";
+        return string.Empty;
     }
 }

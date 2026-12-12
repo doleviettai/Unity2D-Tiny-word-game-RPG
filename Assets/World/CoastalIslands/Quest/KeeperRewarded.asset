@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9e380f176f81c942ba82dbc930b5c92, type: 3}
+  m_Name: KeeperRewarded
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
+  lines:
+  - speaker: {fileID: 11400000, guid: bd3e61fac812bf648bb915d134088d4d, type: 2}
+    text: "Nh\u1EDD b\u1EA1n m\xE0 chuy\u1EBFn ti\u1EBFp t\u1EBF \u0111\u01B0\u1EE3c
+      ti\u1EBFp t\u1EE5c. C\u1EA3m \u01A1n nhi\u1EC1u!"
+  options: []
+  requiredNPCs: []
+  requiredLocations: []
+  requiredItems: []
+  requiredCompletedQuests: []
+  offerQuestOnEnd: {fileID: 0}
+  turnInQuestOnEnd: {fileID: 0}
+  requiredAcceptedQuest: {fileID: 0}
+  requiredPrimaryObjectivesQuest: {fileID: 0}
+  requiredConfirmedQuest: {fileID: 0}
+  requiredRewardedQuest: {fileID: 11400000, guid: 3e75e37cec1ef62418a5ec9d8a373d07, type: 2}
+  confirmQuestOnEnd: {fileID: 0}
+  removeAfterPlay: 0
+  removeTheseOnPlay: []

@@ -1,6 +1,6 @@
 # SampleScene2 — Kiện hàng thất lạc
 
-> Ý tưởng, chưa triển khai. Một nhiệm vụ duy nhất cho map quần đảo.
+> Đã triển khai trong game. Một nhiệm vụ duy nhất cho map quần đảo; nhận và trả tại bảng trong SampleScene.
 
 ## Câu chuyện
 
@@ -40,13 +40,31 @@ Cổng về làng trên đảo xa vẫn có thể dùng. Nếu đi về trước
 
 NPC không thu kiện hàng hoặc trao thưởng. Sau xác nhận, Player giữ kiện hàng trong túi đến khi trả tại bảng.
 
-## Những gì dùng lại và cần thêm sau này
+## Triển khai trong project
 
 - Dùng lại bố cục đảo, cầu, Goblin và rương ở đảo xa.
-- Thêm NPC người giữ bến cạnh đường vào/cổng về làng; đây là NPC đề xuất, chưa có sẵn trong thiết kế đảo.
-- Thêm ItemSO “Kiện hàng tiếp tế”, không dùng/bán, và loot bảo đảm nhận đúng một kiện.
-- Rương ở đảo xa hiện trao **100 vàng trực tiếp**. Trong phương án này, đổi rương đó sang chứa kiện hàng, bỏ phần 100 vàng tự động của rương; 80 vàng và thịt nướng chỉ nhận tại bảng.
+- Người giữ bến đứng tại `(29, 17)` trên bãi cập bờ phía đông, có biểu tượng tương tác **K** và năm trạng thái hội thoại như trên. Đoạn xác nhận gồm hai câu; đóng trước khi đọc câu cuối chưa hoàn thành mục tiêu.
+- ItemSO “Kiện hàng tiếp tế” không thể dùng, bán hoặc thả. Rương bảo đảm nhận đúng một kiện. Nếu túi đầy, rương giữ hàng; dọn một ô rồi tới rương hoặc tiếp tục đứng trong vùng nhặt để lấy.
+- Rương ở đảo xa đã bỏ **100 vàng trực tiếp**, thay bằng kiện hàng. 80 vàng và một thịt nướng chỉ nhận tại bảng.
 - Kiện hàng chỉ xuất hiện cho nhiệm vụ đã nhận, không rơi ngẫu nhiên. Qua cổng rồi quay lại không sinh thêm kiện nếu đã lấy.
 - Khi trả tại bảng, thu 1 kiện hàng, trao thưởng một lần. Nếu chỉ nhặt hàng rồi về bảng mà chưa gặp NPC, chưa được lĩnh thưởng.
+- Bảng nhiệm vụ cũ trong SampleScene2 đã tắt tương tác. QuestCanvas dùng lại các ô/nút có sẵn; danh sách bảng hỗ trợ thêm nhiệm vụ của các map khác khi nhóm triển khai.
+- Bảng trong SampleScene giữ nguyên nhiệm vụ “Khám phá Đồi Xanh” đã có, đồng thời bổ sung “Kiện hàng thất lạc”. Công cụ dựng nhiệm vụ chỉ thêm vào danh sách, không gỡ nhiệm vụ cũ khỏi bảng làng.
+- Tiến độ giữ trong phiên chơi qua các cổng. Chưa lưu qua tắt game.
+
+### File và công cụ
+
+- Dữ liệu nhiệm vụ, vật phẩm, NPC và hội thoại: `Assets/World/CoastalIslands/Quest/`.
+- `QuestSupplyChest` thay phần thưởng cũ của rương. `QuestManager` ghi nhận xác nhận riêng theo nhiệm vụ; lịch sử nói chuyện xã giao không hoàn thành bước này.
+- `Tools > Quests > Build Lost Shipment (SampleScene2)` cập nhật dữ liệu và hai scene liên quan. Công cụ dựng toàn bộ quần đảo cũng gắn lại phần nhiệm vụ.
+- `Tools > Quests > Verify Lost Shipment` kiểm tra luồng đầy đủ trong Play Mode và ghi kết quả tại `Logs/lost-shipment-test.txt`. Mọi thay đổi trạng thái trong bài kiểm tra được bỏ khi thoát Play Mode.
+
+### Kiểm tra khi chơi thử
+
+1. Mở SampleScene, Play, tới bảng `(3, 8.3)`, nhấn **K**. Xem tên, hai mục tiêu và thưởng; thử từ chối rồi nhận lại.
+2. Đi cổng tây, lấy hàng trong rương `(-13, -4)`. Thử dùng/bán/thả hàng; thử quay về bảng ngay: chưa được nhận thưởng, có lời nhắc quay lại bãi cập bờ.
+3. Gặp người giữ bến, nhấn **K** để đọc tiếp. Đóng sớm bằng **L** sau câu đầu chưa xác nhận; đọc hết cả hai câu mới hoàn thành bước cuối. NPC giữ nguyên kiện hàng trong túi và không trao thưởng.
+4. Về bảng, chọn nhiệm vụ rồi bấm **Nhận thưởng**: mất một kiện, nhận đúng 80 vàng và một thịt nướng. Bảng hiện đã nhận thưởng; qua cổng rồi quay lại cũng không nhận thêm hàng/thưởng.
+5. Thử tới rương/nói chuyện trước khi nhận nhiệm vụ; thử túi đầy, rời bảng khi nút nhận thưởng đang hiện và quay lại map sau mỗi bước.
 
 Luồng chung và các giới hạn của hệ thống hiện có được ghi trong [tổng quan](README.md).

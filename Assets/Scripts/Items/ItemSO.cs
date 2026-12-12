@@ -9,6 +9,7 @@ public class ItemSO : ScriptableObject
 
     public bool isGold;
     public bool isEXP;
+    public bool isQuestItem;
     public int stackSize = 3;
 
     [Header("Stats")]

@@ -225,6 +225,8 @@ public class DialogueManager : MonoBehaviour
 
         if (wasCompleted && currentNpc != null)
         {
+            if (endedDialogue != null && endedDialogue.confirmQuestOnEnd != null)
+                QuestManager.Instance?.ConfirmQuest(endedDialogue.confirmQuestOnEnd, currentNpc.actor);
             currentNpc.MarkConversationCompleted(rootDialogue);
             GameManager.Instance?.DialogueHistory?.RecordNPC(currentNpc.actor);
         }

@@ -38,7 +38,7 @@ public class InventorySlot : MonoBehaviour , IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if(quantity > 0)
+        if(itemSO != null && !itemSO.isQuestItem && quantity > 0)
         {
             if (eventData.button == PointerEventData.InputButton.Left)
             {
@@ -47,6 +47,7 @@ public class InventorySlot : MonoBehaviour , IPointerClickHandler
                     activeShop.SellItem(itemSO);
                     quantity--;
                     UpdateUI();
+                    QuestEvents.OnQuestProgressChanged?.Invoke();
                 }
                 else
                 {

@@ -5,6 +5,7 @@ public class UseItem : MonoBehaviour
 {
     public void ApplyItemEffects(ItemSO itemSO)
     {
+        if (itemSO == null || itemSO.isQuestItem) return;
         if (itemSO.currentHealth > 0)
         {
             StatsManager.Instance.UpdateHealth(itemSO.currentHealth);

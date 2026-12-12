@@ -52,6 +52,8 @@ public static class VerifyCoastalIslands
                 walls=GameObject.Find("CoastalIslands/Water and Cliff Collision").GetComponent<Tilemap>();
                 Require(UnityEngine.Object.FindObjectsByType<Enemy_Movement>(FindObjectsSortMode.None).Length==4,"Expected four active bridge guards.");
                 Loot.OnItemLooted+=CountGold;
+                var shipment=AssetDatabase.LoadAssetAtPath<QuestSO>(BuildLostShipmentQuest.QuestPath);
+                QuestManager.Instance.AcceptQuest(shipment);
                 Physics2D.simulationMode=SimulationMode2D.Script;
                 // The real player collider must stop when attempting to leave
                 // either side of all four bridges.
@@ -62,12 +64,13 @@ public static class VerifyCoastalIslands
                 // movement and physics, including the two-row staircase.
                 foreach(var target in new[]{new Vector3Int(10,10),new(11,26),new(1,-3),new(-13,-4)})WalkTo(target);
                 for(int i=0;i<10;i++)Physics2D.Simulate(.02f);
-                Require(UnityEngine.Object.FindFirstObjectByType<ForestRewardChest>().IsOpen,"Reward chest did not open.");
-                Require(gold==100,"Reward should grant exactly 100 gold; received "+gold);
+                Require(UnityEngine.Object.FindFirstObjectByType<QuestSupplyChest>().IsOpen,"Supply chest did not open.");
+                Require(InventoryManager.Instance.GetItemQuantity(shipment.objectives[0].targetItem)==1,"Chest must grant exactly one supply parcel.");
+                Require(gold==0,"Supply chest must not grant gold; received "+gold);
                 // Ground-to-water movement is blocked away from bridges too.
                 CheckShore();
                 Physics2D.simulationMode=SimulationMode2D.FixedUpdate;
-                report.AppendLine("PHYSICS PASS: four bridges in both directions at their edges; all five islands, stairs and reward traversed with actual player collider; water blocks shore exit; 100 gold received.");
+                report.AppendLine("PHYSICS PASS: four bridges in both directions at their edges; all five islands, stairs and supply chest traversed with actual player collider; water blocks shore exit; one parcel and no gold received.");
                 Place(CameraPoints[0]);readyAt=now+3;stage=2;
             }
             else if(stage==2)

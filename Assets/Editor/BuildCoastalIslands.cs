@@ -47,6 +47,7 @@ public static class BuildCoastalIslands
             collision = Map("Water and Cliff Collision",root.transform,0,true);
             BuildLandAndWater(); BuildBridges(); BuildFoam(); BuildHighIsland();
             BuildCampAndDecor(); ConfigureActors(); ConfigureCamera();
+            BuildLostShipmentQuest.ConfigureIslandScene();
             foreach(var c in root.GetComponentsInChildren<TilemapCollider2D>())c.ProcessTilemapChanges();
             foreach(var c in root.GetComponentsInChildren<CompositeCollider2D>())c.GenerateGeometry();
             Validate();

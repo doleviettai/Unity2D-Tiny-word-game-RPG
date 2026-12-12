@@ -55,6 +55,31 @@ public class InventoryManager : MonoBehaviour
 
     public void AddItem(ItemSO itemSO, int quantity)
     {
+        AddItemToInventory(itemSO, quantity);
+        QuestEvents.OnQuestProgressChanged?.Invoke();
+    }
+
+    // Quest pickups stay in their chest when the bag is full, instead of becoming
+    // overflow loot that can disappear during a scene change.
+    public bool TryAddItem(ItemSO itemSO, int quantity)
+    {
+        if (itemSO == null || quantity <= 0) return false;
+        if (!itemSO.isGold && !itemSO.isEXP)
+        {
+            int space = 0;
+            if (itemSlots != null)
+                foreach (var slot in itemSlots)
+                    if (slot != null)
+                        space += slot.itemSO == null ? itemSO.stackSize :
+                            slot.itemSO == itemSO ? Mathf.Max(0, itemSO.stackSize - slot.quantity) : 0;
+            if (space < quantity) return false;
+        }
+        AddItem(itemSO, quantity);
+        return true;
+    }
+
+    private void AddItemToInventory(ItemSO itemSO, int quantity)
+    {
         if (itemSO == null || quantity <= 0) return;
 
         if (itemSO.isGold)
@@ -110,6 +135,7 @@ public class InventoryManager : MonoBehaviour
         {
             gold = Mathf.Max(0, gold - quantity);
             if (goldText != null) goldText.text = gold.ToString();
+            QuestEvents.OnQuestProgressChanged?.Invoke();
             return;
         }
 
@@ -133,10 +159,12 @@ public class InventoryManager : MonoBehaviour
 
             slot.UpdateUI();
         }
+        QuestEvents.OnQuestProgressChanged?.Invoke();
     }
 
     public void DropItem(InventorySlot slot)
     {
+        if (slot == null || slot.itemSO == null || slot.itemSO.isQuestItem || slot.quantity <= 0) return;
         DropLoot(slot.itemSO, 1);
         slot.quantity--;
         if (slot.quantity <= 0)
@@ -144,6 +172,7 @@ public class InventoryManager : MonoBehaviour
             slot.itemSO = null;
         }
         slot.UpdateUI();
+        QuestEvents.OnQuestProgressChanged?.Invoke();
     }
 
     private void DropLoot(ItemSO itemSO, int quantity)
@@ -154,7 +183,7 @@ public class InventoryManager : MonoBehaviour
 
     public void UseItem(InventorySlot slot)
     {
-        if (slot.itemSO != null && slot.quantity > 0)
+        if (slot != null && slot.itemSO != null && !slot.itemSO.isQuestItem && slot.quantity > 0)
         {
             useItem.ApplyItemEffects(slot.itemSO);
 
@@ -164,6 +193,7 @@ public class InventoryManager : MonoBehaviour
                 slot.itemSO = null;
             }
             slot.UpdateUI();
+            QuestEvents.OnQuestProgressChanged?.Invoke();
         }
     }
 
@@ -182,10 +212,13 @@ public class InventoryManager : MonoBehaviour
 
     public int GetItemQuantity(ItemSO itemSO)
     {
+        if (itemSO == null) return 0;
+        if (itemSO.isGold) return gold;
+        if (itemSlots == null) return 0;
         int total = 0;
         foreach (var slot in itemSlots)
         {
-            if (slot.itemSO == itemSO)
+            if (slot != null && slot.itemSO == itemSO)
             {
                 total += slot.quantity;
             }

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 665077af2920a6a4ba975aeabc7d4713, type: 3}
+  m_Name: SupplyParcel
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  itemName: "Ki\u1EC7n h\xE0ng ti\u1EBFp t\u1EBF"
+  itemDescription: "Ki\u1EC7n ti\u1EBFp t\u1EBF c\u1EE7a l\xE0ng. Nh\u1EDD ng\u01B0\u1EDDi
+    gi\u1EEF b\u1EBFn x\xE1c nh\u1EADn, r\u1ED3i mang v\u1EC1 b\u1EA3ng nhi\u1EC7m
+    v\u1EE5. Kh\xF4ng th\u1EC3 d\xF9ng, b\xE1n ho\u1EB7c th\u1EA3."
+  icon: {fileID: 7933198765679865023, guid: 3be23e1784d9cd54392c5ade2dc5a3bb, type: 2}
+  isGold: 0
+  isEXP: 0
+  isQuestItem: 1
+  stackSize: 1
+  currentHealth: 0
+  maxHealth: 0
+  speed: 0
+  damage: 0
+  duration: 0
