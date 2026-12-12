@@ -21,7 +21,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -9036546171118989298
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -210,30 +210,6 @@ Sprite:
   m_Bones: []
   m_ScriptableObjects: []
   m_SpriteID: 
---- !u!114 &-8590793024383507410
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 259d01b58bab1f4498c0269702919884, type: 3}
-  m_Name: Farm Pumpkin Harvest
-  m_EditorClassIdentifier: Assembly-CSharp::QuestSO
-  questName: "Thu ho\u1EA1ch b\xED ng\xF4"
-  questDescription: "Thu ho\u1EA1ch 3 qu\u1EA3 b\xED ng\xF4 trong ru\u1ED9ng, r\u1ED3i
-    quay l\u1EA1i g\u1EB7p b\xE1c n\xF4ng d\xE2n."
-  questLevel: 1
-  objectives:
-  - description: "Thu ho\u1EA1ch 3 b\xED ng\xF4"
-    target: {fileID: 11400000, guid: 401bbe3e0aabb0849afb4ca446653fa7, type: 2}
-    requiredAmount: 3
-    currentAmount: 0
-  rewards:
-  - itemSO: {fileID: 11400000, guid: ac83ba5ee6c8542499a0ce239a64b653, type: 2}
-    quantity: 50
 --- !u!213 &-8439031008250534368
 Sprite:
   m_ObjectHideFlags: 0
@@ -255,7 +231,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -8439031008250534368
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -533,7 +509,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -7794157541953196755
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -777,7 +753,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -7545552554758554380
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -987,7 +963,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -7383266083462066508
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -1231,7 +1207,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -7204846662118121497
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -1441,7 +1417,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -7125638792833299582
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -1651,7 +1627,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -6743944231435313690
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -1861,7 +1837,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -6619692306981010218
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -2156,7 +2132,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -6332026552546291880
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -2366,7 +2342,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -6262903815949623177
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -2610,7 +2586,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -6088025656597736688
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -2820,7 +2796,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -5967626835688534746
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -3030,7 +3006,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -5915675500810650486
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -3240,7 +3216,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -5887943971489066245
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -3450,7 +3426,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -5141825582527585231
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -3694,7 +3670,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -4513866308096412207
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -3904,7 +3880,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -4281625616055724340
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -4114,7 +4090,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -4260443061468846375
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -4303,32 +4279,6 @@ Sprite:
   m_Bones: []
   m_ScriptableObjects: []
   m_SpriteID: 
---- !u!114 &-4225552949152709605
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a9e380f176f81c942ba82dbc930b5c92, type: 3}
-  m_Name: Farmer Harvest Turn In
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
-  lines:
-  - speaker: {fileID: -1199734219164860749}
-    text: "B\xED ng\xF4 ngon qu\xE1! C\u1EA3m \u01A1n ch\xE1u \u0111\xE3 gi\xFAp
-      b\xE1c. \u0110\xE2y l\xE0 50 v\xE0ng ph\u1EA7n th\u01B0\u1EDFng."
-  options: []
-  requiredNPCs: []
-  requiredLocations: []
-  requiredItems: []
-  requiredCompletedQuests:
-  - {fileID: -8590793024383507410}
-  offerQuestOnEnd: {fileID: 0}
-  turnInQuestOnEnd: {fileID: -8590793024383507410}
-  removeAfterPlay: 0
-  removeTheseOnPlay: []
 --- !u!213 &-4202367028350906069
 Sprite:
   m_ObjectHideFlags: 0
@@ -4350,7 +4300,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -4202367028350906069
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -4560,7 +4510,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -4184236786547578259
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -4770,7 +4720,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -3796883772528772230
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -4980,7 +4930,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -3584193466420542938
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -5190,7 +5140,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -2965437376176211955
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -5446,7 +5396,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -2824088225315364265
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -5656,7 +5606,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -2606233135341356377
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -5845,32 +5795,6 @@ Sprite:
   m_Bones: []
   m_ScriptableObjects: []
   m_SpriteID: 
---- !u!114 &-2580848545663731473
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a9e380f176f81c942ba82dbc930b5c92, type: 3}
-  m_Name: Farmer Small Talk
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
-  lines:
-  - speaker: {fileID: -1199734219164860749}
-    text: "\u0110\xE0n c\u1EEBu \u0111ang \u1EDF \u0111\u1ED3ng c\u1ECF ph\xEDa \u0111\xF4ng.
-      Ch\xE1u nh\u1EDB \u0111\u1EC3 \xFD b\u1ECDn goblin l\u1EA3ng v\u1EA3ng ngo\xE0i
-      r\xE0o nh\xE9!"
-  options: []
-  requiredNPCs: []
-  requiredLocations: []
-  requiredItems: []
-  requiredCompletedQuests: []
-  offerQuestOnEnd: {fileID: 0}
-  turnInQuestOnEnd: {fileID: 0}
-  removeAfterPlay: 0
-  removeTheseOnPlay: []
 --- !u!213 &-2504009709392560568
 Sprite:
   m_ObjectHideFlags: 0
@@ -5892,7 +5816,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -2504009709392560568
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -6102,7 +6026,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -2282715020211884922
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -6312,7 +6236,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -2245428179612720235
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -6522,7 +6446,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -2149446619446950445
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -6732,7 +6656,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -1860143351393209567
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -6976,7 +6900,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -1510591215393618032
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -7186,7 +7110,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -1463474357804610390
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -7375,20 +7299,6 @@ Sprite:
   m_Bones: []
   m_ScriptableObjects: []
   m_SpriteID: 
---- !u!114 &-1199734219164860749
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b94c23ec676c9db46804ea4aeb003ea2, type: 3}
-  m_Name: Farmer Actor
-  m_EditorClassIdentifier: Assembly-CSharp::ActorSO
-  actorName: "B\xE1c n\xF4ng d\xE2n"
-  portrait: {fileID: -4184236786547578259}
 --- !u!213 &-668560714588047623
 Sprite:
   m_ObjectHideFlags: 0
@@ -7410,7 +7320,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -668560714588047623
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -7620,7 +7530,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -87654993638452010
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -7852,7 +7762,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: -41967541197339517
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -8096,7 +8006,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 162828385738489478
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -8306,7 +8216,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 235164585049136450
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -8538,7 +8448,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 413587478270436768
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -8748,7 +8658,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 1322230661785356568
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -8992,7 +8902,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 1391355264037127248
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -9202,7 +9112,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 1478234902110926267
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -9446,7 +9356,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 1542233547355853296
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -9656,7 +9566,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 1667101343073199068
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -9866,7 +9776,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 1899587443356219954
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -10076,7 +9986,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 2188091037359428133
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -10286,7 +10196,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 2229136008681349275
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -10496,7 +10406,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 2307719437561446963
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -10706,7 +10616,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 2539016004703643144
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -10916,7 +10826,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 2813996700234774300
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -11160,7 +11070,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 3684775533423602484
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -11404,7 +11314,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 3694542758031426624
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -11614,7 +11524,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 3750973823929124440
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -11824,7 +11734,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 3823654745818006289
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -12034,7 +11944,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 3911794933010745336
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -12244,7 +12154,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 4156796830609469737
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -12454,7 +12364,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 4314703568636620633
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -12664,7 +12574,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 4414362685645454028
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -12934,7 +12844,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 5257248637060490953
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -13144,7 +13054,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 5432380772838842311
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -13354,7 +13264,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 5651529028658406991
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -13564,7 +13474,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 6039495070634820046
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -13774,7 +13684,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 6190505199645361773
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -14052,7 +13962,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 6474718413616548605
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -14262,7 +14172,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 6781268624226390268
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -14506,7 +14416,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 7310781486185642273
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -14716,7 +14626,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 7841507269080797844
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -14926,7 +14836,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 7960661152004175097
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -15170,7 +15080,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 8651449138766870865
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -15380,7 +15290,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 8719265132385641227
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -15590,7 +15500,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 8766922669924414854
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -15779,32 +15689,6 @@ Sprite:
   m_Bones: []
   m_ScriptableObjects: []
   m_SpriteID: 
---- !u!114 &9146373498539181742
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a9e380f176f81c942ba82dbc930b5c92, type: 3}
-  m_Name: Farmer Harvest Offer
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
-  lines:
-  - speaker: {fileID: -1199734219164860749}
-    text: "Ch\xE0o ch\xE1u! B\xED ng\xF4 \u0111\xE3 ch\xEDn r\u1ED3i. Ch\xE1u gi\xFAp
-      b\xE1c thu ho\u1EA1ch 3 qu\u1EA3 \u1EDF ru\u1ED9ng ph\xEDa d\u01B0\u1EDBi nh\xE9?
-      Xong vi\u1EC7c b\xE1c s\u1EBD g\u1EEDi ch\xE1u 50 v\xE0ng."
-  options: []
-  requiredNPCs: []
-  requiredLocations: []
-  requiredItems: []
-  requiredCompletedQuests: []
-  offerQuestOnEnd: {fileID: -8590793024383507410}
-  turnInQuestOnEnd: {fileID: 0}
-  removeAfterPlay: 0
-  removeTheseOnPlay: []
 --- !u!213 &9158058629782534268
 Sprite:
   m_ObjectHideFlags: 0
@@ -15826,7 +15710,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    d3f3ac6bc4125a9488eda10103416ce9: 9158058629782534268
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:

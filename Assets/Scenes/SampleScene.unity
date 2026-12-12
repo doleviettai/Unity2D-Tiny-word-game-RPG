@@ -43226,6 +43226,7 @@ MonoBehaviour:
   questToTurnIn: {fileID: 11400000, guid: 984be777611783246826c12143b8eeb2, type: 2}
   quests:
   - {fileID: 11400000, guid: 3e75e37cec1ef62418a5ec9d8a373d07, type: 2}
+  - {fileID: 11400000, guid: 666b4c317238bf7489f751b38b79473f, type: 2}
 --- !u!1 &375411986
 GameObject:
   m_ObjectHideFlags: 0

@@ -3588,6 +3588,7 @@ GameObject:
   - component: {fileID: 144432584}
   - component: {fileID: 144432583}
   - component: {fileID: 144432592}
+  - component: {fileID: 144432593}
   m_Layer: 9
   m_Name: Sheep Thief Goblin 1
   m_TagString: Untagged
@@ -3604,7 +3605,7 @@ Transform:
   m_GameObject: {fileID: 144432581}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 11.84249, y: 4.17, z: 0}
+  m_LocalPosition: {x: 11.84249, y: -1.16112, z: 0}
   m_LocalScale: {x: -1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3874,6 +3875,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FarmDepthSort
   target: {fileID: 144432591}
   feetOffset: -0.4
+--- !u!114 &144432593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 144432581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c09ec4deebf6f34eb4e42025fd05ced, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestEnemyTarget
+  quest: {fileID: 11400000, guid: 666b4c317238bf7489f751b38b79473f, type: 2}
+  enemyGroupId: SheepThiefGoblin
+  uniqueMemberId: SheepThiefGoblin_1
 --- !u!1 &144534146
 GameObject:
   m_ObjectHideFlags: 0
@@ -9376,13 +9392,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 373422235}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: be2d2971a4523744aa8fb1c626c4ef29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuestBoard
   questToOffer: {fileID: 11400000, guid: 984be777611783246826c12143b8eeb2, type: 2}
   questToTurnIn: {fileID: 11400000, guid: 984be777611783246826c12143b8eeb2, type: 2}
+  quests: []
 --- !u!1 &375411986
 GameObject:
   m_ObjectHideFlags: 0
@@ -35991,6 +36008,7 @@ GameObject:
   - component: {fileID: 1199790839}
   - component: {fileID: 1199790838}
   - component: {fileID: 1199790847}
+  - component: {fileID: 1199790848}
   m_Layer: 9
   m_Name: Sheep Thief Goblin 2
   m_TagString: Untagged
@@ -36007,7 +36025,7 @@ Transform:
   m_GameObject: {fileID: 1199790836}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 6.66, y: 4.58, z: 0}
+  m_LocalPosition: {x: 20.342491, y: 1.83888, z: 0}
   m_LocalScale: {x: -1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -36277,6 +36295,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FarmDepthSort
   target: {fileID: 1199790846}
   feetOffset: -0.4
+--- !u!114 &1199790848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1199790836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c09ec4deebf6f34eb4e42025fd05ced, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestEnemyTarget
+  quest: {fileID: 11400000, guid: 666b4c317238bf7489f751b38b79473f, type: 2}
+  enemyGroupId: SheepThiefGoblin
+  uniqueMemberId: SheepThiefGoblin_2
 --- !u!1 &1207877995
 GameObject:
   m_ObjectHideFlags: 0
@@ -37704,6 +37737,7 @@ GameObject:
   - component: {fileID: 1282367824}
   - component: {fileID: 1282367823}
   - component: {fileID: 1282367832}
+  - component: {fileID: 1282367833}
   m_Layer: 9
   m_Name: Sheep Thief Goblin 3
   m_TagString: Untagged
@@ -37720,7 +37754,7 @@ Transform:
   m_GameObject: {fileID: 1282367821}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 16.58, y: 5.33888, z: 0}
+  m_LocalPosition: {x: 20.342491, y: 5.33888, z: 0}
   m_LocalScale: {x: -1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -37990,6 +38024,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FarmDepthSort
   target: {fileID: 1282367831}
   feetOffset: -0.4
+--- !u!114 &1282367833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1282367821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c09ec4deebf6f34eb4e42025fd05ced, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestEnemyTarget
+  quest: {fileID: 11400000, guid: 666b4c317238bf7489f751b38b79473f, type: 2}
+  enemyGroupId: SheepThiefGoblin
+  uniqueMemberId: SheepThiefGoblin_3
 --- !u!1 &1284065854 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2477002007393992605, guid: bdb597b6aaa76f245b10c2a94b941541, type: 3}
@@ -42145,7 +42194,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!70 &1483592602
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -47882,11 +47931,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPC_Talk
   interactAnim: {fileID: 773830120}
   conversations:
-  - {fileID: 9146373498539181742, guid: d3f3ac6bc4125a9488eda10103416ce9, type: 2}
-  - {fileID: -2580848545663731473, guid: d3f3ac6bc4125a9488eda10103416ce9, type: 2}
-  - {fileID: -4225552949152709605, guid: d3f3ac6bc4125a9488eda10103416ce9, type: 2}
+  - {fileID: 11400000, guid: cd8590cf8cdd6834aa8edd5283243ec4, type: 2}
+  - {fileID: 11400000, guid: a8051905dc8dda046aad361fee0d2bea, type: 2}
+  - {fileID: 11400000, guid: 66dd5c3c356d35246a0842d107217f77, type: 2}
+  - {fileID: 11400000, guid: 05bea1b939e7e5a4eb195cae2381d83e, type: 2}
+  - {fileID: 11400000, guid: e567f71769eeb2a42abcda95a02d3432, type: 2}
   currentConversation: {fileID: 0}
-  actor: {fileID: -1199734219164860749, guid: d3f3ac6bc4125a9488eda10103416ce9, type: 2}
+  actor: {fileID: 11400000, guid: 66f19eb97fb7bc24da942b2cf90cd300, type: 2}
 --- !u!114 &1602809847
 MonoBehaviour:
   m_ObjectHideFlags: 0

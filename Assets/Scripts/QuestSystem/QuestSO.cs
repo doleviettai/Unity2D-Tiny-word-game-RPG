@@ -22,6 +22,8 @@ public class QuestObjective
     public ItemSO targetItem => target as ItemSO;
     public ActorSO targetNPC => target as ActorSO;
     public LocationSO targetLocation => target as LocationSO;
+    public string targetEnemyId;
+    public bool HasEnemyTarget => !string.IsNullOrEmpty(targetEnemyId);
     public bool requiresQuestConfirmation;
 
     public int requiredAmount;

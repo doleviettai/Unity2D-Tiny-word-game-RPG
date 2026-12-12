@@ -8,6 +8,8 @@ public class Enemy_Health : MonoBehaviour
     public static event MonsterDefeated OnMonsterDefeated;
     public int currentHealth;
     public int maxHealth;
+    private bool isDefeated;
+
     private void Start()
     {
         currentHealth = maxHealth;
@@ -15,6 +17,8 @@ public class Enemy_Health : MonoBehaviour
 
     public void ChangeHealth(int amount)
     {
+        if (isDefeated) return;
+
         currentHealth += amount;
         if (currentHealth > maxHealth)
         {
@@ -22,7 +26,9 @@ public class Enemy_Health : MonoBehaviour
         }
         else if (currentHealth <= 0)
         {
-            OnMonsterDefeated(expReward);
+            isDefeated = true;
+            GetComponent<QuestEnemyTarget>()?.NotifyDefeated();
+            OnMonsterDefeated?.Invoke(expReward);
             Destroy(gameObject);
         }
     }

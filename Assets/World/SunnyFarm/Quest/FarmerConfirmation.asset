@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9e380f176f81c942ba82dbc930b5c92, type: 3}
+  m_Name: FarmerConfirmation
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
+  lines:
+  - speaker: {fileID: 11400000, guid: 66f19eb97fb7bc24da942b2cf90cd300, type: 2}
+    text: "Ch\xE1u \u0111u\u1ED5i h\u1EBFt b\u1ECDn Goblin r\u1ED3i \xE0? T\u1ED1t
+      qu\xE1, \u0111\xE0n c\u1EEBu an to\xE0n r\u1ED3i!"
+  - speaker: {fileID: 11400000, guid: 66f19eb97fb7bc24da942b2cf90cd300, type: 2}
+    text: "C\u1EA3m \u01A1n ch\xE1u. B\xE1c \u0111\xE3 g\u1EEDi ti\u1EC1n v\xE0 b\xED
+      ng\xF4 \u1EDF b\u1EA3ng nhi\u1EC7m v\u1EE5, ch\xE1u v\u1EC1 nh\u1EADn nh\xE9."
+  options: []
+  requiredNPCs: []
+  requiredLocations: []
+  requiredItems: []
+  requiredCompletedQuests: []
+  offerQuestOnEnd: {fileID: 0}
+  turnInQuestOnEnd: {fileID: 0}
+  requiredAcceptedQuest: {fileID: 0}
+  requiredPrimaryObjectivesQuest: {fileID: 11400000, guid: 666b4c317238bf7489f751b38b79473f, type: 2}
+  requiredConfirmedQuest: {fileID: 0}
+  requiredRewardedQuest: {fileID: 0}
+  confirmQuestOnEnd: {fileID: 11400000, guid: 666b4c317238bf7489f751b38b79473f, type: 2}
+  removeAfterPlay: 0
+  removeTheseOnPlay: []

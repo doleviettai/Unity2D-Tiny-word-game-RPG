@@ -5,6 +5,7 @@ public class QuestManager : MonoBehaviour
 {
     public static QuestManager Instance { get; private set; }
     private readonly Dictionary<QuestSO, Dictionary<QuestObjective, int>> questProgress = new();
+    private readonly Dictionary<QuestSO, HashSet<string>> defeatedEnemyTargets = new();
     private readonly List<QuestSO> completedQuests = new();
 
     private void Awake()
@@ -101,6 +102,62 @@ public class QuestManager : MonoBehaviour
 
     public bool GetHasCompletedQuest(QuestSO questSO) => questSO != null && completedQuests.Contains(questSO);
 
+    public bool IsEnemyMemberDefeated(QuestSO questSO, string enemyGroupId, string uniqueMemberId)
+    {
+        if (string.IsNullOrEmpty(enemyGroupId) || string.IsNullOrEmpty(uniqueMemberId)) return false;
+        string key = enemyGroupId + ":" + uniqueMemberId;
+        if (questSO != null)
+        {
+            return (IsQuestAccepted(questSO) || GetHasCompletedQuest(questSO)) &&
+                   defeatedEnemyTargets.TryGetValue(questSO, out var set) && set.Contains(key);
+        }
+
+        foreach (var tracked in GetTrackedQuests())
+            if (defeatedEnemyTargets.TryGetValue(tracked, out var set) && set.Contains(key))
+                return true;
+        return false;
+    }
+
+    public bool RecordEnemyDefeated(QuestSO questSO, string enemyGroupId, string uniqueMemberId)
+    {
+        if (string.IsNullOrEmpty(enemyGroupId)) return false;
+        string member = string.IsNullOrEmpty(uniqueMemberId) ? System.Guid.NewGuid().ToString("N") : uniqueMemberId;
+        string key = enemyGroupId + ":" + member;
+        bool changed = false;
+
+        foreach (var activeQuest in GetActiveQuests())
+        {
+            if (questSO != null && activeQuest != questSO) continue;
+            bool hasMatchingObjective = false;
+            foreach (var objective in activeQuest.objectives)
+            {
+                if (objective != null && objective.targetEnemyId == enemyGroupId)
+                {
+                    hasMatchingObjective = true;
+                    break;
+                }
+            }
+            if (!hasMatchingObjective) continue;
+
+            if (!defeatedEnemyTargets.TryGetValue(activeQuest, out var set))
+            {
+                set = new HashSet<string>();
+                defeatedEnemyTargets[activeQuest] = set;
+            }
+
+            if (set.Add(key))
+            {
+                foreach (var objective in activeQuest.objectives)
+                    if (objective != null && objective.targetEnemyId == enemyGroupId)
+                        UpdateObjectiveProgress(activeQuest, objective);
+                changed = true;
+            }
+        }
+
+        if (changed) QuestEvents.OnQuestProgressChanged?.Invoke();
+        return changed;
+    }
+
     public void UpdateObjectiveProgress(QuestSO questSO, QuestObjective objective)
     {
         if (!IsQuestAccepted(questSO) || objective == null) return;
@@ -114,6 +171,18 @@ public class QuestManager : MonoBehaviour
         int amount = 0;
         if (objective.targetItem != null)
             amount = InventoryManager.Instance != null ? InventoryManager.Instance.GetItemQuantity(objective.targetItem) : 0;
+        else if (objective.HasEnemyTarget)
+        {
+            int defeated = 0;
+            if (defeatedEnemyTargets.TryGetValue(questSO, out var set))
+            {
+                string prefix = objective.targetEnemyId + ":";
+                foreach (string entry in set)
+                    if (entry.StartsWith(prefix, System.StringComparison.Ordinal))
+                        defeated++;
+            }
+            amount = Mathf.Min(defeated, objective.requiredAmount);
+        }
         else if (objective.targetLocation != null &&
                  (GameManager.Instance?.LocationHistory?.HasVisitedLocation(objective.targetLocation) ?? false))
             amount = objective.requiredAmount;
@@ -134,7 +203,9 @@ public class QuestManager : MonoBehaviour
     {
         int amount = GetCurrentAmount(questSO, objective);
         if (amount >= objective.requiredAmount) return "Hoàn thành";
-        return objective.targetItem != null ? $"{amount}/{objective.requiredAmount}" : "Đang làm";
+        return (objective.targetItem != null || objective.HasEnemyTarget)
+            ? $"{amount}/{objective.requiredAmount}"
+            : "Đang làm";
     }
 
     public string GetStatusText(QuestSO questSO)
