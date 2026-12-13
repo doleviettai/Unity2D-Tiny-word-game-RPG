@@ -51,7 +51,9 @@ public static class BuildGoblinSwamp
             BuildGround();BuildPoolsAndBridges();BuildCave();BuildCamp();BuildTreesAndProps();BuildMud();BuildEnemies();ConfigureEntryAndCamera();ConfigureLights();
             foreach(var c in root.GetComponentsInChildren<TilemapCollider2D>())c.ProcessTilemapChanges();
             foreach(var c in root.GetComponentsInChildren<CompositeCollider2D>())c.GenerateGeometry();
-            Validate();AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
+            Validate();
+            BuildSwampUprisingQuest.ConfigureSwampScene();
+            AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
             RenderPreview();
             // Newly created Light2D shapes update on the next editor frame.
             // Capture again after they have registered with the 2D renderer.

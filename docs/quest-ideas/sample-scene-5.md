@@ -1,6 +1,6 @@
 # SampleScene5 — Dẹp loạn đầm lầy
 
-> Ý tưởng, chưa triển khai. Một nhiệm vụ duy nhất cho map đầm lầy.
+> Đã có công cụ dựng, cần chạy trong Unity và chơi thử. Một nhiệm vụ duy nhất cho map đầm lầy.
 
 ## Câu chuyện
 
@@ -52,5 +52,17 @@ Không yêu cầu dọn sạch trại, thu huy hiệu hoặc vào sâu trong han
 - Ghi nhận kết quả sau khi boss bị đánh bại, không bắt Player nhặt thêm vật phẩm để chứng minh.
 - Giữ trạng thái boss đã hạ và trinh sát đã xác nhận khi qua cổng; việc scene được nạp lại không tạo quyền nhận thưởng lần hai.
 - Boss bị hạ chỉ hoàn thành dòng đầu. Nếu chưa nghe trinh sát xác nhận, QuestBoard chưa cho lĩnh thưởng.
+
+## Triển khai trong project
+
+- Gắn `QuestEnemyTarget` chỉ cho `Swamp Boss - Goblin Chief`, nhóm `SwampGoblinChief`, định danh `SwampGoblinChief_1`. Chín Goblin thường vẫn hoạt động nhưng không làm tăng tiến độ. Hạ boss trước khi nhận nhiệm vụ không được tính.
+- Thêm NPC **Trinh sát** `Swamp Scout - Quest NPC` tại `(10.5, 17)`, cạnh đường vào phía bắc, dùng sprite Archer xanh. NPC có đủ 5 trạng thái hội thoại như bảng trên. Đoạn xác nhận dùng `requiredPrimaryObjectivesQuest` và `confirmQuestOnEnd`, không trao thưởng trực tiếp.
+- Nhiệm vụ **Dẹp loạn đầm lầy** được thêm vào `additionalQuests` của `QuestBoard` trong `SampleScene`, giữ các nhiệm vụ đã có. Chỉ khi nhấn **Nhận thưởng** ở bảng làng mới trao **200 vàng + 1 giáp**.
+
+### File và công cụ
+
+- Dữ liệu nhiệm vụ, `ActorSO` trinh sát, sprite/animation và 5 file hội thoại: `Assets/World/GoblinSwamp/Quest/`.
+- `Tools > Quests > Build Swamp Uprising (SampleScene5)` cập nhật dữ liệu cùng hai scene `SampleScene` và `SampleScene5`. Công cụ `Build Goblin Swamp` cũng tự gắn lại cấu hình nhiệm vụ.
+- Chưa có công cụ kiểm tra tự động trong Play Mode như map 4.
 
 Luồng QuestCanvas và các phần cần bổ sung vào hệ thống được ghi trong [tổng quan](README.md).
