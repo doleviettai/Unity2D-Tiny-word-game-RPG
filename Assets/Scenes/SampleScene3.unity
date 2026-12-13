@@ -61313,7 +61313,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a134ce7e22025c1439417c97522e84b2, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestMedicineGathering
   quest: {fileID: 11400000, guid: 9a792ceca198d554a8c1383f3353ed0d, type: 2}
   mushroom: {fileID: 11400000, guid: 5721cfc36a2668e47a24b6f5c2205dea, type: 2}
@@ -106481,7 +106481,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5033317182662444449, guid: cc3d132f89ecb9b4dac4ab0c90e0dad7, type: 3}
       propertyPath: actor
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: ac7ebc872c51d854aae542df440705cf, type: 2}
     - target: {fileID: 5033317182662444449, guid: cc3d132f89ecb9b4dac4ab0c90e0dad7, type: 3}
       propertyPath: useConversationOrder
@@ -106493,27 +106493,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5033317182662444449, guid: cc3d132f89ecb9b4dac4ab0c90e0dad7, type: 3}
       propertyPath: 'conversations.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: 4359e082c0ee63a42bc659d2da89cd16, type: 2}
     - target: {fileID: 5033317182662444449, guid: cc3d132f89ecb9b4dac4ab0c90e0dad7, type: 3}
       propertyPath: 'conversations.Array.data[1]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: 5c08de3199e462e4e992c070593b6f16, type: 2}
     - target: {fileID: 5033317182662444449, guid: cc3d132f89ecb9b4dac4ab0c90e0dad7, type: 3}
       propertyPath: 'conversations.Array.data[2]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: 88cb39b392d1dca4aa73008223004b6d, type: 2}
     - target: {fileID: 5033317182662444449, guid: cc3d132f89ecb9b4dac4ab0c90e0dad7, type: 3}
       propertyPath: 'conversations.Array.data[3]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: 56f7adc5cf397e743b9c41f388726609, type: 2}
     - target: {fileID: 5033317182662444449, guid: cc3d132f89ecb9b4dac4ab0c90e0dad7, type: 3}
       propertyPath: 'conversations.Array.data[4]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: 0409741d841066a4ebda54e59dafc50a, type: 2}
     - target: {fileID: 5033317182662444449, guid: cc3d132f89ecb9b4dac4ab0c90e0dad7, type: 3}
       propertyPath: 'conversations.Array.data[5]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: 97bce68b7e21c394c8fff7c41fc5f58b, type: 2}
     - target: {fileID: 5474742696335575342, guid: cc3d132f89ecb9b4dac4ab0c90e0dad7, type: 3}
       propertyPath: m_Name
@@ -106616,7 +106616,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e7b2b790c1ebfff4095269f29cb31e66, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestDepthSort
   target: {fileID: 1386898085}
   feetOffset: -0.6
@@ -122067,7 +122067,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -122086,7 +122086,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4278190080
   m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -122099,7 +122099,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -124833,7 +124833,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
   m_Navigation:
     m_Mode: 3
@@ -124873,10 +124873,10 @@ MonoBehaviour:
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName:
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument:
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1717446383
@@ -124889,7 +124889,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -126267,7 +126267,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -126277,7 +126277,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text:
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
   m_sharedMaterial: {fileID: -8387120485116165159, guid: 6fab55c4e5fb3594db56481e5cebba50, type: 2}
@@ -126299,7 +126299,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -142970,7 +142970,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 444, y: -48}
+  m_AnchoredPosition: {x: 378, y: -48}
   m_SizeDelta: {x: 864, y: 800}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &2056268020
@@ -150345,7 +150345,7 @@ PrefabInstance:
       objectReference: {fileID: 260670301}
     - target: {fileID: 1587178723623896496, guid: d126929d8816f5948ad3f7037b742b99, type: 3}
       propertyPath: 'persistentObject.Array.data[8]'
-      value:
+      value: 
       objectReference: {fileID: 7885037409558711115}
     - target: {fileID: 2585798924805249593, guid: d126929d8816f5948ad3f7037b742b99, type: 3}
       propertyPath: m_LocalPosition.x
@@ -150703,7 +150703,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 03dedc553e93acf41bd649216386cf19, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuestNotice
   text: {fileID: 1734404089}
 --- !u!1001 &4652658840895368117
@@ -152616,11 +152616,11 @@ PrefabInstance:
       objectReference: {fileID: 2015957976}
     - target: {fileID: 6539339774101653503, guid: f09b8e7a4e34b2d4ebfa1cb55105fb40, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.909287
+      value: 7.90387
       objectReference: {fileID: 0}
     - target: {fileID: 6539339774101653503, guid: f09b8e7a4e34b2d4ebfa1cb55105fb40, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -6.5594697
+      value: -6.6795297
       objectReference: {fileID: 0}
     - target: {fileID: 8883908847967885724, guid: f09b8e7a4e34b2d4ebfa1cb55105fb40, type: 3}
       propertyPath: BoundingShape2D

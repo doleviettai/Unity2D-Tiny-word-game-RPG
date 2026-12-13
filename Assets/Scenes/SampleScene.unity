@@ -63718,7 +63718,7 @@ MonoBehaviour:
   sceneToLoad: SampleScene2
   fadeAnim: {fileID: 565230312}
   fadeTime: 1
-  newPlayerPosition: {x: 28, y: 15}
+  newPlayerPosition: {x: 33, y: 15}
   player: {fileID: 0}
 --- !u!61 &648077226
 BoxCollider2D:
@@ -101156,7 +101156,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 444, y: -48}
+  m_AnchoredPosition: {x: 382, y: -48}
   m_SizeDelta: {x: 864, y: 800}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &2056268020

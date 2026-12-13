@@ -3330,6 +3330,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1a978fb32adf8f844a8a5bb876982666, type: 2}
   currentConversation: {fileID: 0}
   actor: {fileID: 11400000, guid: e1ccac9a58186f648b587d5fd1556f9e, type: 2}
+  useConversationOrder: 0
 --- !u!114 &133147225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3885,7 +3886,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8c09ec4deebf6f34eb4e42025fd05ced, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuestEnemyTarget
   quest: {fileID: 11400000, guid: 666b4c317238bf7489f751b38b79473f, type: 2}
   enemyGroupId: SheepThiefGoblin
@@ -9399,7 +9400,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestBoard
   questToOffer: {fileID: 11400000, guid: 984be777611783246826c12143b8eeb2, type: 2}
   questToTurnIn: {fileID: 11400000, guid: 984be777611783246826c12143b8eeb2, type: 2}
-  quests: []
+  additionalQuests: []
 --- !u!1 &375411986
 GameObject:
   m_ObjectHideFlags: 0
@@ -36305,7 +36306,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8c09ec4deebf6f34eb4e42025fd05ced, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuestEnemyTarget
   quest: {fileID: 11400000, guid: 666b4c317238bf7489f751b38b79473f, type: 2}
   enemyGroupId: SheepThiefGoblin
@@ -38034,7 +38035,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8c09ec4deebf6f34eb4e42025fd05ced, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuestEnemyTarget
   quest: {fileID: 11400000, guid: 666b4c317238bf7489f751b38b79473f, type: 2}
   enemyGroupId: SheepThiefGoblin
@@ -47938,6 +47939,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e567f71769eeb2a42abcda95a02d3432, type: 2}
   currentConversation: {fileID: 0}
   actor: {fileID: 11400000, guid: 66f19eb97fb7bc24da942b2cf90cd300, type: 2}
+  useConversationOrder: 0
 --- !u!114 &1602809847
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54976,6 +54978,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: afedca942f90b07448af1d961250640c, type: 2}
   currentConversation: {fileID: 0}
   actor: {fileID: 11400000, guid: 262fee988d5517c4da98f3d7ce9535f3, type: 2}
+  useConversationOrder: 0
 --- !u!114 &1932717757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58571,7 +58574,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 444, y: -48}
+  m_AnchoredPosition: {x: 378, y: -48}
   m_SizeDelta: {x: 864, y: 800}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &2056268020
