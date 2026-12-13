@@ -228,7 +228,7 @@ Animator:
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
-  m_WarningMessage:
+  m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
@@ -1238,7 +1238,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1286e13e40d338b47973f92ab4cb1158, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPC_Talk
   interactAnim: {fileID: 9416266}
   conversations:
@@ -1249,6 +1249,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 24f6a64b6bde94944866c2b1f0b7a459, type: 2}
   currentConversation: {fileID: 0}
   actor: {fileID: 11400000, guid: bd3e61fac812bf648bb915d134088d4d, type: 2}
+  useConversationOrder: 0
 --- !u!114 &55768899
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1259,7 +1260,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 766067cc0223049468348a94c64dc689, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPC
   currentState: 1
   defaultState: 0
@@ -1383,7 +1384,7 @@ Animator:
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
-  m_WarningMessage:
+  m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
@@ -1398,7 +1399,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7975297995de42b49871ca124380993a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IslandDepthSort
   target: {fileID: 55768905}
   feetOffset: 0
@@ -2329,6 +2330,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1a978fb32adf8f844a8a5bb876982666, type: 2}
   currentConversation: {fileID: 0}
   actor: {fileID: 11400000, guid: e1ccac9a58186f648b587d5fd1556f9e, type: 2}
+  useConversationOrder: 0
 --- !u!114 &133147225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7322,7 +7324,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestBoard
   questToOffer: {fileID: 11400000, guid: 984be777611783246826c12143b8eeb2, type: 2}
   questToTurnIn: {fileID: 11400000, guid: 984be777611783246826c12143b8eeb2, type: 2}
-  quests: []
+  additionalQuests: []
 --- !u!1 &375411986
 GameObject:
   m_ObjectHideFlags: 0
@@ -25796,7 +25798,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 582678069378130516, guid: f09b8e7a4e34b2d4ebfa1cb55105fb40, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 27.90387
+      value: 34.25387
       objectReference: {fileID: 0}
     - target: {fileID: 582678069378130516, guid: f09b8e7a4e34b2d4ebfa1cb55105fb40, type: 3}
       propertyPath: m_LocalPosition.y
@@ -25856,7 +25858,7 @@ PrefabInstance:
       objectReference: {fileID: 1994404184}
     - target: {fileID: 6539339774101653503, guid: f09b8e7a4e34b2d4ebfa1cb55105fb40, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 27.90387
+      value: 32.416527
       objectReference: {fileID: 0}
     - target: {fileID: 6539339774101653503, guid: f09b8e7a4e34b2d4ebfa1cb55105fb40, type: 3}
       propertyPath: m_LocalPosition.y
@@ -117427,7 +117429,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 163d32877cc5c054b80ad87e2e502c01, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuestSupplyChest
   quest: {fileID: 11400000, guid: 3e75e37cec1ef62418a5ec9d8a373d07, type: 2}
   supplyItem: {fileID: 11400000, guid: 56108ce9eccb1bb4fb57f145a176f3a4, type: 2}
@@ -128664,6 +128666,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: afedca942f90b07448af1d961250640c, type: 2}
   currentConversation: {fileID: 0}
   actor: {fileID: 11400000, guid: 262fee988d5517c4da98f3d7ce9535f3, type: 2}
+  useConversationOrder: 0
 --- !u!114 &1932717757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -129678,7 +129681,7 @@ PrefabInstance:
       objectReference: {fileID: 462639873}
     - target: {fileID: 7428029656172628398, guid: eafeb302932de744a98127de632b84c5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 28
+      value: 34.35
       objectReference: {fileID: 0}
     - target: {fileID: 7428029656172628398, guid: eafeb302932de744a98127de632b84c5, type: 3}
       propertyPath: m_LocalPosition.y
@@ -134724,6 +134727,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 77e38f8abe806cc4f8e61011666df0f3, type: 2}
   currentConversation: {fileID: 0}
   actor: {fileID: 11400000, guid: ebb14a5f053b38a4995d28e27eede7e9, type: 2}
+  useConversationOrder: 0
 --- !u!1001 &5372838282528483031
 PrefabInstance:
   m_ObjectHideFlags: 0
